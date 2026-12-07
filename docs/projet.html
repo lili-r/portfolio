@@ -566,10 +566,10 @@ const PROJETS = [
     title: "Beau Cachet, rendre simple le design d'un mariage",
     sumShort: "Conception d'une plateforme digitale dédiée à l'expérience du mariage, de la première invitation aux souvenirs du jour J.",
     sum: "Conception d'une plateforme digitale dédiée à l'expérience du mariage, de la première invitation aux souvenirs du jour J. Une solution personnalisable associant création de sites de mariage, gestion des invitations et des RSVP, et partage collaboratif de photos. Un espace pensé pour simplifier l'organisation des mariés et faire vivre l'expérience à leurs invités avant, pendant et après la célébration.",
-    hero: { video: "beaucachet-porte.mp4", src: "beaucachet-porte-poster.webp", alt: "La porte du site Beau Cachet : une porte voûtée gravée en bleu sur fond ivoire, dont les battants s'ouvrent sur un jardin" },
+    hero: { src: "bc-vitrine.webp", alt: "Le site vitrine Beau Cachet : le nom en grand, « Atelier d'invitations et d'identités de mariage », et une enveloppe scellée d'un cachet de cire tendue par une main gantée" },
     fiche: [["Type", "Projet personnel, concept produit"], ["Site", '<a href="https://www.beaucachet.fr" target="_blank" rel="noopener">beaucachet.fr</a>'], ["Année", "2026"],
             ["Rôle", "Conception, direction artistique, motion design, rédaction, développement web"],
-            ["Livrables", "Identité, styles d'invitation, site, back office, animations"], ["Outils", "Magnific · Claude · Supabase (base de données)"]],
+            ["Livrables", "Logo, monogramme et baseline · Site vitrine · Deux collections (Jouy, Vermillon) · Sites de mariage · Back office · Animations"], ["Outils", "Magnific · Claude · Supabase (base de données)"]],
     ficheEss: 3,
     deep: [
       { label: "Contexte", h: "Un faire-part, sans les contraintes du papier.", p: [
@@ -578,20 +578,41 @@ const PROJETS = [
       { label: "La conviction", h: "Permettre à chaque couple de raconter son histoire à travers un univers graphique qui lui ressemble, jusque dans les moindres détails.", p: [
         "Un mariage demande des dizaines de décisions de design : un style, une typographie, un site, des traductions, un suivi des réponses. La plupart des outils les laissent aux mariés. Beau Cachet les prend en charge : le couple choisit un style déjà composé, remplace ses informations et envoie un seul lien. Il n'a rien à designer, ni à traduire, ni à configurer."] },
     ],
-    process: { label: "De l'idée au produit", h: "De l'idée au produit, en six étapes.", strip: true,
+    process: { label: "De l'idée au produit", h: "De l'idée au produit, en sept étapes.", strip: true,
       p: ["Le premier style, une toile de Jouy, est en ligne sur beaucachet.fr avec un mariage de démonstration : Bérénice & Côme."],
       steps: [
         { t: "Concept", d: "Un seul lien pour tout le mariage. Le parcours de l'invité tient en quatre pages : l'Accueil, où l'on pousse la porte ; l'Invitation et son programme ; les Informations pratiques et la réponse ; puis les Souvenirs, où chacun dépose ses photos après le jour J.", src: "bc-parcours.webp", alt: "Les quatre pages du site : Accueil, Invitation, Informations et Souvenirs", contain: true },
+        { t: "Logo et baseline", d: "Un monogramme de deux B adossés, le nom Beau Cachet en capitales espacées, et une baseline : « L'art de dévoiler votre oui ». Le cachet devient la signature de la marque : il scelle l'invitation et donne le ton de tout le mariage.", src: "bc-marque.webp", alt: "Planche de marque : le nom Beau Cachet, le monogramme des deux B sur ses lignes de construction, et la baseline", contain: true },
         { t: "Direction artistique", d: "Une toile de Jouy revisitée : des gravures bleu outremer sur papier ivoire, et des pivoines au crayon noir en accent. Quatre typographies, chacune avec un rôle : WindSong pour la calligraphie des prénoms et des grands titres, Bodoni Moda pour les titres de section, Fraunces pour les textes, DM Sans pour les menus et les boutons.", src: "bc-da.webp", alt: "Planche de direction artistique : palette, typographies et porte gravée", contain: true },
         { t: "Déclinaison d'images", d: "Chaque moment du mariage a son illustration, dans le même trait de gravure : le domaine, les mariés en voiture, la table, la pièce montée, le violon, les alliances, la clé des hébergements. Le programme s'appuie sur 25 icônes gravées. L'univers se décline jusqu'au save the date animé.", src: "bc-declinaisons.webp", alt: "Planche des illustrations gravées et bandeau d'icônes du programme", contain: true },
         { t: "Développement front", d: "Un site responsive, pensé d'abord pour le téléphone, en français et en anglais. Les animations restent légères et s'arrêtent quand l'appareil demande moins de mouvement. Des scripts contrôlent chaque mise en page : les alignements à 360, 390 et 1 440 px, et le contraste des textes (WCAG AA).", src: "bc-mobile.webp", alt: "Le site sur téléphone : accueil, invitation, programme et formulaire de réponse", contain: true },
         { t: "Back office", d: "Les mariés personnalisent leur site sans designer : un clic sur un texte pour le réécrire, sur une image pour la remplacer, un œil pour masquer un élément, des flèches pour réordonner les sections. Rien n'est visible des invités avant « Enregistrer ». Les réponses arrivent dans un tableau de bord : présents, absents, et qui vient à chaque moment.", src: "bc-backoffice.webp", alt: "Le mode personnalisation et le tableau de bord des réponses reçues", contain: true },
         { t: "Tests utilisateurs (en cours)", d: "Les tests sont en cours sur le site de démonstration. Ils portent sur le parcours de l'invité, de la porte jusqu'à la réponse, et sur la personnalisation du site par les mariés.", src: "bc-repondre.webp", alt: "Le formulaire de réponse : Serez-vous à nos côtés ?" },
       ] },
+    show: [
+      { label: "La marque", h: "Un atelier, une signature.", p: [
+        "Le site vitrine présente l'atelier et son offre : identité de mariage, monogramme, site de mariage et vidéo faire-part, à choisir dans les collections ou à imaginer sur mesure. Les mockups montrent chaque support en situation, du téléphone de l'invité aux menus du dîner."],
+        gallery: [
+          { src: "bc-vitrine-offre.webp", alt: "L'offre Beau Cachet en quatre tuiles : identité de mariage, monogramme, site de mariage, vidéo faire-part", cap: "L'offre : identité, monogramme, site et vidéo faire-part", w: 7, ar: "1440 / 1081" },
+          { video: "bc-porte-telephone.mp4", poster: "bc-porte-telephone-poster.webp", cap: "Pousser la porte, sur le téléphone de l'invité", w: 5, ar: "900 / 1134", silent: true },
+        ] },
+      { label: "Deux collections", h: "Jouy et Vermillon : deux univers, un même produit.", p: [
+        "Jouy, ce sont des gravures bleu outremer sur papier ivoire, et une porte qui s'ouvre sur un jardin. Vermillon joue le bordeaux, le velours et le cachet de cire : l'invitation s'ouvre sur un écrin, puis se déroule en carton, programme et dîner aux chandelles.",
+        "Le parcours de l'invité et l'espace des mariés restent les mêmes : seul l'univers change."],
+        gallery: [
+          { video: "bc-verm-site.mp4", poster: "bc-verm-site-poster.webp", cap: "Vermillon : l'ouverture de l'invitation", w: 7, ar: "1000 / 750", silent: true },
+          { src: "bc-verm-carton.webp", alt: "Vermillon : le carton Bobby et Cleo sur fond rayé bordeaux, avec son cachet", cap: "Le carton et son cachet", w: 5, ar: "1440 / 956" },
+          { src: "bc-verm-joie.webp", alt: "Vermillon : « Nous avons la joie de vous inviter à notre mariage »", cap: "L'invitation", w: 6, ar: "1440 / 628" },
+          { src: "bc-verm-table.webp", alt: "Vermillon : une main gantée tend une enveloppe scellée, « À table »", cap: "L'intermède : à table", w: 6, ar: "1440 / 895" },
+          { src: "bc-verm-mobile.webp", alt: "Vermillon sur téléphone : l'écrin, le toast, puis la date et le lieu", cap: "Vermillon sur téléphone", w: 12, ar: "1600 / 1000" },
+        ] },
+    ],
     film: { video: "bc-site.mp4", poster: "bc-site-poster.webp", cap: "Le site de démonstration : pousser la porte, puis découvrir l'invitation", silent: true },
     planche: true,
     gallery: [
       { src: "bc-accueil.webp", alt: "Accueil : la porte fermée et le bouton Pousser la porte", cap: "Accueil : pousser la porte", ar: "1440 / 900" },
+      { src: "bc-papeterie.webp", alt: "Menus « Le Dîner » imprimés, gravures bleues autour d'une arche ivoire", cap: "La papeterie : les menus du dîner", ar: "1200 / 1500" },
+      { src: "bc-plateau.webp", alt: "Menu bleu et coupe de champagne sur un plateau d'argent, devant un rideau de velours", cap: "Le menu en situation", ar: "928 / 1152" },
       { src: "bc-std-prenoms.webp", alt: "Save the date : les prénoms Adèle et Gauthier entre des pivoines gravées", cap: "Save the date animé, format story", ar: "720 / 1280" },
       { src: "bc-programme.webp", alt: "Le programme en blanc sur bandeau bleu, avec icônes gravées", cap: "Le programme et ses icônes", ar: "1440 / 900" },
       { src: "bc-dormir.webp", alt: "Les hébergements, chacun avec sa clé gravée", cap: "Où dormir : une clé par adresse", ar: "1440 / 900" },
@@ -611,7 +632,7 @@ const PROJETS = [
 
 /* Rendu */
 const fr = (g, cls = "") => g.video
-  ? `<div class="fr vid" style="--ar:${g.ar || "16 / 9"}"><video src="${A}${g.video}" poster="${A}${g.poster}" muted autoplay loop playsinline preload="metadata" aria-label="${g.cap}"></video><button class="snd" type="button" aria-pressed="false">Activer le son</button></div>`
+  ? `<div class="fr vid" style="--ar:${g.ar || "16 / 9"}"><video src="${A}${g.video}" poster="${A}${g.poster}" muted autoplay loop playsinline preload="metadata" aria-label="${g.cap}"></video>${g.silent ? "" : `<button class="snd" type="button" aria-pressed="false">Activer le son</button>`}</div>`
   : g.todo
   ? `<div class="fr todo-fr" style="--ar:${g.ar || "4 / 3"}">${g.todo}<br><span class="todo" style="margin-top:8px">Visuel à fournir</span></div>`
   : `<div class="fr${g.contain ? " contain" : ""}${g.light ? " light" : ""}" style="--ar:${g.ar || "4 / 3"}"><img src="${A}${g.src}" alt="${g.alt}" loading="lazy"></div>`;
@@ -736,6 +757,7 @@ function render(id) {
   ${p.team ? team(p.team) : ""}
   ${p.focus ? focus(p.focus) : ""}
   ${p.process ? proc(p.process) : ""}
+  ${(p.show || []).map(x => section(x, false)).join("")}
   <section class="c sec" id="realisations" aria-label="Réalisations">
     <div class="s-label"><span class="slabel">Réalisations</span></div>
     ${p.film ? film(p.film) : ""}
