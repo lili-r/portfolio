@@ -130,9 +130,15 @@ button { font: inherit; color: inherit; }
 .film .todo-fr { aspect-ratio: 16 / 9; border-radius: 14px; border: 1px dashed #4a4844; display: grid; place-items: center; align-content: center; text-align: center; color: var(--haze); font-size: 14px; }
 .film .fr { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; position: relative; background: #000; }
 .film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Commandes vidéo discrètes : son et plein écran, en bas à droite */
+.vid .vctl { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; opacity: .6; transition: opacity .3s; z-index: 2; }
+.vid:hover .vctl, .vid .vctl:focus-within, .vid:fullscreen .vctl { opacity: 1; }
+.vid .vctl button { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(15,15,14,.45); backdrop-filter: blur(8px); color: var(--chalk); cursor: pointer; transition: background .25s, color .25s; }
+.vid .vctl button:hover, .vid .vctl .snd[aria-pressed="true"] { background: var(--chalk); color: var(--night); }
+.vid .vctl svg { width: 15px; height: 15px; }
+.vid:fullscreen { background: #000; border-radius: 0; }
+.vid:fullscreen video { object-fit: contain; }
 .film figcaption { font-size: 13px; color: var(--haze); }
-.film .snd { position: absolute; left: 16px; bottom: 16px; border: 1px solid rgba(255,255,255,.35); background: rgba(15,15,14,.6); backdrop-filter: blur(8px); color: var(--chalk); border-radius: 999px; padding: 9px 16px; font-size: 13px; cursor: pointer; transition: background .25s, color .25s; }
-.film .snd:hover, .film .snd[aria-pressed="true"] { background: var(--chalk); color: var(--night); }
 /* Visionneuse */
 #lb { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; color: var(--chalk); }
 #lb::backdrop { background: rgba(8,8,7,.92); backdrop-filter: blur(6px); }
@@ -155,8 +161,6 @@ button { font: inherit; color: inherit; }
 .gallery figure:hover img { scale: 1.02; }
 .gallery .vid { position: relative; background: #000; }
 .gallery .vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gallery .snd { position: absolute; left: 16px; bottom: 16px; border: 1px solid rgba(255,255,255,.35); background: rgba(15,15,14,.6); backdrop-filter: blur(8px); color: var(--chalk); border-radius: 999px; padding: 9px 16px; font-size: 13px; cursor: pointer; transition: background .25s, color .25s; }
-.gallery .snd:hover, .gallery .snd[aria-pressed="true"] { background: var(--chalk); color: var(--night); }
 .gallery figcaption { font-size: 13px; color: var(--haze); }
 .gallery .w12 { grid-column: span 12; } .gallery .w7 { grid-column: span 7; } .gallery .w5 { grid-column: span 5; } .gallery .w6 { grid-column: span 6; } .gallery .w4 { grid-column: span 4; } .gallery .w8 { grid-column: span 8; }
 .gallery .todo-fr { border: 1px dashed #4a4844; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.015) 14px 28px); display: grid; place-items: center; text-align: center; padding: 24px; color: var(--haze); font-size: 14px; }
@@ -632,7 +636,7 @@ const PROJETS = [
 
 /* Rendu */
 const fr = (g, cls = "") => g.video
-  ? `<div class="fr vid" style="--ar:${g.ar || "16 / 9"}"><video src="${A}${g.video}" poster="${A}${g.poster}" muted autoplay loop playsinline preload="metadata" aria-label="${g.cap}"></video>${g.silent ? "" : `<button class="snd" type="button" aria-pressed="false">Activer le son</button>`}</div>`
+  ? `<div class="fr vid" style="--ar:${g.ar || "16 / 9"}"><video src="${A}${g.video}" poster="${A}${g.poster}" muted autoplay loop playsinline preload="metadata" aria-label="${g.cap}"></video>${vctl(g)}</div>`
   : g.todo
   ? `<div class="fr todo-fr" style="--ar:${g.ar || "4 / 3"}">${g.todo}<br><span class="todo" style="margin-top:8px">Visuel à fournir</span></div>`
   : `<div class="fr${g.contain ? " contain" : ""}${g.light ? " light" : ""}" style="--ar:${g.ar || "4 / 3"}"><img src="${A}${g.src}" alt="${g.alt}" loading="lazy"></div>`;
@@ -643,7 +647,11 @@ const tile = g => {
   return `<figure><button class="tile${g.light ? " light" : ""}${g.contain ? " contain" : ""}" type="button" data-lb="${i}" style="--ar:${g.ar || "4 / 3"}" aria-label="Agrandir : ${g.cap || g.alt}"><img src="${A}${g.src}" alt="${g.alt}" loading="lazy"></button>${g.cap ? `<figcaption>${g.cap}</figcaption>` : ""}</figure>`;
 };
 const planche = (list, cls = "") => `<div class="planche ${cls}">${list.map(tile).join("")}</div>`;
-const film = g => `<figure class="film"><div class="fr vid"><video src="${A}${g.video}" poster="${A}${g.poster}" muted autoplay loop playsinline preload="metadata" aria-label="${g.cap}"></video>${g.silent ? "" : `<button class="snd" type="button" aria-pressed="false">Activer le son</button>`}</div><figcaption>${g.cap}</figcaption></figure>`;
+const ICO_SON = { off: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  on: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' };
+const ICO_FS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const vctl = g => `<div class="vctl">${g.silent ? "" : `<button class="snd" type="button" aria-pressed="false" aria-label="Activer le son" title="Activer le son">${ICO_SON.off}</button>`}<button class="fs" type="button" aria-label="Voir la vidéo en plein écran" title="Plein écran">${ICO_FS}</button></div>`;
+const film = g => `<figure class="film"><div class="fr vid"><video src="${A}${g.video}" poster="${A}${g.poster}" muted autoplay loop playsinline preload="metadata" aria-label="${g.cap}"></video>${vctl(g)}</div><figcaption>${g.cap}</figcaption></figure>`;
 const team = t => `
   <section class="c sec team" aria-label="${t.label}">
     <div class="s-label"><span class="slabel">${t.label}</span></div>
@@ -866,7 +874,14 @@ function wireVideos() {
     v.addEventListener("error", fail);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
     else if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .3 }).observe(v);
-    if (b) b.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) v.play(); b.setAttribute("aria-pressed", String(!v.muted)); b.textContent = v.muted ? "Activer le son" : "Couper le son"; });
+    if (b) b.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) v.play(); const l = v.muted ? "Activer le son" : "Couper le son";
+      b.setAttribute("aria-pressed", String(!v.muted)); b.setAttribute("aria-label", l); b.title = l; b.innerHTML = v.muted ? ICO_SON.off : ICO_SON.on; });
+    const fs = box.querySelector(".fs");
+    if (fs) fs.addEventListener("click", () => {
+      if (document.fullscreenElement) return document.exitFullscreen();
+      if (box.requestFullscreen) box.requestFullscreen().then(() => v.play()).catch(() => {});
+      else if (v.webkitEnterFullscreen) { v.play(); v.webkitEnterFullscreen(); } // iPhone : plein écran natif de la vidéo
+    });
   });
 }
 function wireVoice(card) {
