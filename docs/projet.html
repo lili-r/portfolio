@@ -430,11 +430,16 @@ const PROJETS = [
         p: ["Quatre composantes complémentaires, qui forment un écosystème de communication cohérent, capable de s'adapter à des besoins et des contextes très différents."],
       },
     ],
-    focus: { label: "Focus : la charte", h: "Une charte au cœur du programme, déclinée partout.",
-      p: ["Tout part de la charte graphique. Un C ouvert, une couleur par domaine métier, des formes simples et une famille de personnages : un langage assez solide pour garantir la cohérence, et assez souple pour que chaque équipe puisse s'en servir.",
-          "Pour qu'elle vive au-delà de l'équipe design, elle est accompagnée d'un guide d'utilisation et d'un guide d'adoption."],
-      items: [{ src: "cnum-palette.webp", alt: "Palette C-NUM : un orange signature et une couleur par domaine métier", cap: "La palette : un orange signature, et une couleur par domaine métier", ar: "1580 / 480", light: true },
-              { src: "cnum-personnages.webp", alt: "Les dix mascottes C-NUM", cap: "Les personnages : dix mascottes, dix façons d'aborder le changement", ar: "1600 / 680", light: true }],
+    focus: { label: "Focus : la charte", h: "Une lettre, et tout un programme.",
+      p: ["Tout part de la charte graphique, et d'un nom : C-NUM, pour Continuité Numérique. L'idée à rendre visible est simple à dire et difficile à montrer : les données circulent d'un métier à l'autre, sans rupture.",
+          "La charte la traduit en cinq éléments, assez solides pour garantir la cohérence, assez souples pour que chaque équipe s'en serve. Un guide d'utilisation et un guide d'adoption l'accompagnent, pour qu'elle vive au-delà de l'équipe design."],
+      parts: [
+        { t: "L'empreinte du C", d: "Le C de Continuité devient la signature du programme. Ouvert et épais, il se pose comme un tampon sur chaque support : il encadre une question, une photo, un mot. Il devient aussi un jeu de langage, repris partout : « C-où ? », « C par là », C-News, C-Quizz. Une seule lettre suffit à reconnaître le programme.", src: "cnum-empreinte-c.webp", alt: "Le C orange de C-NUM posé comme un tampon sur une foule de collaborateurs illustrés, avec la question « C-où ? »", ar: "2 / 1" },
+        { t: "La continuité, en une image", d: "Continuité numérique : un même fil de données, de la conception aux services. Le schéma du programme le dit sans un mot : un brin d'ADN dont chaque barreau prend la couleur d'un métier. Le fil ne se rompt pas, il relie.", src: "cnum-continuite.webp", alt: "Un brin d'ADN stylisé, dont les barreaux reprennent les couleurs des métiers du programme", ar: "16 / 9", contain: true, bg: "#d9eff3" },
+        { t: "Une couleur par métier", d: "Un orange signature pour le programme, puis une couleur par domaine : violet pour la conception, fuchsia pour la fabrication, bleu pour le montage, vert pour les services, jaune pour la qualité. Chacune se décline en plusieurs intensités. Sur une affiche, la couleur dit déjà à qui l'on parle.", src: "cnum-palette.webp", alt: "Palette C-NUM : l'orange du programme et une couleur par domaine métier, chacune en plusieurs intensités", ar: "1580 / 480", contain: true, light: true },
+        { t: "Un alphabet de formes", d: "Cercles, pilules, carrés, le C plein ou évidé, un sceau de validation : des formes simples qui se combinent à l'infini. Elles servent de cadres aux photos, de fonds aux affiches, de transitions dans les vidéos.", src: "cnum-univers.webp", alt: "Les formes de C-NUM assemblées sur fond bleu nuit : cercles, pilules, carrés, le C et un sceau", ar: "16 / 9" },
+        { t: "Des personnages", d: "Dix mascottes, dix façons d'aborder le changement. Elles introduisent les messages et donnent un visage humain à des sujets très techniques, du film d'introduction aux cartes rôle.", src: "cnum-personnages.webp", alt: "Les dix mascottes C-NUM", ar: "1600 / 680", contain: true, light: true },
+      ],
       flowTitle: "Une charte, et toutes ses déclinaisons :",
       flow: ["La charte", "Film motion", "Glossaire animé", "Signalétique", "Cartes rôle", "Jeu de plateau", "Newsletters", "SharePoint", "Goodies", "Événements"] },
     film: { video: "cnum-intro.mp4", poster: "cnum-intro-poster.webp", cap: "Le film d'introduction du programme" },
@@ -673,7 +678,9 @@ const focus = f => `
       <h2>${f.h}</h2>
       ${f.p.map(t => `<p class="lead">${t}</p>`).join("")}
     </div>
-    ${planche(f.items, "two")}
+    ${f.parts ? `<ol class="proc">${f.parts.map((x, k) => `
+      <li class="pstep"><div class="ptxt"><span class="n">${String(k + 1).padStart(2, "0")}</span><h3>${x.t}</h3><p>${x.d}</p></div>
+        <div class="vis${x.light ? " light" : ""}" style="aspect-ratio:${x.ar || "16 / 9"}${x.light ? ";background:#fff" : ""}${x.bg ? ";background:" + x.bg : ""}"><img src="${A}${x.src}" alt="${x.alt}" loading="lazy"${x.contain ? ' style="object-fit:contain"' : ""}></div></li>`).join("")}</ol>` : planche(f.items, "two")}
     <div class="s-body flow" style="grid-column:4/13">
       <span class="from">${f.flowTitle}</span>
       <div class="chips">${f.flow.map(t => `<span>${t}</span>`).join("")}</div>
