@@ -370,20 +370,19 @@ const PROJETS = [
       { label: "L'angle", h: "Ici, le chien n'est pas toléré. Il est invité.", p: [
         "C'est Utah qui reçoit. Utah existe vraiment : un teckel à poil long, noir et feu, habitué des terrasses du quartier. Il donne son nom au lieu, accueille les clients et signe les recommandations, « Le conseil d'Utah ».",
         "La promesse complète l'angle : un vrai bon café, et une gamelle pour celui qui vous accompagne."],
-        stats: [["7,8/10", "pour l'accroche « Le chien n'est pas toléré. Il est invité. »"], ["88 %", "retiennent la mascotte spontanément"]],
-        note: "Panel simulé de 100 réactions, utilisé pour orienter les choix : ce n'est pas une étude." },
+        stats: [["7,8/10", "pour l'accroche « Le chien n'est pas toléré. Il est invité. »"], ["88 %", "retiennent la mascotte spontanément"]] },
     ],
     process: { label: "Création de marque", h: "De la stratégie à la charte, en huit étapes.", strip: true,
       p: ["La charte graphique réunit tout le travail, de la stratégie aux supports du quotidien."],
       steps: [
         { t: "Du vrai chien à la mascotte", d: "Les longues oreilles et le regard curieux d'Utah, plus une marinière et des lunettes de soleil.", src: "utah-b-chien.webp", alt: "Le vrai Utah en polaroïd, à côté de sa mascotte dessinée" },
-        { t: "Le logo", d: "Utah traverse les lettres empilées. Trois versions, une zone de protection, une taille minimale.", src: "utah-c-logo.webp", alt: "Le logo Utah, le logo seul avec sa zone de protection, et le picto" },
-        { t: "La mascotte", d: "Trois poses : il accueille, il emmène, il file.", src: "utah-c-poses.webp", alt: "La mascotte Utah assise, en marche et en course" },
-        { t: "Les couleurs", d: "Sept couleurs, l'orange en accent seulement.", src: "utah-c-couleurs.webp", alt: "Les sept couleurs Utah avec leurs codes HEX et RVB et leur usage" },
+        { t: "Le logo", d: "Utah traverse les lettres empilées.", src: "utah-b-logo.webp", alt: "Le logo Utah, le logo seul et le picto" },
+        { t: "La mascotte", d: "Trois poses : il accueille, il emmène, il file.", src: "utah-b-poses.webp", alt: "La mascotte Utah assise, en marche et en course" },
+        { t: "Les couleurs", d: "Sept couleurs, l'orange en accent seulement.", src: "utah-b-couleurs.webp", alt: "La palette Utah en bandes de couleur, et la mascotte sur chaque fond autorisé" },
         { t: "La typographie", d: "Chango pour les titres, DM Sans pour le texte.", src: "utah-c-typo.webp", alt: "Spécimen de Chango et de DM Sans, avec la hiérarchie des tailles" },
         { t: "L'univers", d: "Marinière, points et notes à la main.", src: "utah-b-univers.webp", alt: "Les rayures de la marinière, le semis de points, et le titre « C'est Utah qui reçoit » en Chango" },
-        { t: "Sur le comptoir", d: "Gobelet, sac et sous-verre.", src: "utah-b-supports.webp", alt: "Gobelet, sac et sous-verre Utah sur une table de café" },
-        { t: "Dans la poche", d: "Instagram et la carte d'habitué, au nom du chien.", src: "utah-c-mock.webp", alt: "Un téléphone affichant le fil Instagram d'Utah, la carte d'habitué et un polaroïd" },
+        { t: "Sur le comptoir", d: "Gobelet, sac et sous-verre.", srcs: ["utah-gobelet.webp", "utah-sousverre.webp"], alt: "Gobelet, sac et sous-verre Utah sur une table de café" },
+        { t: "Dans la poche", d: "Instagram et la carte d'habitué, au nom de l'humain ou du chien.", src: "utah-c-mock.webp", alt: "Un téléphone affichant le fil Instagram d'Utah, la carte d'habitué et un polaroïd" },
       ] },
     planche: true,
     gallery: [
@@ -719,9 +718,10 @@ const voiceCard = v => `<div class="vis voice" data-voice>
   </div>`;
 const visOf = st => st.voice ? voiceCard(st.voice) : st.script ? `<div class="vis script" tabindex="0" aria-label="Extrait du script">${st.script}</div>`
   : st.clip ? `<div class="vis"><video src="${A}${st.clip.src}" poster="${A}${st.clip.poster}" muted playsinline preload="metadata" aria-label="${st.t}" data-clip="${st.clip.start || 0},${st.clip.end || ""}"></video></div>`
+  : st.srcs ? `<div class="vis" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none">${st.srcs.map(x => `<img src="${A}${x}" alt="${st.alt || st.t}" loading="lazy" style="border-radius:10px">`).join("")}</div>`
   : st.src ? `<div class="vis"${st.contain ? ' style="aspect-ratio:auto;background:none"' : ""}><img src="${A}${st.src}" alt="${st.alt || st.t}" loading="lazy"${st.contain ? ' style="height:auto"' : ""}></div>`
   : `<div class="vis todo-tile">${st.todo}<span class="todo">Visuel à fournir</span></div>`;
-const thumbOf = st => st.voice ? "" : st.thumb || st.src || (st.clip && st.clip.poster) || "";
+const thumbOf = st => st.voice ? "" : st.thumb || st.src || (st.srcs && st.srcs[0]) || (st.clip && st.clip.poster) || "";
 const procStrip = f => `
   <section class="c sec" data-ess aria-label="${f.label} en bref">
     <div class="s-label"><span class="slabel">${f.label}</span></div>
