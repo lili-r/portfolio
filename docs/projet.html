@@ -545,15 +545,15 @@ const PROJETS = [
         "Le service IT était assuré par des prestataires externes. En l'internalisant, le groupe réunit deux équipes sur deux continents. L'organisation existait, mais dans les esprits, il restait deux équipes qui se connaissaient à peine.",
         "L'événement avait un double rôle : dire merci pour le chemin parcouru, et faire naître un sentiment d'appartenance commun, aussi fort pour ceux qui suivaient à distance que pour ceux qui étaient dans la salle."] },
       { label: "Le parti pris", h: "Une carte postale à deux adresses.", p: [
-        "Plutôt que des drapeaux ou des codes corporate, l'identité emprunte à la carte postale : un souvenir que l'on envoie à quelqu'un qui compte. Les monuments des deux pays s'y côtoient sous une même voûte, et la rosace, motif que les deux cultures ont en partage, sert de fil conducteur.",
-        "Chaque pays s'y reconnaît, sans qu'aucun ne prenne le dessus : c'est le message de la fusion, traduit en image."] },
+        "Plutôt que des drapeaux ou des codes corporate, l'identité emprunte à la carte postale : un souvenir que l'on envoie à quelqu'un qui compte. Les monuments des deux pays s'y côtoient sous une même voûte, sans qu'aucun ne prenne le dessus.",
+        "La rosace cache un second sens : le paon, emblème de l'Inde et symbole de renouveau. Ses plumes deviennent des rayons, son éventail une géométrie presque numérique. On ne le voit pas au premier regard, mais il dit l'essentiel : une équipe qui se renouvelle et déploie ses ailes."] },
     ],
-    process: { label: "Le déroulé", h: "Avant, pendant, après : une même histoire en trois temps.", strip: true, p: [],
+    process: { label: "Le déroulé", h: "", strip: true, p: [],
       steps: [
-        { t: "Avant · Le logo", d: "La rosace et le titre partagent la même hauteur ; le mot « celebration » emprunte ses courbes aux écritures indiennes. Une zone de protection égale à la moitié de la rosace garantit sa lisibilité, de l'écran géant à la signature de mail.", src: "ev-logo-construction.webp", alt: "Construction du logo : la rosace, le titre, les lignes de construction et la zone de protection" },
-        { t: "Avant · Invitation et teasing", d: "Un mail d'invitation, puis une vidéo teasing sur les canaux internes : l'événement commence avant d'avoir lieu, et l'attente fait déjà partie de l'expérience.", todo: "Invitation et vidéo teasing" },
-        { t: "Avant · Pixel", d: "Plutôt qu'un nouveau personnage, le retour d'un visage familier : Pixel, la mascotte du pôle, créée deux ans plus tôt et déjà adoptée par les équipes. Son nom est un clin d'œil à la DSI. Partir de ce que les équipes partagent déjà, c'est gagner leur confiance.", src: "ev-pixel.webp", alt: "Pixel, la mascotte : un oiseau bleu avec des lunettes d'aviateur" },
-        { t: "Jour J · L'ouverture", d: "Une vidéo d'ouverture fait entrer la salle et les écrans à distance dans le même moment. Les monuments des deux pays apparaissent ensemble, dès la première image.", src: "ev-scene.webp", alt: "La scène pendant l'ouverture, l'écran « Welcome to Internalisation celebration »" },
+        { t: "Le logo", d: "Au premier regard, la rosace évoque un moteur d'avion vu de face, aubes en mouvement : le cœur du métier du groupe. Au second, un feu d'artifice. Le savoir-faire et la fête tiennent dans un même cercle.", src: "ev-logo-construction.webp", alt: "Construction du logo : la rosace, le titre, les lignes de construction et la zone de protection" },
+        { t: "Invitation et teasing", d: "Un mail d'invitation, puis une vidéo teasing sur les canaux internes : l'événement commence avant d'avoir lieu, et l'attente fait déjà partie de l'expérience.", todo: "Invitation et vidéo teasing" },
+        { t: "Pixel, la mascotte", d: "Plutôt qu'un nouveau personnage, le retour d'un visage familier : Pixel, la mascotte du pôle, créée deux ans plus tôt et déjà adoptée par les équipes. Son nom est un clin d'œil à la DSI. Partir de ce que les équipes partagent déjà, c'est gagner leur confiance.", src: "ev-pixel.webp", alt: "Pixel, la mascotte : un oiseau bleu avec des lunettes d'aviateur" },
+        { t: "Jour J · L'ouverture", d: "Le fil rouge conçu en amont se déroule à l'écran. En coulisses, l'équipe reste en régie pour piloter l'événement minute par minute, pour la salle comme pour les 200 personnes à distance.", src: "ev-scene.webp", alt: "La scène pendant l'ouverture, l'écran « Welcome to Internalisation celebration »" },
         { t: "Jour J · Les interviews", d: "Des collaborateurs des deux pays, interviewés en amont : ce sont les équipes elles-mêmes qui racontent la fusion.", todo: "Vidéo interview" },
         { t: "Jour J · Les slides", d: "Des gabarits prêts à l'emploi pour chaque intervenant : chacun présente avec sa voix, l'univers reste le même.", src: "ev-chiffres.webp", alt: "Gabarit de slide pour trois chiffres clés" },
         { t: "Jour J · Les temps d'attente", d: "Même les pauses portent l'univers : un compte à rebours animé fait patienter la salle comme les écrans à distance.", clip: { src: "evenement-attente.mp4", poster: "evenement-attente-poster.webp" } },
@@ -725,7 +725,7 @@ const thumbOf = st => st.voice ? "" : st.thumb || st.src || (st.clip && st.clip.
 const procStrip = f => `
   <section class="c sec" data-ess aria-label="${f.label} en bref">
     <div class="s-label"><span class="slabel">${f.label}</span></div>
-    <div class="s-body"><h2>${f.h}</h2></div>
+    <div class="s-body">${f.h ? `<h2>${f.h}</h2>` : ""}</div>
     <ol class="strip">${f.steps.map((st, i) => `
       <li><button type="button" class="stile" data-goto="${i}">
         <span class="sv">${thumbOf(st) ? `<img src="${A}${thumbOf(st)}" alt="" loading="lazy">` : (st.voice ? `<span class="sdoc vg"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="none" stroke="#fff" stroke-width="1.6"/>${Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2, l = 3 + (k * 7 % 5); return `<line x1="${20 + Math.cos(a) * 11}" y1="${20 + Math.sin(a) * 11}" x2="${20 + Math.cos(a) * (11 + l)}" y2="${20 + Math.sin(a) * (11 + l)}" stroke="#fff" stroke-width="1"/>`; }).join("")}</svg></span>` : `<span class="sdoc">${st.t}</span>`)}</span>
@@ -736,7 +736,7 @@ const procStrip = f => `
 const proc = f => (f.strip === false ? "" : procStrip(f)) + `
   <section class="c sec deep" data-deep aria-label="${f.label}">
     <div class="s-label"><span class="slabel">${f.label}</span></div>
-    <div class="s-body"><h2>${f.h}</h2>${f.p.map(t => `<p class="lead">${t}</p>`).join("")}</div>
+    <div class="s-body">${f.h ? `<h2>${f.h}</h2>` : ""}${f.p.map(t => `<p class="lead">${t}</p>`).join("")}</div>
     <ol class="proc" data-proc>${f.steps.map((st, i) => `
       <li class="pstep" data-i="${i}" id="etape-${i}">
         <div class="ptxt"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${st.t}</h3><p>${st.d}</p>
