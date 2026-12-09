@@ -464,7 +464,7 @@ const PROJETS = [
     learned: { h: "Comprendre, raconter, puis donner forme.", p: "C-NUM résume ma façon de travailler : comprendre un sujet, trouver l'angle qui le raconte, puis imaginer toutes les formes qu'il peut prendre. Le projet m'a aussi appris à conjuguer création, leadership et coordination, de la page blanche jusqu'à la salle pleine." },
     confidential: true },
 
-  { id: "kaizo", n: "03", name: "Kaizo", soon: true,
+  { id: "kaizo", n: "03", name: "Kaizo",
     disc: "Atelier de branding · Naming · Identité · Motion",
     title: "Kaizo, donner un visage à un produit tech",
     sum: "Une solution déjà développée par une équipe tech, mais sans designer : pas de nom définitif, pas d'identité, rien pour donner envie de l'utiliser. Un atelier avec les parties prenantes pour lui trouver un nom, puis un visage : un logo, une identité et une mascotte poulpe.",
@@ -559,7 +559,7 @@ const PROJETS = [
         { t: "Invitation et teasing", d: "Un mail d'invitation, puis une vidéo teasing sur les canaux internes : l'événement commence avant d'avoir lieu, et l'attente fait déjà partie de l'expérience.", src: "ev-teasing.webp", alt: "Image du teasing : « Let's celebrate internalisation! » au centre de la rosace, sur fond bleu nuit" },
         { t: "Pixel, la mascotte", d: "Plutôt qu'un nouveau personnage, le retour d'un visage familier : Pixel, la mascotte du pôle, créée deux ans plus tôt et déjà adoptée par les équipes. Son nom est un clin d'œil à la DSI. Partir de ce que les équipes partagent déjà, c'est gagner leur confiance.", clip: { src: "ev-pixel-loop.mp4", poster: "ev-pixel-loop-poster.webp" } },
         { t: "Jour J · L'ouverture", d: "Le fil rouge conçu en amont se déroule à l'écran. En coulisses, l'équipe reste en régie pour piloter l'événement minute par minute, pour la salle comme pour les 200 personnes à distance.", src: "ev-scene.webp", alt: "La scène pendant l'ouverture, l'écran « Welcome to Internalisation celebration »" },
-        { t: "Jour J · Les interviews", d: "Des collaborateurs des deux pays, interviewés en amont : ce sont les équipes elles-mêmes qui racontent la fusion.", todo: "Vidéo interview" },
+        { t: "Jour J · Les interviews", d: "Des collaborateurs des deux pays, interviewés en amont : ce sont les équipes elles-mêmes qui racontent la fusion.", src: "ev-interviews.webp", alt: "Visuel aux couleurs de l'événement : un micro entouré d'ondes en pointillés, à côté de la rosace, et le titre « In their own words »" },
         { t: "Les slides", d: "Une collection de gabarits prêts à l'emploi pour chaque intervenant : chacun présente avec sa voix, l'univers reste le même.", src: "ev-slides-perspective.webp", alt: "La collection des slides de l'événement : ouverture, titre, chiffres clés, retours d'expérience, image et mascotte" },
         { t: "Jour J · Les temps d'attente", d: "Même les pauses portent l'univers : un compte à rebours animé fait patienter la salle comme les écrans à distance.", clip: { src: "evenement-attente.mp4", poster: "evenement-attente-poster.webp" } },
         { t: "Après · Le merci", d: "Une vidéo de remerciement prolonge le moment, et laisse une trace de ce que les équipes ont vécu ensemble.", todo: "Vidéo de remerciement" },
@@ -660,6 +660,32 @@ const PROJETS = [
       "La première phase pose les fondations digitales du projet. La suite consistera à développer un véritable univers de marque pour chaque couple, décliné sur l'ensemble de son expérience de mariage, du premier contact avec les invités jusqu'aux détails de la réception."] }],
     proud: { h: "Imaginer des univers visuels singuliers, cohérents et inattendus.",
       p: ["En mettant le design et le motion au service d'une expérience de mariage qui ne ressemble à aucune autre, et qui laisse un souvenir durable aux invités."] } },
+  { id: "sysfarm", n: "09", name: "Sysfarm",
+    disc: "Web design · UI · Refonte de page d'accueil",
+    title: "Sysfarm, rendre lisible une démarche bas carbone",
+    sumShort: "Refonte de la page d'accueil de Sysfarm, qui accompagne des projets agroécologiques reconnus par le Label Bas Carbone.",
+    sum: "Refonte de la page d'accueil de Sysfarm, qui accompagne des projets agroécologiques reconnus par le Label Bas Carbone. Une page qui doit parler à trois publics à la fois : les agriculteurs, les porteurs de projet et les financeurs.",
+    hero: { src: "sys-hero.webp", alt: "Page d'accueil Sysfarm : « Décarboner naturellement. » sur un champ, avec trois entrées : Financeur, Porteur de projet, Agriculteur" },
+    fiche: [["Client", "Sysfarm"], ["Année", todo("année")], ["Rôle", todo("ton rôle")], ["Livrable", "Maquette de la page d'accueil (desktop)"], ["Outil", "Figma"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Contexte", h: "Un sujet technique, trois publics.", p: [
+        "Sysfarm met en lien les agriculteurs, les porteurs de projet et les financeurs autour de projets agroécologiques qui génèrent des réductions d'émissions de CO2, encadrées par le Label Bas Carbone. " + todo("ce qui ne fonctionnait pas dans la page existante")] },
+      { label: "Les partis pris", h: "Faire comprendre avant de convaincre.", list: [
+        "Une entrée par profil dès le haut de page : chacun trouve tout de suite ce qui le concerne",
+        "Le projet raconté année par année, sur ses cinq ans, pour rendre la démarche concrète",
+        "Des réalisations présentées en fiches : tonnes de CO2, co-bénéfices, surface, prix et rémunération de l'agriculteur",
+        "Les chiffres clés et les partenaires pour installer la confiance, puis un contact qui demande d'abord qui l'on est"] },
+    ],
+    film: { video: "sys-scroll.mp4", poster: "sys-scroll-poster.webp", cap: "La page d'accueil, du haut de page au contact", silent: true },
+    gallery: [
+      { src: "sys-demarche.webp", alt: "Section « Notre démarche est 100 % transparente et simple », avec le logo Label Bas Carbone", cap: "La démarche et le label", w: 6, ar: "1440 / 750" },
+      { src: "sys-deroulement.webp", alt: "Section « Le déroulement de votre projet » : carrousel année par année", cap: "Le projet, année par année", w: 6, ar: "1440 / 900" },
+      { src: "sys-realisations.webp", alt: "Section « Nos réalisations » : fiches projet avec tonnes de CO2, co-bénéfices, surface et prix", cap: "Les réalisations en fiches", w: 12, ar: "1440 / 820" },
+      { src: "sys-chiffres.webp", alt: "Section « SysFarm en chiffre » : 1 100 agriculteurs, 165 000 tonnes de CO2, 45 partenaires", cap: "Les chiffres clés", w: 6, ar: "1440 / 570" },
+      { src: "sys-contact.webp", alt: "Section contact : choix du profil puis formulaire", cap: "Le contact, par profil", w: 6, ar: "1440 / 1040" },
+    ],
+    proud: { h: todo("ce dont tu es le plus fière"), p: [] } },
 ];
 
 /* Rendu */
