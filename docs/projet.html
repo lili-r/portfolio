@@ -138,6 +138,12 @@ button { font: inherit; color: inherit; }
 .vid .vctl svg { width: 15px; height: 15px; }
 .vid:fullscreen { background: #000; border-radius: 0; }
 .vid:fullscreen video { object-fit: contain; }
+
+/* Étapes de la démarche : apparition en cascade au défilement */
+.steps.reveal .step { opacity: 0; translate: 0 18px; transition: opacity .6s var(--out), translate .6s var(--out); }
+.steps.reveal.in .step { opacity: 1; translate: 0 0; }
+.steps.reveal.in .step:nth-child(2) { transition-delay: .12s; } .steps.reveal.in .step:nth-child(3) { transition-delay: .24s; } .steps.reveal.in .step:nth-child(4) { transition-delay: .36s; } .steps.reveal.in .step:nth-child(5) { transition-delay: .48s; }
+@media (prefers-reduced-motion: reduce) { .steps.reveal .step { opacity: 1; translate: none; transition: none; } }
 .film figcaption { font-size: 13px; color: var(--haze); }
 /* Visionneuse */
 #lb { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; color: var(--chalk); }
@@ -411,10 +417,10 @@ const PROJETS = [
                "<strong>Faire vivre l'univers sur de nombreux formats</strong> : adapter chaque contenu au message, au métier et au canal, sans perdre l'identité du programme.",
                "<strong>Faire de la communication une expérience</strong> : imaginer des événements et des dispositifs participatifs qui rendent la transformation concrète et humaine."] },
       { label: "Démarche", h: "Comprendre, incarner, expliquer, faire vivre.",
-        steps: [["Poser les bases et fédérer l'équipe", "Tout a commencé par un audit de l'existant et des interviews, pour identifier les bons axes de communication. En parallèle, le lead d'une équipe de designers a permis de structurer les premières productions et de poser un langage visuel cohérent, capable d'accompagner le programme dans la durée."],
-                ["Donner un visage au programme", "Pour rendre la communication moins institutionnelle, une famille de mascottes a été créée. Elles incarnent les messages, introduisent les informations et apportent une dimension humaine à des sujets très techniques. Elles sont devenues des repères de l'univers C-NUM, réutilisables sur tous les supports."],
-                ["Expliquer, animer, déployer", "Vidéos de présentation des métiers, glossaire animé des concepts techniques : le motion design rend les notions complexes plus simples et plus vivantes. En parallèle, l'univers se décline dans les newsletters, les affiches, les bannières et le site SharePoint. Chaque support répond à un besoin précis, avec des codes visuels communs."],
-                ["Imaginer et orchestrer les événements", "Les événements ont été conçus de bout en bout : recherche d'idées, concepts, direction artistique, organisation et coordination des intervenants. Animations participatives, photobooth, scénographie : ces temps forts ont fait vivre C-NUM autrement, en créant des moments de rencontre et d'échange avec les collaborateurs."]] },
+        steps: [["Poser les bases, fédérer l'équipe", "Audit de l'existant, interviews, premiers axes de communication. J'ai pris le lead d'une équipe de designers pour poser un langage visuel commun, pensé pour durer."],
+                ["Donner un visage au programme", "Une famille de mascottes incarne les messages. Elles rendent humains des sujets très techniques, et deviennent vite des repères pour tous."],
+                ["Expliquer, animer, déployer", "Vidéos métiers, glossaire animé : le motion rend le complexe lisible. L'univers gagne ensuite les newsletters, les affiches et le site SharePoint."],
+                ["Orchestrer les événements", "Du concept à la coordination des intervenants : animations, photobooth, scénographie. Des moments où le programme ne se lit plus, il se vit."]] },
       { label: "Le système", h: "Un univers visuel pensé pour vivre sur tous les supports.",
         cards: [["Identité graphique", "Un langage commun : principes de composition, couleurs, typographies et éléments graphiques, pour que chaque communication soit reconnaissable."],
                 ["Motion design", "Des principes d'animation et de narration visuelle, pour les vidéos pédagogiques, les présentations métiers et les formats courts."],
@@ -425,9 +431,9 @@ const PROJETS = [
     ],
     focus: { label: "Focus : la charte", h: "Une lettre, et tout un programme.",
       p: ["Tout part de la charte graphique, et d'un nom : C-NUM, pour Continuité Numérique. L'idée à rendre visible est simple à dire et difficile à montrer : les données circulent d'un métier à l'autre, sans rupture.",
-          "La charte la traduit en cinq éléments, assez solides pour garantir la cohérence, assez souples pour que chaque équipe s'en serve. Un guide d'utilisation et un guide d'adoption l'accompagnent, pour qu'elle vive au-delà de l'équipe design."],
+          "La charte se décline en cinq éléments, assez solides pour garantir la cohérence, assez singuliers pour donner à chaque domaine sa propre identité. Comme un jeu des familles : chacun reconnaît la sienne, et toutes appartiennent au même jeu. Une façon de rendre lisible une organisation complexe par nature."],
       parts: [
-        { t: "L'empreinte du C", d: "Le C de Continuité devient la signature du programme. Ouvert et épais, il se pose comme un tampon sur chaque support : il encadre une question, une photo, un mot. Il devient aussi un jeu de langage, repris partout : « C-où ? », « C par là », C-News, C-Quizz. Une seule lettre suffit à reconnaître le programme.", src: "cnum-empreinte-c.webp", alt: "Le C orange de C-NUM posé comme un tampon sur une foule de collaborateurs illustrés, avec la question « C-où ? »", ar: "2 / 1" },
+        { t: "L'empreinte du Big C", d: "Ouvert, épais, toujours posé de la même façon : à lui seul, le C signe le programme. Il encadre une question, une photo, un mot, et se prête au jeu : « C-où ? », « C par là », C-News, C-Quizz.", src: "cnum-empreinte-c.webp", alt: "Le C orange de C-NUM posé comme un tampon sur une foule de collaborateurs illustrés, avec la question « C-où ? »", ar: "2 / 1" },
         { t: "La continuité, en une image", d: "Continuité numérique : un même fil de données, de la conception aux services. Le schéma du programme le dit sans un mot : un brin d'ADN dont chaque barreau prend la couleur d'un métier. Le fil ne se rompt pas, il relie.", src: "cnum-continuite.webp", alt: "Un brin d'ADN stylisé, dont les barreaux reprennent les couleurs des métiers du programme", ar: "16 / 9", contain: true, bg: "#d9eff3" },
         { t: "Une couleur par métier", d: "Un orange signature pour le programme, puis une couleur par domaine : violet pour la conception, fuchsia pour la fabrication, bleu pour le montage, vert pour les services, jaune pour la qualité. Chacune se décline en plusieurs intensités. Sur une affiche, la couleur dit déjà à qui l'on parle.", src: "cnum-palette.webp", alt: "Palette C-NUM : l'orange du programme et une couleur par domaine métier, chacune en plusieurs intensités", ar: "1580 / 480", contain: true, light: true },
         { t: "Un alphabet de formes", d: "Cercles, pilules, carrés, le C plein ou évidé, un sceau de validation : des formes simples qui se combinent à l'infini. Elles servent de cadres aux photos, de fonds aux affiches, de transitions dans les vidéos.", src: "cnum-univers.webp", alt: "Les formes de C-NUM assemblées sur fond bleu nuit : cercles, pilules, carrés, le C et un sceau", ar: "16 / 9" },
@@ -893,6 +899,11 @@ function lightbox() {
     im.src = A + g.src; im.alt = g.alt; im.className = g.light ? "light" : ""; dlg.querySelector(".cap").textContent = g.cap || ""; dlg.querySelector(".cnt").textContent = ` · ${i + 1} / ${LB.length}`; }
   document.querySelectorAll("[data-lb]").forEach(b => b.addEventListener("click", () => { show(+b.dataset.lb); dlg.showModal(); }));
 }
+function wireSteps() {
+  const els = document.querySelectorAll(".steps"); if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .2 });
+  els.forEach(el => { el.classList.add("reveal"); io.observe(el); });
+}
 function wireVideos() {
   document.querySelectorAll(".hero-vis video").forEach(v => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); } });
   document.querySelectorAll(".vid").forEach(box => {
@@ -977,7 +988,7 @@ function wireProc() {
   }));
 }
 function wire() {
-  wireVideos();
+  wireVideos(); wireSteps();
   wireProc();
   document.querySelectorAll("[data-scroll]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("realisations").scrollIntoView({ behavior: "smooth" }); }));
   lightbox();
