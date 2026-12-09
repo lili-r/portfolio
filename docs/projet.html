@@ -476,7 +476,10 @@ const PROJETS = [
         p: ["L'outil aide les entreprises à repenser leurs processus. Chaque contributeur décrit son propre travail dans un dialogue guidé, en 30 à 45 minutes ; l'outil rassemble ces récits en un seul processus partagé, puis amorce sa transformation.", "Il avait été développé par une équipe technique, sans designer. Il marchait, mais il n'avait ni direction visuelle cohérente ni véritable identité, et son nom provisoire ne convainquait pas."] },
       { label: "Le défi", h: "Donner une identité à un produit qui existe déjà.",
         list: ["Challenger le nom provisoire et en trouver un que toutes les parties prenantes portent", "Créer une direction visuelle cohérente pour une solution conçue sans designer", "Rendre le produit accessible et attachant, pour faciliter son adoption"] },
-      { label: "Démarche", h: "Faire émerger le nom ensemble, puis lui donner vie.",
+      { label: "L'atelier", always: true, h: "Avant le premier croquis, un atelier.",
+        p: ["Tout est parti d'un atelier de naming et de branding, conçu et animé avec les parties prenantes du projet. Ensemble, elles ont défini ce que le produit devait incarner, challengé son nom provisoire et fait émerger Kaizo.",
+            "C'est là que le concept s'est construit. Le logo, la mascotte et l'univers qui ont suivi n'ont fait que lui donner forme : parce qu'il avait été décidé ensemble, chacun pouvait le porter."] },
+      { label: "Démarche", h: "L'atelier d'abord, la forme ensuite.",
         steps: [["Réunir les parties prenantes", "Un atelier de naming et de branding, conçu et animé avec les acteurs du projet, pour qu'ils construisent ensemble ce que le produit devait incarner."],
                 ["Trouver le nom", "Le nom provisoire a été challengé en atelier. Kaizo en est sorti : il s'inspire de Kaizen (改善), le concept japonais d'amélioration continue. Un nom qui porte une idée de transformation, d'évolution et d'amélioration, exactement ce que l'outil promet."],
                 ["Choisir la mascotte", "Un poulpe, parce qu'il est multitâche et intelligent. Ses bras atteignent chaque recoin d'un processus, et il apprend à chaque réponse : la métaphore de l'outil lui-même."],
@@ -511,7 +514,7 @@ const PROJETS = [
     ],
     proud: { h: "Rendre attachant un produit tech, pour qu'on ait envie de l'adopter.",
       p: ["Au départ, c'était un outil efficace mais froid, pensé par des ingénieurs pour des ingénieurs. Le pari réussi : le rendre attendrissant. Avec un nom qui sonne juste et un petit poulpe pour l'incarner, le produit a cessé d'être un outil de plus : il est devenu quelqu'un qu'on a envie de rencontrer. Et c'est ce qui accélère son adoption."] },
-    learned: todo("optionnel") },
+    learned: { label: "Ma conviction", h: "Une image de marque forte se co-construit.", p: "La force d'une identité qui fonctionne se joue dès l'atelier du début de projet. Quand les parties prenantes construisent ensemble ce que le produit doit incarner, le concept est solide, et tout ce qui suit, du nom au poulpe, repose sur lui." } },
 
   { id: "onboarding", n: "04", name: "Onboarding en IA",
     disc: "Motion · Vidéo · IA générative",
@@ -838,7 +841,7 @@ function render(id) {
     <dl class="fiche">${p.fiche.map(([k, v], i) => `<div${p.ficheEss && i >= p.ficheEss ? " data-deep hidden" : ""}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
   </div>
 
-  ${p.deep.map(s => section(s, true)).join("")}
+  ${p.deep.map(s => section(s, !s.always)).join("")}
 
   ${p.team ? team(p.team) : ""}
   ${p.focus ? focus(p.focus) : ""}
@@ -861,7 +864,7 @@ function render(id) {
     </div>
   </section>
 
-  ${p.learned ? section({ label: "Ce que j'en retiens", h: p.learned.h || "Avec le recul.", p: [p.learned.p || p.learned] }, true) : ""}
+  ${p.learned ? section({ label: p.learned.label || "Ce que j'en retiens", h: p.learned.h || "Avec le recul.", p: [p.learned.p || p.learned] }, true) : ""}
   ${(p.then || []).map(x => section(x, true)).join("")}
 
   <section class="c sec" id="invite" aria-label="Lecture en profondeur">
