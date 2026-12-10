@@ -435,6 +435,11 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
 .reel-ui .t { display: grid; gap: 6px; }
 .reel-ui .k { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
 .reel-ui h2 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(26px, 3.4vw, 48px); letter-spacing: var(--title-track); line-height: 1; color: var(--chalk); }
+.reel-btns { display: flex; align-items: center; gap: 10px; }
+.reel-fs { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; background: rgba(236,235,230,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(236,235,230,.28); color: var(--chalk); transition: background .3s, color .3s; }
+.reel-fs svg { width: 16px; height: 16px; }
+.reel-fs:hover { background: var(--chalk); color: var(--night); }
+.reel:fullscreen video { object-fit: contain; background: #000; }
 .reel-play { display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 12px 20px 12px 14px; background: rgba(236,235,230,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(236,235,230,.28); color: var(--chalk); font-size: 14px; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
 .reel-play i { width: 34px; height: 34px; border-radius: 50%; background: var(--chalk); display: grid; place-items: center; transition: scale .5s var(--back); }
 .reel-play i::before { content: ""; margin-left: 3px; border-left: 10px solid var(--night); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; }
@@ -471,7 +476,7 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
       <img src="assets/showreel-poster.webp" alt="Image du showreel : un diner de nuit, enseigne néon rouge et liseré bleu, reflets sur le parking mouillé">
       <div class="reel-ui">
         <div class="t"><span class="k">Showreel · Motion design</span><h2>Le mouvement, en quelques images.</h2></div>
-        <span class="reel-play"><i aria-hidden="true"></i><span id="reel-lbl">Bientôt en ligne</span></span>
+        <span class="reel-btns"><button class="reel-fs" id="reel-fs" type="button" aria-label="Voir le showreel en plein écran" title="Plein écran"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><span class="reel-play"><i aria-hidden="true"></i><span id="reel-lbl">Bientôt en ligne</span></span></span>
       </div>
     </div>
   </div>
@@ -911,12 +916,18 @@ addEventListener("pageshow", () => document.querySelectorAll("[style*='view-tran
   const src = r.dataset.video;
   if (src) document.getElementById("reel-lbl").textContent = "Lancer le showreel";
   else { r.style.cursor = "default"; r.setAttribute("aria-disabled", "true"); r.setAttribute("aria-label", "Showreel, bientôt en ligne"); }
+  const fsb = document.getElementById("reel-fs"); if (!src) fsb.hidden = true;
   const play = () => {
-    if (!src || r.classList.contains("playing")) return;
-    const v = document.createElement("video");
+    if (!src) return null;
+    let v = r.querySelector("video"); if (v) return v;
+    v = document.createElement("video");
     v.src = src; v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = r.querySelector("img").src;
-    r.appendChild(v); r.classList.add("playing"); v.focus();
+    r.appendChild(v); r.classList.add("playing"); v.focus(); return v;
   };
+  fsb.addEventListener("click", e => {
+    e.stopPropagation(); const v = play(); if (!v) return;
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
   r.addEventListener("click", play);
   r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
 })();

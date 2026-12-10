@@ -138,6 +138,8 @@ button { font: inherit; color: inherit; }
 .vid .vctl svg { width: 15px; height: 15px; }
 .vid:fullscreen { background: #000; border-radius: 0; }
 .vid:fullscreen video { object-fit: contain; }
+.hero-vis.vid, .pstep .vis.vid, .panel .vis.vid { position: relative; }
+.vid:fullscreen img { display: none; }
 
 /* Étapes de la démarche : apparition en cascade au défilement */
 .steps.reveal .step { opacity: 0; translate: 0 18px; transition: opacity .6s var(--out), translate .6s var(--out); }
@@ -966,10 +968,19 @@ function wireSteps() {
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .2 });
   els.forEach(el => { el.classList.add("reveal"); io.observe(el); });
 }
+// Toutes les vidéos ont un bouton plein écran : on équipe celles qui n'en ont pas encore
+function addFs() {
+  document.querySelectorAll("main video, .c video, video").forEach(v => {
+    const box = v.parentElement; if (!box || v.controls || box.querySelector(".fs")) return;
+    box.classList.add("vid"); box.dataset.fsOnly = "1";
+    box.insertAdjacentHTML("beforeend", vctl({ silent: true }));
+  });
+}
 function wireVideos() {
   document.querySelectorAll(".hero-vis video").forEach(v => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); } });
   document.querySelectorAll(".vid").forEach(box => {
     const v = box.querySelector("video"), b = box.querySelector(".snd");
+    if (box.dataset.fsOnly) { wireFs(box, v); return; }
     const fail = () => { box.outerHTML = `<div class="fr todo-fr" style="--ar:16 / 9">Vidéo d'introduction<br><span class="todo" style="margin-top:8px">Fichier à renvoyer</span></div>`; };
     if (v.error) return fail();
     v.addEventListener("error", fail);
@@ -977,12 +988,16 @@ function wireVideos() {
     else if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .3 }).observe(v);
     if (b) b.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) v.play(); const l = v.muted ? "Activer le son" : "Couper le son";
       b.setAttribute("aria-pressed", String(!v.muted)); b.setAttribute("aria-label", l); b.title = l; b.innerHTML = v.muted ? ICO_SON.off : ICO_SON.on; });
-    const fs = box.querySelector(".fs");
-    if (fs) fs.addEventListener("click", () => {
-      if (document.fullscreenElement) return document.exitFullscreen();
-      if (box.requestFullscreen) box.requestFullscreen().then(() => v.play()).catch(() => {});
-      else if (v.webkitEnterFullscreen) { v.play(); v.webkitEnterFullscreen(); } // iPhone : plein écran natif de la vidéo
-    });
+    wireFs(box, v);
+  });
+}
+function wireFs(box, v) {
+  const fs = box.querySelector(".fs");
+  if (fs) fs.addEventListener("click", e => {
+    e.stopPropagation();
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (box.requestFullscreen) box.requestFullscreen().then(() => v.play()).catch(() => {});
+    else if (v.webkitEnterFullscreen) { v.play(); v.webkitEnterFullscreen(); } // iPhone : plein écran natif de la vidéo
   });
 }
 function wireVoice(card) {
@@ -1050,7 +1065,7 @@ function wireProc() {
   }));
 }
 function wire() {
-  wireVideos(); wireSteps();
+  addFs(); wireVideos(); wireSteps();
   wireProc();
   document.querySelectorAll("[data-scroll]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("realisations").scrollIntoView({ behavior: "smooth" }); }));
   lightbox();
