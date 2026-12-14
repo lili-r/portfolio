@@ -611,22 +611,22 @@ const PROJETS = [
     disc: "Projet personnel · Exploration IA · Logo",
     title: "Orbit, une marque fictive pour explorer l'IA",
     sumShort: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer.",
-    sum: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer. Le logo, lui, reste dessiné à la main : une trajectoire devenue ruban, puis lettre.",
+    sum: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer. Le logo est dessiné dans Illustrator, puis animé dans After Effects.",
     hero: { src: "orbit-logo-scene.webp", alt: "Logo Orbit projeté sur un écran devant un auditoire" },
-    fiche: [["Type", "Projet personnel, marque fictive"], ["Année", todo("année")], ["Outils", todo("outils d'IA testés")], ["Livrables", "Logo, symbole animé, mises en scène"]],
+    fiche: [["Type", "Projet personnel, marque fictive"], ["Année", "2026"], ["Outils", "Illustrator · After Effects"], ["Livrables", "Logo, symbole animé, mises en scène"]],
     ficheEss: 3,
-    deep: [{ label: "L'exploration", h: "Ce que l'IA change, et ce qu'elle ne change pas.", p: [todo("ce que tu cherchais à vérifier, et ce que tu en as retenu")] }],
-    process: { label: "Le logo", h: "D'une trajectoire à une lettre, en quatre gestes.", strip: true,
-      p: ["Le nom donnait l'image : une orbite. Tout le logo tient dans ce mouvement, tracé puis dédoublé, tordu, et enfin posé dans le mot."],
+    deep: [],
+    process: { label: "Le logo", h: "Le logo en quatre étapes.", strip: true,
+      p: ["Le nom a donné l'idée de départ : une orbite."],
       steps: [
-        { t: "La trajectoire", d: "Une ellipse inclinée, comme une orbite vue de biais. Le point de départ du O, et déjà l'idée d'un mouvement qui ne s'arrête pas.", src: "orbit-01-trajectoire.webp", alt: "Croquis : une ellipse inclinée et un point qui la parcourt" },
-        { t: "Le ruban", d: "La trajectoire se dédouble en une série de filets parallèles. La ligne devient une matière, presque un volume.", src: "orbit-02-ruban.webp", alt: "Croquis : la même ellipse dédoublée en une série de filets parallèles" },
-        { t: "La torsion", d: "Les filets se croisent en un point et le ruban se tord, comme une bande sans fin. D'un côté ils s'écartent, légers, comme en mouvement ; de l'autre ils se fondent en un plein.", src: "orbit-03-torsion.webp", alt: "Le O du logo annoté : le point de torsion, les filets qui s'écartent, puis qui se fondent en un plein" },
-        { t: "Le mot", d: "Le O prend place devant RBIT, composé dans une linéale grasse. Il déborde légèrement des lignes de capitale et de base, et son plein file sous le R : la trajectoire entraîne le mot.", src: "orbit-04-mot.webp", alt: "Le logo Orbit sur ses lignes de construction : hauteur de capitale, ligne de base, débord du O, plein qui file sous le R" },
+        { t: "La trajectoire", d: "Une ellipse inclinée, comme une orbite vue de biais. C'est la base du O.", src: "orbit-01-trajectoire.webp", alt: "Croquis : une ellipse inclinée et un point qui la parcourt" },
+        { t: "Le ruban", d: "L'ellipse est doublée en plusieurs lignes parallèles et prend de l'épaisseur.", src: "orbit-02-ruban.webp", alt: "Croquis : la même ellipse dédoublée en une série de filets parallèles" },
+        { t: "La torsion", d: "Les lignes se croisent en un point. D'un côté elles s'écartent, de l'autre elles se rejoignent en un trait plein.", src: "orbit-03-torsion.webp", alt: "Le O du logo annoté : le point de torsion, les filets qui s'écartent, puis qui se fondent en un plein" },
+        { t: "Le mot", d: "Le O se place devant RBIT, composé dans une linéale grasse. Il dépasse un peu des lignes, et son trait plein passe sous le R.", src: "orbit-04-mot.webp", alt: "Le logo Orbit sur ses lignes de construction : hauteur de capitale, ligne de base, débord du O, plein qui file sous le R" },
       ] },
     show: [
-      { label: "Le symbole", h: "Un ruban qui tourne sans fin.", p: [
-        "Seul, le O devient un symbole : un ruban qui se tord et tourne sur lui-même, comme une orbite qu'on ne finit jamais de parcourir."],
+      { label: "Le symbole", h: "Un symbole animé.", p: [
+        "Seul, le O devient un symbole : le ruban tourne sur lui-même, puis forme le mot."],
         gallery: [
           { video: "orbit-symbole.mp4", poster: "orbit-symbole-poster.webp", cap: "Les rubans se rejoignent et forment le mot", w: 6, ar: "3 / 4", silent: true },
           { src: "orbit-scene.webp", alt: "Le logo Orbit sur un grand écran bleu, devant une foule en silhouette", cap: "Le logo, sur grand écran", w: 6, ar: "3 / 4" },
@@ -636,7 +636,7 @@ const PROJETS = [
       { video: "orbit-toggle.mp4", poster: "orbit-toggle-poster.webp", cap: "Le verre liquide : un interrupteur bascule, puis le logo apparaît", w: 6, ar: "3 / 4" },
       { video: "orbit-meduse.mp4", poster: "orbit-meduse-poster.webp", cap: "Exploration de personnage : une méduse en points de lumière", w: 6, ar: "800 / 1066", silent: true },
     ],
-    proud: { h: todo("ce dont tu es le plus fière"), p: [] } },
+    proud: null },
 
   { id: "beaucachet", n: "08", name: "Beau Cachet",
     disc: "Projet personnel · Produit digital · Direction artistique · Motion design",
@@ -894,13 +894,13 @@ function render(id) {
   ${(p.after || []).map(x => section(x, true)).join("")}
   ${p.produced ? section({ label: "Ce que le projet a produit", h: "Une identité, et tout ce qui la fait vivre.", list: p.produced }, true) : ""}
 
-  <section class="c proud" aria-label="Ce dont je suis le plus fière">
+  ${p.proud ? `<section class="c proud" aria-label="Ce dont je suis le plus fière">
     <div class="s-label"><span class="slabel">Ce dont je suis le plus fière</span></div>
     <div class="s-body" style="display:grid;gap:24px">
       <h2>${p.proud.h}</h2>
       ${p.proud.p.map(t => `<p class="lead"${p.compact ? " data-deep hidden" : ""}>${t}</p>`).join("")}
     </div>
-  </section>
+  </section>` : ""}
 
   ${p.learned ? section({ label: p.learned.label || "Ce que j'en retiens", h: p.learned.h || "Avec le recul.", p: [p.learned.p || p.learned] }, true) : ""}
   ${(p.then || []).map(x => section(x, true)).join("")}
