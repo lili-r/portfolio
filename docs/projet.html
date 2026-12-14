@@ -597,14 +597,32 @@ const PROJETS = [
     ],
     proud: { h: "Un événement biculturel, et un vrai sentiment d'union.", p: ["Avoir conçu, en lien avec les équipes indiennes, un événement qui parle aux deux cultures. Après cette journée, le sentiment d'union était réel : il n'y avait plus deux équipes, mais une seule."] }, confidential: true },
 
-  { id: "sharepoint", n: "06", name: "Intranet SharePoint", soon: true,
-    disc: "Digital interne · UI",
+  { id: "sharepoint", n: "06", name: "Intranet SharePoint",
+    disc: "Direction artistique · UI · Illustration · Digital interne",
     title: "Un espace où l'information se trouve du premier coup",
-    sum: "L'espace SharePoint d'un programme interne. " + todo("le problème à résoudre"),
-    hero: { todo: "Capture SharePoint anonymisée, sans visage ni texte réel", src: "programme-tampon.webp", alt: "" },
-    fiche: [["Année", todo("année")], ["Rôle", todo("arborescence, maquette, intégration ?")], ["Livrables", "Espace SharePoint"]],
-    deep: [{ label: "Démarche", h: "Ranger avant de dessiner.", p: [todo("ta démarche")] }],
-    gallery: [{ todo: "Captures anonymisées de l'espace SharePoint", w: 12, ar: "16 / 7" }],
+    sumShort: "La page d'accueil SharePoint d'un programme interne : une direction artistique sombre et ordonnée, des illustrations isométriques et une page qui explique avant de détailler.",
+    sum: "La page d'accueil SharePoint d'un programme interne, pensée pour que chacun comprenne en quelques secondes de quoi il s'agit, pourquoi il existe et où trouver la suite. Une direction artistique sombre et ordonnée, des illustrations isométriques pour chaque pilier, et une page qui explique avant de détailler.",
+    hero: { src: "sp-hero.webp", alt: "Haut de la page d'accueil : « Bienvenue », un pilote casqué sur fond de lignes topographiques, puis « C'est quoi le programme ? »" },
+    fiche: [["Année", todo("année")], ["Rôle", "Direction artistique, UI, illustration"], ["Livrable", "Page d'accueil SharePoint"], ["Outil", "Figma"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Le parti pris", h: "Sérieux, sans être austère.", p: [
+        "Le moodboard a fixé le ton dès le départ : moderne, élégant, intuitif, sérieux, ordonné. Pour l'ambiance, un bleu sombre, des fonds abstraits et des lignes topographiques, comme une carte qu'on déplie.",
+        "Le contenu suit un ordre simple : d'abord comprendre (pourquoi, quel objectif, comment), puis découvrir l'univers en vidéo, puis les trois piliers du programme, et enfin aller plus loin."] },
+    ],
+    show: [
+      { label: "Le moodboard", h: "Textures, blocs et mises en page.", always: true, p: [
+        "Des références réunies par familles : textures de fond, blocs et composants, mises en page. Elles ont servi de boussole pour toute la page."],
+        gallery: [{ src: "sp-moodboard.webp", alt: "Moodboard : textures bleues et violettes, références de blocs et de mises en page, mots-clés de la direction artistique", cap: "Le moodboard", w: 12, ar: "2297 / 2133" }] },
+      { label: "Les illustrations", h: "Un dessin pour chaque pilier.", p: [
+        "Trois illustrations isométriques au trait, une par pilier du programme : la capacité, l'organisation et la performance, la communication et l'accompagnement."],
+        gallery: [
+          { src: "sp-illustrations.webp", alt: "Trois illustrations isométriques au trait : un site industriel, des bulles de dialogue autour d'un moteur, une boucle de production avec des avions", cap: "Les trois illustrations", w: 12, ar: "2268 / 1000", light: true },
+          { src: "sp-socles.webp", alt: "La section des trois piliers : chaque illustration dans une carte, avec son titre et son bouton « En savoir plus »", cap: "Les piliers dans la page", w: 12, ar: "1076 / 655", light: true },
+        ] },
+    ],
+    film: { video: "sp-scroll.mp4", poster: "sp-scroll-poster.webp", cap: "La page d'accueil, du haut de page aux piliers", silent: true },
+    gallery: [],
     proud: { h: todo("ce dont tu es le plus fière"), p: [] }, confidential: true },
 
   { id: "orbit", n: "07", name: "Orbit",
