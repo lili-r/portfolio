@@ -395,7 +395,7 @@ const who = (params.get("pour") || "").trim().slice(0, 30);
 /* ── Mesures de fréquentation (Umami, sans cookies) ──
    Renseigner UMAMI_ID (le « Website ID » du site dans cloud.umami.is) pour activer.
    On ne transmet jamais le prénom ni le contenu des mots : seulement des compteurs et des choix. */
-const UMAMI_ID = "";
+const UMAMI_ID = "04552622-1647-420c-acdc-00d72bc52a68";
 if (UMAMI_ID) {
   const sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
   sc.dataset.websiteId = UMAMI_ID; sc.dataset.domains = "voeux.julieramier.com"; document.head.append(sc);
