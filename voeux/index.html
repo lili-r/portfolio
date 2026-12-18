@@ -668,14 +668,31 @@ wv.addEventListener("loadedmetadata", () => { if (wv.currentTime < 1) wv.current
 update();
 
 /* Ouverture : un fondu vers la carte */
-function openCard() {
-  mesure("carte-ouverte", { personnalisee: who ? "oui" : "non", appareil: innerWidth >= 900 ? "ordinateur" : "mobile" });
-  const o = $("open"); o.classList.add("opened", "gone");
+function openCard(mode) {
+  const o = $("open");
+  if (o.classList.contains("gone")) return; /* déjà ouverte */
+  mesure("carte-ouverte", { personnalisee: who ? "oui" : "non", appareil: innerWidth >= 900 ? "ordinateur" : "mobile", geste: mode === "defilement" ? "defilement" : "toucher" });
+  o.classList.add("opened", "gone");
+  if (mode === "defilement") { /* on arrive toujours sur les vœux : l'élan du geste est neutralisé un court instant */
+    const h = document.documentElement; h.style.overflow = "hidden"; scrollTo(0, 0);
+    [120, 350, 700].forEach(t => setTimeout(() => scrollTo(0, 0), t));
+    setTimeout(() => { h.style.overflow = ""; scrollTo(0, 0); }, 900);
+  }
   setTimeout(() => bloomVid.pause(), 1500);
   wvPlay();
   setTimeout(() => $(SL[0][0]).focus({ preventScroll: true }), reduce ? 0 : 1400);
 }
-$("gate").addEventListener("click", openCard);
+$("gate").addEventListener("click", () => openCard("toucher"));
+/* défiler sur la fleur d'ouverture l'ouvre aussi, comme si on l'avait touchée */
+(() => {
+  const parDefilement = () => openCard("defilement");
+  let y0 = null;
+  addEventListener("wheel", e => { if (Math.abs(e.deltaY) > 4) parDefilement(); }, { passive: true });
+  addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchmove", e => { if (y0 !== null && Math.abs(e.touches[0].clientY - y0) > 24) { y0 = null; parDefilement(); } }, { passive: true });
+  addEventListener("keydown", e => { if (["ArrowDown", "PageDown", "End", " "].includes(e.key) && !$("open").classList.contains("gone") && e.target === document.body) parDefilement(); });
+  addEventListener("scroll", () => { if (scrollY > 8) parDefilement(); }, { passive: true });
+})();
 /* vidéo d'éclosion : l'image fixe reste en dessous (chargement, économie de données, mouvement réduit) */
 const bloomVid = document.querySelector(".bloom video");
 if (!reduce && !fromHash) {
