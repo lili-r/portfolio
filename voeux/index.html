@@ -115,7 +115,7 @@ h1 em { font-style: italic; color: #F7C6C9; }
 .voeu .v4 { justify-self: center; margin-top: -.02em; font-family: "Bodoni Moda", var(--serif); font-style: italic; font-size: clamp(76px, 15vw, 196px); line-height: .9; color: var(--blush); }
 
 /* la scène : une seule fleur, fixe, derrière les vœux puis derrière les réglages */
-.stage { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); overflow-x: clip; text-align: center; background: var(--velvet); }
+.stage { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); overflow: clip; text-align: center; background: var(--velvet); }
 .viz { position: sticky; top: 0; z-index: 1; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
 /* la zone visible de la fleur : un simple cadre qui masque le débordement (plus fiable sur iPhone qu'un clip-path) */
 .vizc { position: absolute; left: 0; right: 0; top: 0; height: var(--vis, 100svh); overflow: hidden; background: var(--velvet); }
@@ -251,7 +251,7 @@ h1 em { font-style: italic; color: #F7C6C9; }
 .mb-th { position: relative; width: 44px; height: 44px; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 1px var(--line); }
 .mb-th button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; cursor: pointer; background: var(--blush); color: var(--deep); font-size: 12px; line-height: 1; }
 
-.end { border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px); display: grid; justify-items: center; gap: 18px; }
+.end { position: relative; z-index: 3; border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px); display: grid; justify-items: center; gap: 18px; }
 .end h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; }
 .end h2 em { font-style: italic; color: #F7C6C9; }
 .why { max-width: 44ch; color: var(--soft); font-size: 15px; }
@@ -267,7 +267,8 @@ h1 em { font-style: italic; color: #F7C6C9; }
 .ps .sign { margin-top: 10px; font-family: "Bodoni Moda", var(--serif); font-size: clamp(26px, 2.6vw, 34px); letter-spacing: .08em; text-transform: uppercase; color: var(--blush); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ps .sign b { font-family: "Ballet", var(--serif); font-weight: 400; text-transform: none; font-size: 1.7em; line-height: .5; color: var(--or); vertical-align: -.14em; margin-left: .25em; letter-spacing: 0; }
-.duo { display: flex; justify-content: space-between; padding-block: 28px 36px; }
+.duo { position: relative; z-index: 3; display: flex; justify-content: center; padding-block: 28px 36px; }
+.duo .site { font-size: 12px; letter-spacing: .3em; color: var(--soft); }
 
 .wp { position: fixed; inset: 0; z-index: 20; background: rgba(30,3,9,.9); display: grid; place-items: center; padding: 20px; }
 .wp[hidden] { display: none; }
@@ -363,7 +364,7 @@ h1 em { font-style: italic; color: #F7C6C9; }
     </div>
   </section>
 
-  <footer class="duo"><span class="caps">Julie Ramier</span><span class="caps">×</span><span class="caps" id="duo-who">Vous</span></footer>
+  <footer class="duo"><span class="site">julieramier.com</span></footer>
 
   <div class="wp" id="wp" hidden role="dialog" aria-modal="true" aria-label="Votre fond d'écran">
     <div class="wp-in">
@@ -383,7 +384,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /* Pour qui ? ?pour=Claire dans le lien */
 const params = new URLSearchParams(location.search);
 const who = (params.get("pour") || "").trim().slice(0, 30);
-if (who) { $("g-for").textContent = `Pour ${who}`; $("g-for").hidden = false; $("lt").textContent = who[0].toUpperCase(); $("voeu").setAttribute("aria-label", `${who}, je vous souhaite le meilleur pour cette belle année 2027`); $("for").textContent = `${who.slice(1)}, je vous souhaite le`; $("duo-who").textContent = who; }
+if (who) { $("g-for").textContent = `Pour ${who}`; $("g-for").hidden = false; $("lt").textContent = who[0].toUpperCase(); $("voeu").setAttribute("aria-label", `${who}, je vous souhaite le meilleur pour cette belle année 2027`); $("for").textContent = `${who.slice(1)}, je vous souhaite le`;  }
 
 /* 5 curseurs : [id, libellé gauche, libellé droit, adjectif gauche, adjectif droit] — des noms, pour parler à tout le monde */
 const SL = [
