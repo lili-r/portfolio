@@ -26,3 +26,8 @@ Lien personnalisé : `https://voeux.julieramier.com/?pour=Prénom`. Page en `noi
 
 ## À surveiller
 - iPhone : le fondu lumière a posé problème dans l'app Claude ; à revérifier dans Safari sur le vrai site.
+
+## Mise en ligne (Vercel)
+- Projet Vercel relié au dépôt `portfolio`, **Root Directory = `voeux`**.
+- La carte vit sur la branche **`voeux-2027`** (pas sur `main`) : le domaine `voeux.julieramier.com` est relié à cette branche dans Settings → Domains → Git Branch.
+- Chaque poussée sur `voeux-2027` met le site à jour automatiquement.
