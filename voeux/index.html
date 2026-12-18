@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 en nuances</title>
+<meta name="description" content="Faites le point, choisissez votre cap : une carte de vœux à composer soi-même. Belle année 2027 — Julie Ramier.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5A0D19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 en nuances — Julie Ramier">
+<meta property="og:description" content="Faites le point, choisissez votre cap.">
+<meta property="og:image" content="https://voeux.julieramier.com/og.jpg">
+<meta property="og:url" content="https://voeux.julieramier.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%235A0D19'/%3E%3Cpath d='M16 6Q16 16 26 16Q16 16 16 26Q16 16 6 16Q16 16 16 6Z' fill='%23E8C98A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500&family=Ballet:opsz@16..72&display=swap">
+<style>
+:root {
+  --paper: #5A0D19;       /* papier bordeaux */
+  --velvet: #220309;      /* le velours autour de la fleur */
+  --deep: #3A0710;        /* creux, rebords */
+  --blush: #F3DCD6;       /* texte */
+  --soft: #D9A9A6;        /* texte secondaire */
+  --line: rgba(243,220,214,.18);
+  --or: #D9B26A;
+  --serif: "DM Serif Display", Didot, Georgia, serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.3,.7,.2,1);
+}
+/* la carte est volontairement sombre, quel que soit le thème */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #5A0D19; } }
+:root[data-theme="dark"] { --paper: #5A0D19; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* la couleur choisie teinte tout l'écran, en fondu */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #5A0D19; }
+@property --velvet { syntax: "<color>"; inherits: true; initial-value: #220309; }
+@property --deep { syntax: "<color>"; inherits: true; initial-value: #3A0710; }
+:root { transition: --paper .9s ease, --velvet .9s ease, --deep .9s ease; }
+body { background: var(--paper); color: var(--blush); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; }
+/* grain de papier, uni */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+button, input { font: inherit; color: inherit; }
+.caps { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--soft); }
+
+/* ───── Ouverture : la pivoine porte-bonheur (rendu Weave) ; on plonge dans son cœur ───── */
+.open { position: fixed; inset: 0; z-index: 10; overflow: hidden; background: #2A050C; transition: opacity 1.4s cubic-bezier(.4,0,.2,1), visibility 0s 1.4s; }
+.open.gone { opacity: 0; visibility: hidden; }
+.door { position: absolute; inset: 0; border: 0; padding: 0; margin: 0; width: 100%; height: 100%; background: none; cursor: pointer; display: block; }
+.bloom { position: absolute; inset: 0; background: url("pivoine-16-9.jpg") center / cover no-repeat; transform-origin: 50% 47%; animation: breathe 9s ease-in-out infinite alternate; }
+@keyframes breathe { from { scale: 1; } to { scale: 1.035; } }
+/* le cœur de la fleur, une lueur dorée qui pulse doucement */
+.heart { position: absolute; left: 50%; top: 47%; width: min(16vw, 22vh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,150,.35), transparent); mix-blend-mode: screen; animation: pulse 3.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; scale: .85; } }
+.flash { position: absolute; inset: 0; background: radial-gradient(45% 40% at 50% 47%, #FBE3C8 0%, #F0A98C 35%, #B23A4E 70%, #2A050C 100%); opacity: 0; pointer-events: none; transition: opacity .7s .6s; }
+.opened .bloom { animation-play-state: paused; }
+/* la pivoine s'ouvre et se referme en boucle, lentement */
+.bloom video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 47%; opacity: 0; transition: opacity 1.2s ease; }
+.bloom video.on { opacity: 1; }
+.bloom.vid { background-image: url("pivoine-bouton-16-9.jpg"); }
+.opened .heart { animation: none; opacity: 0; transition: opacity .4s; }
+
+.door .label { position: absolute; left: 0; right: 0; bottom: 8vh; display: grid; gap: 8px; text-align: center; transition: opacity .3s; }
+.door .label .who { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #F3DCD6; text-shadow: 0 1px 12px rgba(42,5,12,.9); }
+.door .label b em { color: #F7C6C9; }
+.door .label b { padding-inline: 16px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.15; color: #FBE7E3; text-shadow: 0 2px 22px rgba(42,5,12,.9); }
+.door .label span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #F3DCD6; text-shadow: 0 1px 12px rgba(42,5,12,.9); }
+.opened .door .label { opacity: 0; }
+.door:focus-visible { outline: 2px solid var(--or); outline-offset: -8px; }
+/* le tracé de construction (épure) posé sur la fleur */
+.trace { position: absolute; left: 50%; top: 47%; width: min(64vh, 86vw); aspect-ratio: 1; translate: -50% -50%; overflow: visible; pointer-events: none; transition: scale 1.8s cubic-bezier(.6,0,.2,1), opacity .9s; }
+.trace line, .trace circle:not(.nd), .trace path:not(.st) { fill: none; stroke: rgba(255,236,232,.38); stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.5,0,.2,1) var(--d) forwards; }
+.trace .nd { fill: #FFF3F0; opacity: 0; animation: appear .6s var(--d) forwards; }
+.trace .st { fill: #FFF3F0; opacity: .7; }
+.trace text { font-family: var(--sans); font-size: 1.45px; letter-spacing: .2em; text-transform: uppercase; fill: #FBE7E3; opacity: 0; animation: appear .8s var(--d) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+.opened .trace { opacity: 0; }
+.corner { position: absolute; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(251,231,227,.8); pointer-events: none; transition: opacity .3s; }
+.corner::before { content: "✦"; display: block; font-size: 11px; margin-bottom: 8px; }
+.tl { left: 22px; top: 22px; } .tr { right: 22px; top: 22px; text-align: right; }
+.bl { left: 22px; bottom: 22px; } .br { right: 22px; bottom: 22px; text-align: right; }
+.bl::before, .br::before { order: 2; }
+.opened .corner { opacity: 0; }
+@media (max-width: 560px) { .trace text { font-size: 2px; } .trace text[text-anchor="start"], .trace text[text-anchor="end"] { text-anchor: middle; } .trace text[text-anchor="start"] { transform: translate(-8px, 4px); } .trace text[text-anchor="end"] { transform: translate(8px, 4px); } .corner { font-size: 9px; } .tr, .br { display: none; } }
+@media (prefers-reduced-motion: reduce) { .trace line, .trace circle:not(.nd), .trace path:not(.st) { stroke-dashoffset: 0; } .trace .nd, .trace text { opacity: 1; } }
+.open .brand { position: absolute; left: 0; right: 0; top: 26px; text-align: center; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(243,220,214,.8); pointer-events: none; transition: opacity .3s; }
+.opened .brand { opacity: 0; }
+
+/* ───── Page : la fenêtre de l'année ───── */
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); text-align: center; }
+/* temps 1 de la page : les vœux posés dans la fleur, au même endroit que la fleur d'ouverture */
+.head { position: relative; z-index: 2; isolation: isolate; min-height: 100svh; padding: clamp(72px, 12vh, 140px) 16px; align-content: center; }
+.head::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(52% 46% at 50% 47%, rgba(48,5,14,.5), rgba(48,5,14,.28) 55%, rgba(48,5,14,0) 85%); }
+.head .voeu, .head .caps, .head .wish-main { text-shadow: 0 2px 30px rgba(30,3,9,.55); }
+.head .voeu .v2, .head .voeu .v4, .head .voeu .lt { mix-blend-mode: screen; }
+.top { display: flex; justify-content: space-between; padding-block: 24px; }
+.head { padding-block: clamp(72px, 11vw, 150px) clamp(56px, 8vw, 110px); display: grid; justify-items: center; gap: clamp(26px, 3vw, 40px); }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 8.4vw, 118px); line-height: .95; letter-spacing: -.01em; }
+h1 em { font-style: italic; color: #F7C6C9; }
+.wish-main { font-family: var(--sans); font-weight: 400; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65; max-width: 40ch; color: var(--blush); }
+/* les vœux en composition : une lettrine calligraphiée, des capitales didones, des italiques en décalé */
+.voeu { width: min(100%, 860px); display: grid; row-gap: clamp(10px, 1.6vw, 22px); margin-top: clamp(30px, 4.5vw, 56px); line-height: 1; font-weight: 400; letter-spacing: 0; }
+.voeu > span { display: block; }
+.voeu .v1 { justify-self: start; margin-left: 4%; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3.3vw, 42px); color: #F7C6C9; }
+.voeu .lt { font-family: "Ballet", "Snell Roundhand", cursive; font-optical-sizing: auto; font-style: normal; font-size: 3.8em; line-height: .5; color: #FFFFFF; text-shadow: 0 4px 30px rgba(255,255,255,.18); vertical-align: -.26em; margin-right: -.02em; }
+.voeu .v2 { justify-self: center; margin-top: -.05em; font-family: "Bodoni Moda", var(--serif); font-size: clamp(54px, 11.5vw, 150px); line-height: .9; letter-spacing: .03em; text-transform: uppercase; color: var(--blush); }
+.voeu .v2 i { font-family: var(--serif); font-size: .3em; letter-spacing: 0; text-transform: none; vertical-align: 1.5em; margin-right: .25em; color: #F7C6C9; }
+.voeu .v3 { justify-self: end; margin: .15em 6% 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3.3vw, 42px); color: #F7C6C9; }
+.voeu .v4 { justify-self: center; margin-top: -.02em; font-family: "Bodoni Moda", var(--serif); font-style: italic; font-size: clamp(76px, 15vw, 196px); line-height: .9; color: var(--blush); }
+
+/* la scène : une seule fleur, fixe, derrière les vœux puis derrière les réglages */
+.stage { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); overflow-x: clip; text-align: center; background: var(--velvet); }
+.viz { position: sticky; top: 0; z-index: 1; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
+/* la zone visible de la fleur : un simple cadre qui masque le débordement (plus fiable sur iPhone qu'un clip-path) */
+.vizc { position: absolute; left: 0; right: 0; top: 0; height: var(--vis, 100svh); overflow: hidden; background: var(--velvet); }
+.full { position: absolute; left: var(--vx, 0); top: var(--vy, 0); width: var(--vw, 100%); height: var(--vh, 100%); object-fit: cover; object-position: 50% 47%; transition: filter .8s var(--ease);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+/* lumière : un fondu direct vers la fleur de lumière, qui suit le curseur */
+/* lumière : le fondu est dessiné dans un canvas (fleur ouverte + fleur de lumière, calées au pixel), sans masque ni filtre CSS */
+.full.lumc { -webkit-mask-image: none; mask-image: none; opacity: 0; pointer-events: none; }
+.veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent calc(100% - 110px), var(--velvet)); }
+/* le décor (lignes, fil, étoile, pictos, mots) n'apparaît qu'au moment des réglages */
+.viz .win, .viz .team, .viz .board, .viz .floaters { opacity: var(--p, 1); }
+.ctrl { position: relative; z-index: 0; display: grid; justify-items: center; gap: 22px; padding: 62svh 16px clamp(48px, 8vw, 96px); }
+.ctrl .nu-name { font-size: 26px; }
+@media (min-width: 900px) {
+  .vizc { height: 100svh; }
+  .veil { opacity: var(--p, 1); background: linear-gradient(to left, var(--velvet) 0, var(--velvet) 40%, color-mix(in srgb, var(--velvet) 75%, transparent) 50%, transparent 64%),
+    radial-gradient(110% 100% at 34% 60%, transparent 50%, color-mix(in srgb, var(--velvet) 50%, transparent)),
+    linear-gradient(var(--velvet), transparent 10%, transparent 88%, var(--velvet)); }
+  /* le panneau des réglages a un fond plein : rien de la fleur (lignes, fil, étoile) ne passe dessous */
+  .ctrl { z-index: 2; width: min(520px, 40vw); min-height: 100svh; margin: 0 0 0 auto; padding: 12vh 5vw 12vh clamp(32px, 3vw, 48px); align-content: center; justify-items: start; text-align: left;
+    background: var(--velvet); box-shadow: -70px 0 70px -20px var(--velvet); }
+  .ctrl .nuance { justify-items: start; }
+  .ctrl .sliders { margin-top: 0; }
+  .ctrl .sum { text-align: left; }
+  .ctrl .mb { justify-items: start; }
+  .ctrl .mb-row { justify-content: flex-start; }
+  .ctrl .mots { justify-items: start; } .ctrl .mots input { text-align: left; }
+  .ctrl .pick { justify-items: start; } .ctrl .sws { justify-content: flex-start; }
+}
+/* la fenêtre découpée */
+.win { position: absolute; left: var(--wx, 50%); top: var(--wy, 50%); width: var(--wd, 300px); aspect-ratio: 1; translate: -50% -50%; margin: 0; pointer-events: none; }
+.win svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.win .hl { mix-blend-mode: screen; }
+.win .rim1 { fill: var(--deep); }
+.win .rim2 { fill: none; stroke: rgba(0,0,0,.35); stroke-width: .5; }
+.win .rim3 { fill: none; stroke: rgba(243,220,214,.22); stroke-width: .35; }
+/* audacieuse : les lignes de construction se dessinent puis tournent lentement */
+.win .lines { transform-origin: 50px 50px; animation: spin var(--lspin, 0s) linear infinite; }
+.win .lines * { fill: none; stroke: rgba(243,220,214,.42); stroke-width: .17; stroke-dasharray: 1; transition: stroke-dashoffset .5s var(--ease); }
+@keyframes spin { to { rotate: 360deg; } }
+/* en équipe : des pastilles-pictos, une de plus à mesure que l'équipe grandit */
+/* les trois mots, sur la fleur : lettrine Ballet dorée, capitales Bodoni */
+.board { position: absolute; left: 50%; bottom: calc(7% + 50px); translate: -50% 0; width: 92%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; pointer-events: none; text-shadow: 0 2px 18px rgba(20,2,6,.7); }
+.bw { font-family: var(--sans); font-weight: 500; font-size: clamp(12px, 3.3vw, 14px); letter-spacing: .32em; text-transform: uppercase; color: #FBE7E3; white-space: nowrap; animation: wIn .5s var(--ease); display: inline-flex; align-items: center; gap: 22px; }
+.bw + .bw::before { content: ""; width: 9px; height: 9px; margin-left: -12px; background: #E8C98A; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+@keyframes wIn { from { opacity: 0; translate: 0 6px; } }
+.team { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; display: flex; gap: 10px; pointer-events: none; }
+.tb { width: var(--tb, 34px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(150deg, rgba(255,255,255,.3), rgba(255,255,255,.1)); border: 1px solid rgba(255,255,255,.42);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 18px -10px rgba(0,0,0,.6);
+  opacity: 0; scale: .6; width: 0; margin-inline: -5px; transition: opacity .5s var(--ease), scale .6s cubic-bezier(.3,1.5,.5,1), width .5s var(--ease), margin .5s var(--ease); }
+.tb.on { opacity: 1; scale: 1; width: var(--tb, 34px); margin-inline: 0; }
+.tb svg { width: 52%; height: 52%; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 900px) { .team { left: 34%; bottom: 8%; } .tb { --tb: 40px; } .board { left: 34%; width: 56%; bottom: calc(8% + 62px); } .bw { font-size: 16px; } }
+/* dans l'ombre ↔ en lumière : une lueur chaude qui naît du cœur de la fleur et respire doucement */
+.win .halo { transform-origin: 50px 50px; transition: opacity .9s var(--ease); animation: glow 7s ease-in-out infinite alternate; }
+.win .halo circle { transition: r .9s var(--ease); }
+/* lumière + : effet digital — traînées lumineuses irisées, poussière d'étoiles, reflets irisés */
+.win .dg { mix-blend-mode: screen; opacity: var(--dgo, 0); transition: opacity .9s var(--ease); }
+.win .trails { transform-origin: 50px 50px; animation: spin var(--tsp, 90s) linear infinite; }
+.win .trails path { fill: none; stroke: url(#iri-g); stroke-width: var(--tw, .22); opacity: .8; }
+.win .dust circle { fill: #fff; opacity: 0; animation: twk var(--d, 3s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes twk { 50% { opacity: var(--o, .9); } }
+.win .iri { position: absolute; inset: 8%; border-radius: 50%; pointer-events: none; mix-blend-mode: soft-light; opacity: var(--iro, 0); transition: opacity .9s var(--ease);
+  background: conic-gradient(from 0deg, #8FF0FF, #C3A2FF, #FF8AD0, #FFD39A, #8FF0FF); -webkit-mask: radial-gradient(closest-side, #000 55%, transparent); mask: radial-gradient(closest-side, #000 55%, transparent); animation: spin 40s linear infinite; }
+/* continuité ↔ renouveau : un fil doré continu fait lentement le tour de la fleur */
+.win .fil { fill: none; stroke: #E8C98A; stroke-width: .38; stroke-linecap: round; stroke-dasharray: var(--fl, .5) 1; transform-origin: 50px 50px; rotate: -112deg;
+  opacity: var(--fo, .8); transition: stroke-dasharray 1s var(--ease), opacity 1s var(--ease); animation: fil 38s linear infinite; }
+@keyframes fil { to { stroke-dashoffset: -1; } }
+@keyframes glow { from { scale: .9; } to { scale: 1.06; } }
+.win .orbit { fill: none; stroke: rgba(217,178,106,.35); stroke-width: .7px; vector-effect: non-scaling-stroke; stroke-dasharray: 2 5; }
+.win .voyage { fill: #F2D59A; transition: opacity .5s; }
+/* vos images, en cartes flottantes autour de la fleur */
+.floaters { position: absolute; inset: 0; pointer-events: none; }
+.fl { position: absolute; width: clamp(64px, 19vw, 150px); aspect-ratio: 1; border-radius: 50% !important; background: center / cover no-repeat; box-shadow: 0 0 0 1px rgba(243,220,214,.35), 0 18px 30px -18px rgba(0,0,0,.7); animation: bob 6s ease-in-out infinite alternate; }
+.fl:nth-child(1) { left: 4%; top: 8%; border-radius: 50%; rotate: -4deg; }
+.fl:nth-child(2) { right: 4%; top: 14%; border-radius: 12%; rotate: 5deg; animation-delay: -2s; }
+.fl:nth-child(3) { left: 5%; bottom: 8%; border-radius: 12%; rotate: 6deg; animation-delay: -4s; }
+.fl:nth-child(4) { right: 5%; bottom: 5%; border-radius: 50%; rotate: -3deg; animation-delay: -1s; }
+@media (min-width: 900px) { .fl { width: clamp(90px, 9vw, 150px); } .fl:nth-child(1) { left: 6%; top: 12%; } .fl:nth-child(2) { right: auto; left: 54%; top: 16%; } .fl:nth-child(3) { left: 8%; bottom: 12%; } .fl:nth-child(4) { right: auto; left: 52%; bottom: 10%; } }
+@keyframes bob { to { translate: 0 -8px; } }
+.nuance { display: grid; justify-items: center; gap: 8px; }
+.nu-name { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; }
+.nu-name span { font-style: italic; }
+.sw { width: 22px; height: 22px; border-radius: 50%; background: var(--nu, #7A1530); box-shadow: 0 0 0 1px rgba(243,220,214,.5), 0 0 0 4px var(--paper), 0 0 0 5px rgba(243,220,214,.25); transition: background .5s; }
+.sum { margin-top: 14px; font-family: var(--serif); font-size: clamp(22px, 2.3vw, 30px); line-height: 1.25; max-width: 26ch; }
+.sum em { font-style: italic; color: #F7C6C9; }
+
+/* la couleur de la fleur */
+.pick { width: min(100%, 560px); display: grid; gap: 14px; justify-items: center; }
+.pick .caps b { font-weight: 500; color: var(--blush); }
+.sws { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.swb { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--c); box-shadow: 0 0 0 1px rgba(243,220,214,.3); transition: box-shadow .3s, scale .3s; }
+.swb:hover { scale: 1.08; }
+.swb[aria-checked="true"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--blush); }
+.swb:focus-visible, .sw-custom:focus-within { outline: 1px solid var(--or); outline-offset: 6px; }
+/* la 5e pastille : la couleur sur mesure */
+.sw-custom { position: relative; display: inline-block; background: none; box-shadow: inset 0 0 0 1px rgba(243,220,214,.6); }
+.sw-custom::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; transition: inset .3s, background .3s;
+  background: linear-gradient(var(--blush), var(--blush)) center / 11px 1px no-repeat, linear-gradient(var(--blush), var(--blush)) center / 1px 11px no-repeat; }
+.sw-custom.on::after { inset: 4px; background: var(--c); }
+.sw-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+/* trois mots */
+.mots { width: min(100%, 560px); display: grid; gap: 10px; justify-items: center; }
+.mots-row { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mots input { min-width: 0; background: rgba(243,220,214,.07); border: 1px solid rgba(243,220,214,.38); border-radius: 10px; padding: 11px 12px; color: var(--blush); font-family: var(--sans); font-size: 16px; text-align: left; cursor: text; transition: border-color .2s, background .2s; }
+.mots input::placeholder { color: rgba(243,220,214,.42); font-style: italic; }
+.mots input:hover { border-color: rgba(243,220,214,.6); }
+.mots input:focus { outline: none; border-color: var(--or); background: rgba(243,220,214,.11); }
+.mots .hint { font-size: 13px; color: var(--soft); }
+.dir { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--or); min-height: 1em; }
+.sliders { width: min(100%, 560px); display: grid; gap: 22px; margin-top: 18px; text-align: left; }
+.sl { display: grid; grid-template-columns: 1fr 1fr; row-gap: 8px; }
+.sl span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(243,220,214,.5); transition: color .3s; }
+.sl span + span { text-align: right; }
+.sl span.on { color: var(--blush); }
+.sl input { grid-column: 1 / -1; width: 100%; height: 22px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.sl input::-webkit-slider-runnable-track { height: 1px; background: rgba(243,220,214,.45); }
+.sl input::-moz-range-track { height: 1px; background: rgba(243,220,214,.45); }
+.sl input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6.5px; border-radius: 50%; background: var(--blush); transition: scale .2s; }
+.sl input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--blush); }
+.sl input:active::-webkit-slider-thumb { scale: 1.25; }
+.sl input:focus-visible { outline: 1px solid var(--or); outline-offset: 6px; }
+
+.mb { display: grid; justify-items: center; gap: 12px; margin-top: 10px; }
+.mb-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.mb-add { position: relative; display: inline-flex; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 13px; }
+.mb-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.mb-add:focus-within { outline: 1px solid var(--or); outline-offset: 4px; }
+.mb-add[hidden] { display: none; }
+.mb-th { position: relative; width: 44px; height: 44px; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 1px var(--line); }
+.mb-th button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; cursor: pointer; background: var(--blush); color: var(--deep); font-size: 12px; line-height: 1; }
+
+.end { border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px); display: grid; justify-items: center; gap: 18px; }
+.end h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; }
+.end h2 em { font-style: italic; color: #F7C6C9; }
+.why { max-width: 44ch; color: var(--soft); font-size: 15px; }
+.keep { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; justify-content: center; margin-top: 6px; }
+.cta { display: inline-block; padding: 14px 28px; border-radius: 999px; border: 0; cursor: pointer; font-size: 14px; letter-spacing: .04em; color: var(--deep); background: var(--blush); transition: background .25s; }
+.cta:hover { background: #FFFFFF; }
+.link { background: none; border: 0; padding: 0; cursor: pointer; font-size: 14px; color: var(--blush); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.dim { font-size: 13px; color: var(--soft); }
+.ps { margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); max-width: 44ch; display: grid; gap: 18px;
+  font-family: var(--sans); font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; color: var(--blush); }
+.ps i { font-style: normal; font-weight: 500; letter-spacing: .08em; color: var(--or); margin-right: 6px; }
+.ps p + p:not(.sign) { color: #F7C6C9; }
+.ps .sign { margin-top: 10px; font-family: "Bodoni Moda", var(--serif); font-size: clamp(26px, 2.6vw, 34px); letter-spacing: .08em; text-transform: uppercase; color: var(--blush); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ps .sign b { font-family: "Ballet", var(--serif); font-weight: 400; text-transform: none; font-size: 1.7em; line-height: .5; color: var(--or); vertical-align: -.14em; margin-left: .25em; letter-spacing: 0; }
+.duo { display: flex; justify-content: space-between; padding-block: 28px 36px; }
+
+.wp { position: fixed; inset: 0; z-index: 20; background: rgba(30,3,9,.9); display: grid; place-items: center; padding: 20px; }
+.wp[hidden] { display: none; }
+.wp-in { display: grid; gap: 16px; justify-items: center; text-align: center; max-width: 420px; }
+.wp-in img { max-height: 64vh; max-width: 100%; border-radius: 22px; }
+.wp.desk .wp-in { max-width: min(900px, 92vw); } .wp.desk .wp-in img { border-radius: 10px; }
+.fmt { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+.fmt button { border: 0; background: none; color: var(--blush); padding: 8px 18px; border-radius: 999px; cursor: pointer; font-size: 13px; letter-spacing: .04em; }
+.fmt button[aria-pressed="true"] { background: var(--blush); color: var(--deep); }
+
+@media (max-width: 560px) { .top .caps:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="open" id="open">
+  <button class="door" id="gate" type="button" aria-label="Ouvrir la carte de vœux">
+    <span class="bloom"><video muted loop playsinline preload="auto" poster="pivoine-bouton-16-9.jpg" aria-hidden="true"><source src="pivoine-boucle-hd.mp4" type="video/mp4"></video></span><span class="heart"></span><svg class="trace" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="-30" x2="50" y2="130" pathLength="1" style="--d:0.00s"/><line x1="-40" y1="50" x2="140" y2="50" pathLength="1" style="--d:0.18s"/><circle cx="50" cy="50" r="30" pathLength="1" style="--d:0.36s"/><circle cx="50" cy="50" r="46" pathLength="1" style="--d:0.54s"/><path d="M50 4 L96 50 L50 96 L4 50 Z" pathLength="1" style="--d:0.72s"/><circle class="nd" cx="50" cy="4" r=".42" style="--d:1.50s"/><circle class="nd" cx="96" cy="50" r=".42" style="--d:1.58s"/><circle class="nd" cx="50" cy="96" r=".42" style="--d:1.66s"/><circle class="nd" cx="4" cy="50" r=".42" style="--d:1.74s"/><text x="50" y="1" text-anchor="middle" style="--d:1.90s">Se poser</text><text x="98.5" y="48.6" text-anchor="start" style="--d:2.02s">Choisir sa direction</text><text x="50" y="100.6" text-anchor="middle" style="--d:2.14s">La garder en vue</text><text x="1.5" y="48.6" text-anchor="end" style="--d:2.26s">Faire le point</text><path class="st" d="M-32 48.7Q-32 50 -30.7 50Q-32 50 -32 51.3Q-32 50 -33.3 50Q-32 50 -32 48.7Z"/><path class="st" d="M132 48.7Q132 50 133.3 50Q132 50 132 51.3Q132 50 130.7 50Q132 50 132 48.7Z"/></svg><span class="flash"></span>
+    <span class="label"><span class="who" id="g-for" hidden></span><b>Faites le point, <em>choisissez votre cap.</em></b><span>Touchez son cœur</span></span>
+  </button>
+  <p class="corner tl" aria-hidden="true">Pivoine porte-bonheur</p>
+  <p class="corner tr" aria-hidden="true">Le rituel de janvier</p>
+  <p class="corner bl" aria-hidden="true">2027 en nuances</p>
+  <p class="corner br" aria-hidden="true">Julie Ramier</p>
+</div>
+
+<div class="wrap">
+
+
+  <main class="stage">
+    <div class="viz" id="viz"><div class="vizc" id="vizc">
+      <video class="full" id="full" muted loop playsinline preload="auto" poster="pivoine-16-9.jpg" aria-hidden="true"><source src="pivoine-boucle-hd.mp4" type="video/mp4"></video>
+      <canvas class="full lumc" id="lumc" aria-hidden="true"></canvas>
+      <i class="veil" aria-hidden="true"></i>
+      <figure class="win" aria-label="Votre fleur de l'année">
+        <svg class="back" viewBox="-8 -8 116 116" aria-hidden="true"><defs></defs>
+          <g class="lines" id="lines"><circle cx="50" cy="50" r="58" pathLength="1"/><circle cx="50" cy="50" r="67" pathLength="1"/><line x1="-14" y1="-14" x2="114" y2="114" pathLength="1"/><line x1="114" y1="-14" x2="-14" y2="114" pathLength="1"/><path d="M50 -20 L120 50 L50 120 L-20 50 Z" pathLength="1"/><line x1="-28" y1="50" x2="128" y2="50" pathLength="1"/><line x1="50" y1="-28" x2="50" y2="128" pathLength="1"/></g>
+        </svg>
+        <svg class="front" viewBox="-8 -8 116 116" aria-hidden="true">
+          <ellipse class="fil" id="fil" cx="50" cy="50" rx="47" ry="44" pathLength="1"/>
+          <ellipse class="orbit" id="orbit" cx="50" cy="50" rx="58" ry="46"/>
+          <path class="voyage" id="voyage" d="M0 -2.4Q0 0 2.4 0Q0 0 0 2.4Q0 0 -2.4 0Q0 0 0 -2.4Z"/>
+        </svg>
+      </figure>
+      <div class="board" id="board" aria-hidden="true"></div>
+      <div class="team" id="team" aria-hidden="true"></div>
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+    </div></div>
+    <section class="head">
+    <p class="caps">Le rituel de janvier</p>
+    <h1 class="voeu" id="voeu" aria-label="Je vous souhaite le meilleur pour cette belle année 2027"><span class="v1"><span class="lt" id="lt" aria-hidden="true">J</span><span id="for">e vous souhaite le</span></span><span class="v2">meilleur</span><span class="v3">pour cette belle année</span><span class="v4">2027</span></h1>
+    <p class="wish-main">Un cap qui vous ressemble, des projets qui vous portent et de beaux moments à partager.</p>
+    </section>
+    <div class="ctrl">
+    <div class="nuance" aria-live="polite">
+      <p class="caps">Votre nuance 2027</p>
+      <p class="nu-name"><i class="sw" id="sw"></i><span id="nu"></span></p>
+      <p class="dim">Choisissez sa couleur, puis réglez votre année.</p>
+    </div>
+    <div class="pick">
+      <div class="sws" id="sws" role="radiogroup" aria-label="La couleur de votre fleur"></div>
+    </div>
+    <div class="sliders" id="sliders"></div>
+    <div class="mots">
+      <p class="caps">Votre direction 2027 · en trois mots</p>
+      <p class="hint">Écrivez-les ici : ils apparaissent sur votre fleur.</p>
+      <div class="mots-row"><input type="text" id="m0" maxlength="16" placeholder="ex. Oser" aria-label="Premier mot" autocomplete="off"><input type="text" id="m1" maxlength="16" placeholder="ex. Transmettre" aria-label="Deuxième mot" autocomplete="off"><input type="text" id="m2" maxlength="16" placeholder="ex. Savourer" aria-label="Troisième mot" autocomplete="off"></div>
+    </div>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <div class="mb">
+      <div class="mb-row" id="mb-row">
+        <label class="mb-add" id="mb-add"><input type="file" id="mb-in" accept="image/*" multiple><span>+ Ajouter vos images autour de la fleur</span></label>
+      </div>
+      <p class="dim">Jusqu'à 4 images. Elles restent sur votre appareil.</p>
+    </div>
+    </div>
+  </main>
+
+  <section class="end" aria-labelledby="end-t">
+    <p class="caps">Faire le point en janvier 2028</p>
+    <h2 id="end-t">Gardez-la <em>sous les yeux.</em></h2>
+    <p class="why">Merci d'avoir pris ce petit moment pour vous. Belle année 2027, et à très vite.</p>
+    <div class="keep">
+      <button class="cta" type="button" id="wall">Garder ma carte en fond d'écran</button>
+      <button class="link" type="button" id="share">Partager</button>
+      <span class="dim" id="shared" aria-live="polite"></span>
+    </div>
+    <div class="ps">
+      <p><i>P.-S.</i> Vos projets, comme vos idées, méritent une direction qui leur ressemble. Une direction claire et un univers visuel cohérent avec votre stratégie, pour gagner en impact.</p>
+      <p>À l'écoute de vos projets, et toujours partante pour les challenger ensemble !</p>
+      <p class="sign"><span aria-hidden="true">Julie<b>R</b>amier</span><span class="sr">Julie Ramier</span></p>
+    </div>
+  </section>
+
+  <footer class="duo"><span class="caps">Julie Ramier</span><span class="caps">×</span><span class="caps" id="duo-who">Vous</span></footer>
+
+  <div class="wp" id="wp" hidden role="dialog" aria-modal="true" aria-label="Votre fond d'écran">
+    <div class="wp-in">
+      <div class="fmt" role="group" aria-label="Format du fond d'écran"><button type="button" data-f="phone" aria-pressed="true">Smartphone</button><button type="button" data-f="desk" aria-pressed="false">Ordinateur</button></div>
+      <img id="wp-img" alt="Votre fleur 2027 en fond d'écran">
+      <p class="dim">Sur téléphone : appui long sur l'image, puis « Enregistrer ». Ensuite, choisissez-la comme fond d'écran.</p>
+      <div class="keep"><button class="cta" type="button" id="wp-dl" hidden>Télécharger</button><span class="dim" id="wp-msg" aria-live="polite"></span><button class="link" type="button" id="wp-close">Fermer</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* Pour qui ? ?pour=Claire dans le lien */
+const params = new URLSearchParams(location.search);
+const who = (params.get("pour") || "").trim().slice(0, 30);
+if (who) { $("g-for").textContent = `Pour ${who}`; $("g-for").hidden = false; $("lt").textContent = who[0].toUpperCase(); $("voeu").setAttribute("aria-label", `${who}, je vous souhaite le meilleur pour cette belle année 2027`); $("for").textContent = `${who.slice(1)}, je vous souhaite le`; $("duo-who").textContent = who; }
+
+/* 5 curseurs : [id, libellé gauche, libellé droit, adjectif gauche, adjectif droit] — des noms, pour parler à tout le monde */
+const SL = [
+  ["rythme", "Calme", "Intensité", "calme", "intense"],
+  ["cap", "Prudence", "Audace", "prudente", "audacieuse"],
+  ["entour", "Solo", "Équipe", "", ""],
+  ["renouv", "Continuité", "Renouveau", "", ""],
+  ["lumiere", "Ombre", "Lumière", "", ""],
+];
+const fromHash = (location.hash.match(/v=([0-9a-f.]+)/i) || [])[1];
+/* 5 curseurs, la couleur (0-4), puis la teinte sur mesure en hexadécimal */
+const start = fromHash ? fromHash.split(".").map((x, i) => i < 6 ? Number(x) : x) : [55, 60, 45, 30, 48];
+const V = Object.fromEntries(SL.map(([id], i) => [id, Math.max(0, Math.min(100, start[i] ?? 50))]));
+/* la couleur de la fleur : la même pivoine, teintée */
+/* [nom, pastille, filtre, papier, velours, profond] : le velours est mesuré sur l'image teintée, pour que la vidéo se fonde dans l'écran */
+const COLS = [
+  ["Carmin", "#B3263F", "", "#5A0D19", "#220309", "#3A0710"],
+  ["Corail", "#E0533A", "hue-rotate(14deg) saturate(1.25) brightness(1.3)", "#6A1810", "#310203", "#430E08"],
+  ["Vieux rose", "#C08A96", "saturate(.35) hue-rotate(-8deg) brightness(1.9) contrast(.78)", "#553A42", "#36262B", "#36242A"],
+  ["Prune", "#6E2A57", "hue-rotate(-40deg) saturate(.75) brightness(.8)", "#3D1535", "#130310", "#260B21"],
+  ["Sur mesure", "#2F8F83", "", "", "", ""], /* la 5e : calculée depuis la couleur choisie */
+];
+/* couleur sur mesure : on teinte la pivoine rouge vers la couleur choisie */
+const hexToHsl = hex => { const n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let h = 0, s = 0;
+  if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; }
+  return [h, s, l]; };
+const hslToHex = (h, s, l) => { const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); }; return `#${f(0)}${f(8)}${f(4)}`; };
+const HUE_NAMES = [[12, "Rubis"], [32, "Corail"], [48, "Ambre"], [68, "Or"], [95, "Chartreuse"], [150, "Vert sauge"], [175, "Émeraude"], [200, "Bleu canard"], [235, "Bleu nuit"], [262, "Indigo"], [290, "Violet"], [318, "Prune"], [342, "Framboise"], [361, "Rubis"]];
+function setCustom(hex) {
+  const [h, s, l] = hexToHsl(hex), rot = ((h - 349 + 540) % 360) - 180;
+  const sat = s < .08 ? .06 : Math.min(2.2, s / .65), br = Math.max(.55, Math.min(2.1, l / .43));
+  const name = l > .82 ? "Ivoire" : l < .14 ? "Encre" : s < .1 ? (l > .6 ? "Ivoire" : "Gris perle") : HUE_NAMES.find(([m]) => h < m)[1];
+  COLS[4] = [name, hex, `hue-rotate(${rot.toFixed(0)}deg) saturate(${sat.toFixed(2)}) brightness(${br.toFixed(2)})${l > .7 ? " contrast(.85)" : ""}`,
+    hslToHex(h, Math.min(s * .7, .5), .2), hslToHex(h, Math.min(s, .7), .07), hslToHex(h, Math.min(s * .8, .55), .12)];
+  const sw = document.querySelector(".sw-custom"); if (sw) { sw.style.setProperty("--c", hex); sw.querySelector("input").value = hex; }
+}
+setCustom(/^[0-9a-f]{6}$/i.test(start[6] ?? "") ? "#" + start[6] : "#2F8F83");
+let col = Math.max(0, Math.min(COLS.length - 1, Math.round(start[5] ?? 0) || 0));
+$("sws").innerHTML = COLS.slice(0, 4).map(([n, h], i) => `<button type="button" class="swb" role="radio" aria-checked="${i === col}" aria-label="${n}" title="${n}" data-i="${i}" style="--c:${h}"></button>`).join("")
+  + `<label class="swb sw-custom" title="Couleur sur mesure" data-i="4" style="--c:${COLS[4][1]}"><input type="color" value="${COLS[4][1]}" aria-label="Choisir une couleur sur mesure"></label>`;
+$("sws").addEventListener("click", e => { const b = e.target.closest("button.swb"); if (!b) return; col = +b.dataset.i; update(); tuning(); });
+const cin = document.querySelector(".sw-custom input");
+cin.addEventListener("input", () => { setCustom(cin.value); col = 4; update(); tuning(); });
+cin.addEventListener("click", () => { col = 4; update(); });
+$("sws").addEventListener("keydown", e => {
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
+  col = (col + d + 5) % 5; update(); (col === 4 ? cin : $("sws").children[col]).focus(); tuning();
+});
+const teamCount = () => Math.max(0, Math.round(V.entour / 100 * 6.4 - .4));
+/* calme : pâle et désaturé ; intensité : saturé, contrasté, électrique */
+/* la fleur de lumière garde seulement la teinte choisie (pas d'éclaircissement en plus, sinon elle brûle) */
+const lightFilter = () => { const hr = (COLS[col][2].match(/hue-rotate\([^)]*\)/) || [""])[0]; return `${hr} saturate(${lerp(.55, 1.35, V.rythme / 100).toFixed(2)})`.trim(); };
+/* dessine la version lumière révélée depuis le cœur (cx, cy), comme sur la page */
+function drawLight(x, li, dx, dy, dw, dh, hx, hy, lm) {
+  if ("filter" in x) x.filter = lightFilter() || "none";
+  x.globalAlpha = lm; x.drawImage(li, dx, dy, dw, dh); x.globalAlpha = 1;
+  if ("filter" in x) x.filter = "none";
+}
+const lightMix = () => Math.min(1, Math.max(0, (V.lumiere / 100 - .5) / .45));
+const flowerFilter = () => { const r = V.rythme / 100, lu = V.lumiere / 100;
+  return `${COLS[col][2]} saturate(${lerp(.28, 1.95, r ** 1.15).toFixed(2)}) contrast(${lerp(.82, 1.3, r).toFixed(2)}) brightness(${(lerp(1.22, 1, r) * lerp(.92, 1.06, lu)).toFixed(2)})`.trim(); };
+
+$("sliders").innerHTML = SL.map(([id, l, r]) => `
+  <div class="sl"><span id="${id}-l">${l}</span><span id="${id}-r">${r}</span>
+  <input type="range" id="${id}" min="0" max="100" value="${V[id]}" aria-label="${l} ou ${r}"></div>`).join("");
+$("sliders").addEventListener("input", e => { V[e.target.id] = +e.target.value; update(); tuning(); });
+/* quand on règle, la fleur se rétrécit pour qu'on la voie en entier ; elle regrandit au repos */
+let tuneTimer = null;
+function tuning(hold) {
+  document.querySelector(".stage").classList.add("tuning"); clearTimeout(tuneTimer);
+  if (!hold) tuneTimer = setTimeout(() => document.querySelector(".stage").classList.remove("tuning"), 2200);
+}
+$("sliders").addEventListener("pointerdown", () => tuning(true));
+/* trois mots, gardés dans le lien partagé */
+const MOTS = [0, 1, 2].map(i => $("m" + i));
+const fromMots = (location.hash.match(/[&#]m=([^&]*)/) || [])[1];
+if (fromMots) decodeURIComponent(fromMots).split("|").slice(0, 3).forEach((w, i) => MOTS[i].value = w.slice(0, 16));
+const mots = () => MOTS.map(m => m.value.trim()).filter(Boolean);
+const esc = t => t.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+function showMots() {
+  const prev = [...$("board").children].map(e => e.dataset.w);
+  $("board").innerHTML = mots().map((w, i) => `<span class="bw" data-w="${esc(w)}" style="${prev[i] === w || (prev[i] && w.startsWith(prev[i].slice(0, 1))) ? "animation:none" : ""}">${esc(w)}</span>`).join("");
+}
+MOTS.forEach(m => m.addEventListener("input", showMots)); showMots();
+addEventListener("pointerup", () => { if (document.querySelector(".stage").classList.contains("tuning")) tuning(); });
+$("sliders").addEventListener("keydown", e => { if (/Arrow|Page|Home|End/.test(e.key)) tuning(); });
+
+/* La fenêtre : une découpe en fleur. n pétales (équipe), profondeur (audace) */
+function flower(n, depth, R, cx = 50, cy = 50) {
+  let d = "";
+  for (let i = 0; i <= 360; i++) {
+    const a = i / 360 * Math.PI * 2 - Math.PI / 2;
+    const r = R * (1 - depth) + R * depth * Math.abs(Math.cos(a * n / 2 + Math.PI / 2 * (n % 2)));
+    d += `${i ? "L" : "M"}${(cx + Math.cos(a) * r).toFixed(2)} ${(cy + Math.sin(a) * r).toFixed(2)}`;
+  }
+  return d + "Z";
+}
+
+/* Images de la personne : elles restent dans le navigateur, jamais envoyées */
+const imgs = [];
+function renderFloaters() {
+  $("floaters").innerHTML = "";
+  imgs.forEach(m => { const d = document.createElement("i"); d.className = "fl"; d.style.backgroundImage = `url("${m.url}")`; $("floaters").append(d); });
+}
+function renderThumbs() {
+  const row = $("mb-row");
+  row.querySelectorAll(".mb-th").forEach(t => t.remove());
+  imgs.forEach((m, i) => {
+    const d = document.createElement("div"); d.className = "mb-th"; d.style.backgroundImage = `url("${m.url}")`;
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", `Retirer l'image ${i + 1}`);
+    b.addEventListener("click", () => { URL.revokeObjectURL(m.url); imgs.splice(i, 1); renderThumbs(); });
+    d.append(b); row.insertBefore(d, $("mb-add"));
+  });
+  $("mb-add").hidden = imgs.length >= 4;
+  renderFloaters();
+}
+$("mb-in").addEventListener("change", async e => {
+  for (const f of [...e.target.files].filter(f => f.type.startsWith("image/")).slice(0, 4 - imgs.length)) {
+    const url = URL.createObjectURL(f), el = new Image(); el.src = url;
+    try { await el.decode(); imgs.push({ url, el }); } catch { URL.revokeObjectURL(url); }
+  }
+  e.target.value = ""; renderThumbs();
+});
+
+/* La nuance de l'année : la couleur choisie
+   et son adjectif (continuité/renouveau × dans l'ombre/en lumière × en solo/en équipe) : 6 × 8 = 48 nuances */
+/* index : renouveau ×4 + en lumière ×2 + en équipe ×1 */
+const ADJS = ["feutré", "profond", "satiné", "ambré", "tamisé", "nocturne", "lumineux", "flamboyant"];
+function nuance() {
+  const b = COLS[col], a = ADJS[(V.renouv >= 50 ? 4 : 0) + (V.lumiere >= 50 ? 2 : 0) + (V.entour >= 50 ? 1 : 0)];
+  return { name: `${b[0]} ${a}`, hex: b[1] };
+}
+
+const word = (id, l, r) => { const v = V[id], f = Math.abs(v - 50), w = (v >= 50 ? r : l).toLowerCase(); return f < 10 ? `un peu ${w}` : f > 38 ? `très ${w}` : w; };
+let shape = {};
+/* l'équipe : 6 pictos au trait (groupe, trinquer, cœur, échanges, idées, étoile), en pastilles */
+const ICONS = [
+  "M14.3 7.2a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0Z M9 9.6a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0Z M18.6 9.6a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0Z M8.6 18v-2.4a3.4 3.4 0 0 1 6.8 0V18 M4.4 18v-1.2a2.8 2.8 0 0 1 3-2.8 M19.6 18v-1.2a2.8 2.8 0 0 0-3-2.8",
+  "M6.5 4.5h4l-.4 4.8a1.6 1.6 0 0 1-3.2 0Z M8.5 11v6.5 M6.5 17.5h4 M13.5 4.5h4l-.4 4.8a1.6 1.6 0 0 1-3.2 0Z M15.5 11v6.5 M13.5 17.5h4",
+  "M12 19s-6.6-4.1-6.6-8.7A3.6 3.6 0 0 1 12 8.4a3.6 3.6 0 0 1 6.6 1.9C18.6 14.9 12 19 12 19Z",
+  "M5 6h8.5A1.5 1.5 0 0 1 15 7.5v4.5a1.5 1.5 0 0 1-1.5 1.5H9l-3 2.4v-2.4H5A1.5 1.5 0 0 1 3.5 12V7.5A1.5 1.5 0 0 1 5 6Z M17.5 9.5h1A1.5 1.5 0 0 1 20 11v4.5a1.5 1.5 0 0 1-1.5 1.5H18v2l-2.4-2H12.5",
+  "M9.6 17.4h4.8 M10.2 19.8h3.6 M12 4.2a5 5 0 0 0-3 9c.6.5 1 1.2 1 2v.4h4v-.4c0-.8.4-1.5 1-2a5 5 0 0 0-3-9Z",
+  "M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6Z M17.6 14.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7Z",
+];
+$("team").innerHTML = ICONS.map(d => `<i class="tb"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i>`).join("");
+function placeTeam() {}
+/* l'effet digital : traînées (boucles irrégulières) et poussière d'étoiles, toujours les mêmes */
+const rng = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(2027);
+const TRAILS = Array.from({ length: 14 }, (_, i) => {
+  const R = 16 + i * 2.4 + rng() * 3, a1 = .05 + rng() * .09, a2 = .03 + rng() * .06, p1 = rng() * 6.3, p2 = rng() * 6.3, ox = (rng() - .5) * 5, oy = (rng() - .5) * 5;
+  const pts = Array.from({ length: 73 }, (_, j) => { const th = j / 72 * Math.PI * 2, r = R * (1 + a1 * Math.sin(2 * th + p1) + a2 * Math.sin(3 * th + p2)); return [50 + ox + Math.cos(th) * r, 50 + oy + Math.sin(th) * r]; });
+  return pts;
+});
+const DUST = Array.from({ length: 46 }, () => { const a = rng() * 6.3, r = Math.sqrt(rng()) * 50; return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r, .18 + rng() * .5, 2 + rng() * 3, -rng() * 4, .5 + rng() * .5]; });
+/* l'étoile voyageuse tourne en continu sur son orbite */
+const orbit = { rx: 58, ry: 46, a: 0, s: 1 };
+(function travel() {
+  orbit.a += reduce ? 0 : .006;
+  const X = 50 + Math.cos(orbit.a) * orbit.rx, Y = 50 + Math.sin(orbit.a) * orbit.ry;
+  $("voyage").setAttribute("transform", `translate(${X.toFixed(2)} ${Y.toFixed(2)}) scale(${orbit.s.toFixed(2)})`);
+  requestAnimationFrame(travel);
+})();
+function update() {
+  SL.forEach(([id]) => { $(id + "-l").classList.toggle("on", V[id] < 50); $(id + "-r").classList.toggle("on", V[id] >= 50); });
+  const t = id => V[id] / 100;
+  const [a, b] = SL.map(([id, , , l, r]) => word(id, l, r));
+  const rv = V.renouv, rf = Math.abs(rv - 50);
+  const ren = rf < 10 ? "entre continuité et renouveau" : rv >= 50 ? (rf > 38 ? "placée sous le signe du renouveau" : "pleine de renouveau") : (rf > 38 ? "dans la droite ligne de la précédente" : "dans la continuité");
+  $("sum").innerHTML = `Une année <em>${a}</em> et <em>${b}</em>, <em>${ren}</em>, vécue ${V.entour >= 50 ? "à plusieurs" : "en solo"}, ${V.lumiere >= 50 ? "en pleine lumière" : "à l'abri des regards"}.`;
+  const nu = nuance(); $("nu").textContent = nu.name; document.querySelector(".nuance").style.setProperty("--nu", nu.hex);
+  /* la couleur de la fleur */
+  [...$("sws").children].forEach((b, i) => { b.setAttribute("aria-checked", i === col); if (i < 4) b.tabIndex = i === col ? 0 : -1; });
+  cin.tabIndex = col === 4 ? 0 : -1;
+  document.querySelector(".sw-custom").classList.toggle("on", col === 4);
+  const ff = flowerFilter() || "none", R = document.documentElement.style;
+  wv.style.filter = ff;
+  /* continuité ↔ renouveau : la fleur respire à peine, ou se referme et refleurit */
+  half = lerp(3.6, 13.6, t("renouv") ** 1.6);
+  /* lumière : la fleur elle-même devient lumière (fondu vers sa version lumineuse) */
+  const lmx = lightMix();
+  drawLum(lmx, ff);
+  if (lmx > 0) { if (!wv.paused) wv.pause(); } else if (wv.paused && started && !reduce) wv.play().catch(() => {});
+  /* pendant le fondu, la fleur vidéo reste ouverte pour se superposer exactement à la fleur de lumière */
+  if (lmx > 0) half = 1.15; /* la fleur vidéo se cale sur la fleur ouverte, exactement sous la fleur de lumière */
+  const cn = 1 - t("renouv"); $("fil").style.setProperty("--fl", lerp(.06, .88, cn).toFixed(3)); $("fil").style.setProperty("--fo", lerp(.35, .95, cn).toFixed(2));
+  /* la forme : une fleur à 8 pétales */
+  const n = 8, depth = .16;
+  shape = { n, depth };
+  /* en équipe : de 0 à 6 pastilles */
+  const nc = teamCount();
+  [...$("team").children].forEach((tb, i) => tb.classList.toggle("on", i < nc));
+  /* audacieuse : les lignes se dessinent une à une, puis tournent */
+  const au = t("cap");
+  [...$("lines").children].forEach((l, i) => l.style.strokeDashoffset = (1 - Math.max(0, Math.min(1, (au - .35) * 2.6 - i * .12))).toFixed(3));
+  $("lines").style.setProperty("--lspin", au > .65 && !reduce ? `${lerp(120, 40, (au - .65) / .35).toFixed(0)}s` : "0s");
+  /* dans l'ombre ↔ en lumière : le halo grandit, la fleur s'éclaire, l'étoile brille */
+  const lu = t("lumiere");
+  orbit.s = lerp(.55, 1.25, lu); $("voyage").style.opacity = lerp(.35, 1, lu).toFixed(2);
+}
+/* la fleur en plein écran : la vidéo est placée pour que la fleur entière tienne à l'écran,
+   ses bords se fondent dans le velours ; le décor (lignes, halo, étoile) se cale sur la fleur */
+function layoutViz() {
+  const v = $("viz"), bw = v.clientWidth, bh = v.clientHeight, desk = innerWidth >= 900;
+  /* p : 0 pendant les vœux (cadrage de l'ouverture), 1 aux réglages (gros plan décentré) */
+  const hd = document.querySelector(".head"), p = Math.min(1, Math.max(0, -hd.getBoundingClientRect().top / (hd.offsetHeight * .75)));
+  const e = p * p * (3 - 2 * p), vis = desk ? bh : lerp(bh, bh * .6, e);
+  const H0 = Math.max(bh, bw * 9 / 16), fd0 = H0 * .84, cx0 = bw * .5, cy0 = bh * .5 + (.47 - .5) * H0;
+  const cx1 = bw * (desk ? .34 : .36), cy1 = desk ? bh * .6 : vis * .62;
+  const fd1 = desk ? Math.max(bh * 1.3, bw * .78) : Math.max(bw * 1.5, bh * .6 * 1.1);
+  const cx = lerp(cx0, cx1, e), cy = lerp(cy0, cy1, e), fd = lerp(fd0, fd1, e); /* fd : diamètre de la fleur */
+  v.style.setProperty("--p", e.toFixed(3)); v.style.setProperty("--vis", `${vis.toFixed(1)}px`);
+  const H = fd / .84, W = H * 16 / 9;  /* la fleur occupe 84 % de la hauteur de l'image */
+  const st = v.style;
+  st.setProperty("--vx", `${(cx - W / 2).toFixed(1)}px`); st.setProperty("--vy", `${(cy - H * .47).toFixed(1)}px`);
+  st.setProperty("--vw", `${W.toFixed(1)}px`); st.setProperty("--vh", `${H.toFixed(1)}px`);
+  st.setProperty("--wx", `${cx.toFixed(1)}px`); st.setProperty("--wy", `${cy.toFixed(1)}px`); st.setProperty("--wd", `${(desk ? bh * .95 : Math.min(bw * 1.05, vis * 1.2)).toFixed(1)}px`); /* le décor reste à l'échelle de l'écran */
+}
+addEventListener("resize", () => { layoutViz(); placeTeam(); }); layoutViz();
+let lvq = false; addEventListener("scroll", () => { if (lvq) return; lvq = true; requestAnimationFrame(() => { lvq = false; layoutViz(); }); }, { passive: true });
+/* la fleur vivante : la vidéo d'éclosion, lue en boucle autour de l'instant où elle est ouverte.
+   La boucle source est un aller-retour symétrique autour de MID : sauter de MID + half à MID − half ne se voit pas. */
+const wv = $("full"), MID = 15.1;
+let half = 3.6;
+let started = false;
+/* le fondu lumière, dessiné : fleur ouverte (teintée) puis fleur de lumière par-dessus, bords fondus */
+const LB = new Image(), LL = new Image(); LB.src = "pivoine-ouverte-video.jpg"; LL.src = "pivoine-lumiere-video.jpg";
+LB.onload = LL.onload = () => update();
+function drawLum(lm, ff) {
+  const cv = $("lumc");
+  if (!(lm > 0) || !LB.complete || !LL.complete || !LB.naturalWidth || !LL.naturalWidth) { cv.style.opacity = "0"; return; }
+  const cw = Math.min(1600, LB.naturalWidth), ch = Math.round(cw * LB.naturalHeight / LB.naturalWidth);
+  if (cv.width !== cw) { cv.width = cw; cv.height = ch; }
+  const x = cv.getContext("2d"); x.clearRect(0, 0, cw, ch);
+  const hasF = "filter" in x;
+  if (hasF) x.filter = ff || "none"; x.drawImage(LB, 0, 0, cw, ch);
+  if (hasF) x.filter = lightFilter() || "none"; x.globalAlpha = lm; x.drawImage(LL, 0, 0, cw, ch); x.globalAlpha = 1; if (hasF) x.filter = "none";
+  x.globalCompositeOperation = "destination-in";
+  const gh = x.createLinearGradient(0, 0, cw, 0); gh.addColorStop(0, "rgba(0,0,0,0)"); gh.addColorStop(.09, "#000"); gh.addColorStop(.91, "#000"); gh.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = gh; x.fillRect(0, 0, cw, ch);
+  const gv = x.createLinearGradient(0, 0, 0, ch); gv.addColorStop(0, "rgba(0,0,0,0)"); gv.addColorStop(.1, "#000"); gv.addColorStop(.9, "#000"); gv.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = gv; x.fillRect(0, 0, cw, ch);
+  x.globalCompositeOperation = "source-over";
+  cv.style.opacity = "1";
+}
+function wvPlay() { if (reduce) return; started = true; if (lightMix() > 0) return; wv.playbackRate = .85; wv.play().catch(() => {}); }
+(function wvLoop() {
+  if (!wv.paused && !wv.seeking) {
+    const st = Math.max(.05, MID - half), en = MID + half;
+    if (wv.currentTime >= en || wv.currentTime < st - .4) wv.currentTime = st;
+  }
+  requestAnimationFrame(wvLoop);
+})();
+wv.addEventListener("loadedmetadata", () => { if (wv.currentTime < 1) wv.currentTime = MID; }, { once: true });
+update();
+
+/* Ouverture : un fondu vers la carte */
+function openCard() {
+  const o = $("open"); o.classList.add("opened", "gone");
+  setTimeout(() => bloomVid.pause(), 1500);
+  wvPlay();
+  setTimeout(() => $(SL[0][0]).focus({ preventScroll: true }), reduce ? 0 : 1400);
+}
+$("gate").addEventListener("click", openCard);
+/* vidéo d'éclosion : l'image fixe reste en dessous (chargement, économie de données, mouvement réduit) */
+const bloomVid = document.querySelector(".bloom video");
+if (!reduce && !fromHash) {
+  bloomVid.parentNode.classList.add("vid");
+  bloomVid.addEventListener("playing", () => bloomVid.classList.add("on"), { once: true });
+  bloomVid.play().catch(() => { bloomVid.parentNode.classList.remove("vid"); bloomVid.remove(); });
+} else bloomVid.remove();
+if (fromHash) wvPlay();
+if (fromHash) $("open").classList.add("opened", "gone");
+
+/* Fond d'écran (1170 × 2532) : le papier, la fenêtre, les vœux */
+function loadImg(src) { return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; }); }
+async function wallpaper(fmt = "phone") {
+  const phone = fmt === "phone", W = phone ? 1170 : 2560, H = phone ? 2532 : 1440;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = "#220309"; x.fillRect(0, 0, W, H);
+  const ff = flowerFilter() || "none";
+  /* la fleur en plein cadre, teintée ; cx, cy : son cœur ; k : l'échelle du décor */
+  let cx, cy, k;
+  if (phone) {
+    const img = await loadImg("pivoine-macro-9-16.jpg"), s2 = H / img.naturalHeight;
+    if ("filter" in x) x.filter = ff;
+    x.drawImage(img, 0, 0, img.naturalWidth * s2, H);
+    const lmp = lightMix();
+    if (lmp > 0) { const li = await loadImg("pivoine-macro-lumiere-9-16.jpg"); if ("filter" in x) x.filter = "none"; drawLight(x, li, 0, 0, img.naturalWidth * s2, H, img.naturalWidth * s2 * .08, H * .47, lmp); if ("filter" in x) x.filter = ff; }
+    cx = img.naturalWidth * s2 * .08; cy = H * .47; k = W * 1.05 / 116;
+  } else {
+    const img = await loadImg("pivoine-16-9.jpg"), fd = H * 1.15, IH = fd / .84, IW = IH * 16 / 9;
+    cx = W * .36; cy = H * .56; k = H * .95 / 116;
+    if ("filter" in x) x.filter = ff;
+    x.drawImage(img, cx - IW / 2, cy - IH * .47, IW, IH);
+    const lm = lightMix();
+    if (lm > 0) { const li = await loadImg("pivoine-lumiere-16-9.jpg"); if ("filter" in x) x.filter = "none"; drawLight(x, li, cx - IW / 2, cy - IH * .47, IW, IH, cx, cy, lm); }
+  }
+  if ("filter" in x) x.filter = "none";
+  const vg = x.createRadialGradient(cx, cy, Math.min(W, H) * .35, cx, cy, Math.max(W, H) * .95);
+  vg.addColorStop(0, "rgba(34,3,9,0)"); vg.addColorStop(1, "rgba(34,3,9,.55)"); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  /* lignes de construction (audace) */
+  const au = V.cap / 100;
+  if (au > .5) { x.save(); x.strokeStyle = `rgba(243,220,214,${(.15 + (au - .5) * .5).toFixed(2)})`; x.lineWidth = phone ? 2 : 2.4;
+    [58, 67].forEach(r => { x.beginPath(); x.arc(cx, cy, r * k, 0, Math.PI * 2); x.stroke(); });
+    [[-64, -64, 64, 64], [64, -64, -64, 64], [-78, 0, 78, 0], [0, -78, 0, 78]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(cx + a * k, cy + b * k); x.lineTo(cx + c2 * k, cy + d * k); x.stroke(); });
+    x.restore(); }
+  const lu = V.lumiere / 100;
+  /* continuité : un fil doré, continu, autour de la fleur */
+  { const cn = 1 - V.renouv / 100, L = lerp(.06, .88, cn), a0 = -Math.PI * .62;
+    x.save(); x.strokeStyle = `rgba(232,201,138,${lerp(.35, .95, cn).toFixed(2)})`; x.lineWidth = phone ? 3 : 3.4; x.lineCap = "round";
+    x.beginPath(); x.ellipse(cx, cy, 47 * k, 44 * k, 0, a0, a0 + L * Math.PI * 2); x.stroke(); x.restore(); }
+  /* l'étoile voyageuse et son orbite */
+  const orx = 58 * k, ory = 46 * k;
+  x.save(); x.setLineDash([6, 14]); x.strokeStyle = "rgba(217,178,106,.5)"; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy, orx, ory, 0, 0, Math.PI * 2); x.stroke(); x.restore();
+  const sxp = cx + Math.cos(-.7) * orx, syp = cy + Math.sin(-.7) * ory, st = lerp(12, 34, lu) * (phone ? 1 : 1.1);
+  x.fillStyle = "#E8C98A"; x.beginPath(); x.moveTo(sxp, syp - st); x.quadraticCurveTo(sxp, syp, sxp + st, syp); x.quadraticCurveTo(sxp, syp, sxp, syp + st); x.quadraticCurveTo(sxp, syp, sxp - st, syp); x.quadraticCurveTo(sxp, syp, sxp, syp - st); x.fill();
+  /* l'équipe : des pastilles de verre, sur une ligne */
+  const n = teamCount(), br = phone ? 42 : 36, gap = phone ? 26 : 22;
+  const rowW = n * br * 2 + (n - 1) * gap, rx0 = (phone ? W * .5 : W * .36) - rowW / 2 + br, ry = phone ? H * .93 : H * .9;
+  for (let i = 0; i < n; i++) {
+    const px = rx0 + i * (br * 2 + gap), py = ry;
+    x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 22; x.shadowOffsetY = 8;
+    const g = x.createLinearGradient(px - br, py - br, px + br, py + br); g.addColorStop(0, "rgba(255,255,255,.32)"); g.addColorStop(1, "rgba(255,255,255,.1)");
+    x.fillStyle = g; x.beginPath(); x.arc(px, py, br, 0, Math.PI * 2); x.fill(); x.restore();
+    x.lineWidth = 2; x.strokeStyle = "rgba(255,255,255,.45)"; x.beginPath(); x.arc(px, py, br - 1, 0, Math.PI * 2); x.stroke();
+    x.save(); const sc = br * 1.04 / 24; x.translate(px - 12 * sc, py - 12 * sc); x.scale(sc, sc);
+    x.strokeStyle = "#fff"; x.lineWidth = 1.6; x.lineCap = "round"; x.lineJoin = "round"; x.stroke(new Path2D(ICONS[i])); x.restore();
+  }
+  /* les trois mots clés, en bas de l'image : capitales espacées et petites étoiles, comme à l'ouverture */
+  const ws = mots();
+  if (ws.length) {
+    await document.fonts.load('500 30px "Instrument Sans"');
+    const mid = phone ? W * .5 : W * .36, fs = phone ? 34 : 30, sp = fs * .34, starGap = fs * 1.6;
+    x.save(); x.font = `500 ${fs}px "Instrument Sans"`; if ("letterSpacing" in x) x.letterSpacing = `${sp}px`;
+    const wd = ws.map(w => x.measureText(w.toUpperCase()).width), tot = wd.reduce((a2, b2) => a2 + b2, 0) + starGap * (ws.length - 1);
+    const oneLine = tot <= (phone ? W * .88 : W * .62), y0 = ry - br - (phone ? 66 : 50);
+    x.shadowColor = "rgba(20,2,6,.7)"; x.shadowBlur = 24; x.fillStyle = "#FBE7E3"; x.textAlign = "left";
+    const star = (sx, sy, r) => { x.save(); x.shadowBlur = 0; x.fillStyle = "#E8C98A"; x.beginPath(); x.moveTo(sx, sy - r); x.quadraticCurveTo(sx, sy, sx + r, sy); x.quadraticCurveTo(sx, sy, sx, sy + r); x.quadraticCurveTo(sx, sy, sx - r, sy); x.quadraticCurveTo(sx, sy, sx, sy - r); x.fill(); x.restore(); };
+    if (oneLine) {
+      let px = mid - tot / 2;
+      ws.forEach((w, i) => { x.fillText(w.toUpperCase(), px, y0); px += wd[i]; if (i < ws.length - 1) { star(px + starGap / 2 - sp / 2, y0 - fs * .36, fs * .3); px += starGap; } });
+    } else {
+      ws.forEach((w, i) => { const yy = y0 - (ws.length - 1 - i) * fs * 1.9; x.fillText(w.toUpperCase(), mid - wd[i] / 2 + sp / 2, yy); if (i) star(mid, yy - fs * 1.32, fs * .24); });
+    }
+    x.restore();
+  }
+
+  /* vos images, rondes, autour de la fleur */
+  const slots = phone ? [[.72, .26, 250, -4], [.84, .46, 230, 5], [.7, .7, 220, 6], [.34, .88, 230, -3]] : [[.6, .26, 240, -4], [.8, .2, 220, 5], [.7, .66, 230, 6], [.88, .6, 210, -3]];
+  for (let i = 0; i < imgs.length; i++) {
+    const [fx, fy, sz, rot] = slots[i], el = imgs[i].el;
+    x.save(); x.translate(fx * W, fy * H); x.rotate(rot * Math.PI / 180);
+    const pth = new Path2D(); pth.arc(0, 0, sz / 2, 0, Math.PI * 2);
+    x.save(); x.clip(pth); const q = Math.max(sz / el.naturalWidth, sz / el.naturalHeight);
+    x.drawImage(el, -el.naturalWidth * q / 2, -el.naturalHeight * q / 2, el.naturalWidth * q, el.naturalHeight * q); x.restore();
+    x.lineWidth = 2; x.strokeStyle = "rgba(243,220,214,.4)"; x.stroke(pth); x.restore();
+  }
+  return c;
+}
+$("wp-dl").hidden = false;
+let wallBlob = null, wallFmt = "phone";
+async function renderWall() {
+  $("wp-msg").textContent = ""; wallBlob = null;
+  document.querySelectorAll(".fmt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === wallFmt));
+  $("wp").classList.toggle("desk", wallFmt === "desk");
+  const c = await wallpaper(wallFmt);
+  $("wp-img").src = c.toDataURL("image/jpeg", .92); c.toBlob(b => { wallBlob = b; }, "image/jpeg", .92);
+}
+$("wall").addEventListener("click", async () => { wallFmt = innerWidth >= 900 ? "desk" : "phone"; $("wp").hidden = false; await renderWall(); $("wp-close").focus(); });
+document.querySelectorAll(".fmt button").forEach(b => b.addEventListener("click", () => { wallFmt = b.dataset.f; renderWall(); }));
+$("wp-dl").addEventListener("click", () => {
+  if (!wallBlob) { $("wp-msg").textContent = "Un instant…"; return; }
+  const url = URL.createObjectURL(wallBlob), a = document.createElement("a");
+  a.href = url; a.download = `2027-en-nuances-${wallFmt === "phone" ? "smartphone" : "ordinateur"}.jpg`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  $("wp-msg").textContent = "Enregistrée.";
+});
+$("wp-close").addEventListener("click", () => { $("wp").hidden = true; $("wall").focus(); });
+$("wp").addEventListener("click", e => { if (e.target === $("wp")) $("wp").hidden = true; });
+addEventListener("keydown", e => { if (e.key === "Escape") $("wp").hidden = true; });
+
+/* Partager : les réglages voyagent dans le lien */
+$("share").addEventListener("click", async () => {
+  const url = `${location.origin}${location.pathname}${location.search}#v=${[...SL.map(([id]) => V[id]), col, COLS[4][1].slice(1)].join(".")}${mots().length ? "&m=" + encodeURIComponent(MOTS.map(m => m.value.trim()).join("|")) : ""}`;
+  try { await navigator.clipboard.writeText(url); $("shared").textContent = "Lien copié."; }
+  catch { $("shared").textContent = "La copie n'a pas marché."; }
+});
+
+</script>
+</body>
+</html>
