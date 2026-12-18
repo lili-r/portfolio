@@ -391,6 +391,20 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /* Pour qui ? ?pour=Claire dans le lien */
 const params = new URLSearchParams(location.search);
 const who = (params.get("pour") || "").trim().slice(0, 30);
+
+/* ── Mesures de fréquentation (Umami, sans cookies) ──
+   Renseigner UMAMI_ID (le « Website ID » du site dans cloud.umami.is) pour activer.
+   On ne transmet jamais le prénom ni le contenu des mots : seulement des compteurs et des choix. */
+const UMAMI_ID = "";
+if (UMAMI_ID) {
+  const sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
+  sc.dataset.websiteId = UMAMI_ID; sc.dataset.domains = "voeux.julieramier.com"; document.head.append(sc);
+}
+const mq = [];
+function mesure(nom, data) { try { if (window.umami?.track) window.umami.track(nom, data); else if (mq.length < 50) mq.push([nom, data]); } catch {} }
+setInterval(() => { while (mq.length && window.umami?.track) { const [n, d] = mq.shift(); try { window.umami.track(n, d); } catch {} } }, 1500);
+const fois = new Set(); /* certaines actions ne comptent qu'une fois par visite */
+const uneFois = (cle, nom, data) => { if (fois.has(cle)) return; fois.add(cle); mesure(nom, data); };
 if (who) { $("g-for").textContent = `Pour ${who}`; $("g-for").hidden = false; $("lt").textContent = who[0].toUpperCase(); $("voeu").setAttribute("aria-label", `${who}, je vous souhaite le meilleur pour cette belle année 2027`); $("for").textContent = `${who.slice(1)}, je vous souhaite le`;  }
 
 /* 5 curseurs : [id, libellé gauche, libellé droit, adjectif gauche, adjectif droit] — des noms, pour parler à tout le monde */
@@ -433,9 +447,10 @@ setCustom(/^[0-9a-f]{6}$/i.test(start[6] ?? "") ? "#" + start[6] : "#2F8F83");
 let col = Math.max(0, Math.min(COLS.length - 1, Math.round(start[5] ?? 0) || 0));
 $("sws").innerHTML = COLS.slice(0, 4).map(([n, h], i) => `<button type="button" class="swb" role="radio" aria-checked="${i === col}" aria-label="${n}" title="${n}" data-i="${i}" style="--c:${h}"></button>`).join("")
   + `<label class="swb sw-custom" title="Couleur sur mesure" data-i="4" style="--c:${COLS[4][1]}"><input type="color" value="${COLS[4][1]}" aria-label="Choisir une couleur sur mesure"></label>`;
-$("sws").addEventListener("click", e => { const b = e.target.closest("button.swb"); if (!b) return; col = +b.dataset.i; update(); tuning(); });
+$("sws").addEventListener("click", e => { const b = e.target.closest("button.swb"); if (!b) return; col = +b.dataset.i; update(); tuning(); mesure("couleur", { couleur: COLS[col][0] }); });
 const cin = document.querySelector(".sw-custom input");
 cin.addEventListener("input", () => { setCustom(cin.value); col = 4; update(); tuning(); });
+cin.addEventListener("change", () => mesure("couleur", { couleur: "sur mesure", teinte: COLS[4][0] }));
 cin.addEventListener("click", () => { col = 4; update(); });
 $("sws").addEventListener("keydown", e => {
   const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
@@ -458,7 +473,8 @@ const flowerFilter = () => { const r = V.rythme / 100, lu = V.lumiere / 100;
 $("sliders").innerHTML = SL.map(([id, l, r]) => `
   <div class="sl"><span id="${id}-l">${l}</span><span id="${id}-r">${r}</span>
   <input type="range" id="${id}" min="0" max="100" value="${V[id]}" aria-label="${l} ou ${r}"></div>`).join("");
-$("sliders").addEventListener("input", e => { V[e.target.id] = +e.target.value; update(); tuning(); });
+$("sliders").addEventListener("input", e => { V[e.target.id] = +e.target.value; update(); tuning(); uneFois("sl-" + e.target.id, "curseur-touche", { curseur: e.target.id }); });
+$("sliders").addEventListener("change", e => { const sl = SL.find(([id]) => id === e.target.id); if (sl) mesure("curseur", { curseur: sl[0], cote: V[sl[0]] >= 50 ? sl[2] : sl[1] }); });
 /* quand on règle, la fleur se rétrécit pour qu'on la voie en entier ; elle regrandit au repos */
 let tuneTimer = null;
 function tuning(hold) {
@@ -477,6 +493,7 @@ function showMots() {
   $("board").innerHTML = mots().map((w, i) => `<span class="bw" data-w="${esc(w)}" style="${prev[i] === w || (prev[i] && w.startsWith(prev[i].slice(0, 1))) ? "animation:none" : ""}">${esc(w)}</span>`).join("");
 }
 MOTS.forEach(m => m.addEventListener("input", showMots)); showMots();
+MOTS.forEach(m => m.addEventListener("change", () => mesure("mots", { nombre: mots().length })));
 addEventListener("pointerup", () => { if (document.querySelector(".stage").classList.contains("tuning")) tuning(); });
 $("sliders").addEventListener("keydown", e => { if (/Arrow|Page|Home|End/.test(e.key)) tuning(); });
 
@@ -510,6 +527,7 @@ function renderThumbs() {
   renderFloaters();
 }
 $("mb-in").addEventListener("change", async e => {
+  mesure("images-ajoutees", { nombre: Math.min(4, e.target.files.length) });
   for (const f of [...e.target.files].filter(f => f.type.startsWith("image/")).slice(0, 4 - imgs.length)) {
     const url = URL.createObjectURL(f), el = new Image(); el.src = url;
     try { await el.decode(); imgs.push({ url, el }); } catch { URL.revokeObjectURL(url); }
@@ -650,6 +668,7 @@ update();
 
 /* Ouverture : un fondu vers la carte */
 function openCard() {
+  mesure("carte-ouverte", { personnalisee: who ? "oui" : "non", appareil: innerWidth >= 900 ? "ordinateur" : "mobile" });
   const o = $("open"); o.classList.add("opened", "gone");
   setTimeout(() => bloomVid.pause(), 1500);
   wvPlay();
@@ -762,9 +781,11 @@ async function renderWall() {
   const c = await wallpaper(wallFmt);
   $("wp-img").src = c.toDataURL("image/jpeg", .92); c.toBlob(b => { wallBlob = b; }, "image/jpeg", .92);
 }
-$("wall").addEventListener("click", async () => { wallFmt = innerWidth >= 900 ? "desk" : "phone"; $("wp").hidden = false; await renderWall(); $("wp-close").focus(); });
-document.querySelectorAll(".fmt button").forEach(b => b.addEventListener("click", () => { wallFmt = b.dataset.f; renderWall(); }));
+$("wall").addEventListener("click", async () => {
+  mesure("fond-ecran-cree", { format: innerWidth >= 900 ? "ordinateur" : "smartphone", couleur: COLS[col][0], mots: mots().length, images: imgs.length }); wallFmt = innerWidth >= 900 ? "desk" : "phone"; $("wp").hidden = false; await renderWall(); $("wp-close").focus(); });
+document.querySelectorAll(".fmt button").forEach(b => b.addEventListener("click", () => { wallFmt = b.dataset.f; renderWall(); mesure("fond-ecran-format", { format: wallFmt === "phone" ? "smartphone" : "ordinateur" }); }));
 $("wp-dl").addEventListener("click", () => {
+  mesure("fond-ecran-telecharge", { format: wallFmt === "phone" ? "smartphone" : "ordinateur", couleur: COLS[col][0] });
   if (!wallBlob) { $("wp-msg").textContent = "Un instant…"; return; }
   const url = URL.createObjectURL(wallBlob), a = document.createElement("a");
   a.href = url; a.download = `2027-en-nuances-${wallFmt === "phone" ? "smartphone" : "ordinateur"}.jpg`;
@@ -777,11 +798,18 @@ addEventListener("keydown", e => { if (e.key === "Escape") $("wp").hidden = true
 
 /* Partager : les réglages voyagent dans le lien */
 $("share").addEventListener("click", async () => {
+  mesure("partage");
   const url = `${location.origin}${location.pathname}${location.search}#v=${[...SL.map(([id]) => V[id]), col, COLS[4][1].slice(1)].join(".")}${mots().length ? "&m=" + encodeURIComponent(MOTS.map(m => m.value.trim()).join("|")) : ""}`;
   try { await navigator.clipboard.writeText(url); $("shared").textContent = "Lien copié."; }
   catch { $("shared").textContent = "La copie n'a pas marché."; }
 });
 
+
+/* jusqu'où les visiteurs vont */
+if ("IntersectionObserver" in window) {
+  const vu = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; uneFois("vu-" + en.target.dataset.m, "section-vue", { section: en.target.dataset.m }); vu.unobserve(en.target); }), { threshold: .3 });
+  [[".ctrl", "reglages"], [".end", "fin"]].forEach(([q, n]) => { const el = document.querySelector(q); if (el) { el.dataset.m = n; vu.observe(el); } });
+}
 </script>
 </body>
 </html>
