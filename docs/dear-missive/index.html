@@ -1,4 +1,5 @@
 <title>Dear Missive · Alice B</title>
+<meta name="claude:search" content="Aperçu du site portfolio de Dear Missive, studio de design d'Alice B à Paris, pour les petites entreprises qui se lancent. Page d'accueil sombre avec projets, savoir-faire, à propos et contact ; les contenus à venir sont marqués de tags rouges.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -421,7 +422,7 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
 [data-struct="legere"] .s-body { border-left: 1px solid var(--rule); padding-left: clamp(20px, 2.4vw, 40px); }
 [data-struct="legere"] .s-label { position: relative; }
 [data-struct="legere"] .hero { position: relative; }
-[data-struct="legere"] .hero::after { content: "Paris · Missions freelance · 2026"; position: absolute; left: 0; bottom: calc(var(--section) * .45); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--haze); border-top: 1px solid var(--rule); padding-top: 12px; width: min(100%, 360px); }
+[data-struct="legere"] .hero::after { content: "Paris · Petites entreprises et lancements · 2026"; position: absolute; left: 0; bottom: calc(var(--section) * .45); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--haze); border-top: 1px solid var(--rule); padding-top: 12px; width: min(100%, 360px); }
 @media (max-width: 900px) { [data-struct="legere"] .s-body { border-left: 0; padding-left: 0; } [data-struct="legere"] .hero::after { display: none; } }
 
 /* ───── Showreel ───── */
@@ -449,6 +450,12 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
 .reel:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; }
 @media (max-width: 700px) { .reel { aspect-ratio: 16 / 10; } .reel-play span { display: none; } .reel-play { padding: 10px; } }
 @media (prefers-reduced-motion: reduce) { .reel img { transition: none; } .reel:hover img { scale: 1; } }
+/* Tag rouge : tout ce qui reste à définir */
+.tag-red { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-body); font-size: 13px; line-height: 1.3; letter-spacing: 0; color: #ff6b6b; background: rgba(229,72,77,.1); border: 1px dashed rgba(255,107,107,.65); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+.tag-red::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e5484d; flex: none; }
+.ph-box { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; padding: 16px; text-align: center; color: var(--haze); font-size: 13px; border: 1px dashed #4a4844; border-radius: 14px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.018) 14px 28px); }
+.img:has(.ph-box)::after { display: none; }
+.profile-ph { width: min(340px, 100%); aspect-ratio: 1; position: relative; }
 </style>
 
 <nav class="c nav" aria-label="Navigation du site">
@@ -458,55 +465,25 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
 
 <header class="c hero">
   <div class="hero-text">
-    <span class="mono dim">Designer graphique &amp; motion · Paris</span>
+    <span class="mono dim">Designer · Paris</span>
     <h1><span class="w1">Alice B</span><br><span class="w2">designer</span></h1>
-    <p class="phrase">Des univers visuels conçus pour se décliner sur <span class="rot2" id="hero-rot"><span>tous les supports</span></span>.</p>
-    <p class="sub">Logo, slides, motion, événement, SharePoint.<br>8&nbsp;ans en cabinet de conseil.</p>
+    <p class="phrase">Des marques prêtes à se lancer, sur <span class="rot2" id="hero-rot"><span>tous les supports</span></span>.</p>
+    <p class="sub">Identité, packaging, site, réseaux.<br>Pour les petites entreprises qui se lancent.</p>
     <div class="row hero-row">
       <a class="cta solid mag" href="#contact" id="hero-cta"><span class="lbl">Écrivez-moi <span aria-hidden="true">→</span></span></a>
-      <a class="cta" href="#reel" id="hero-reel"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;font-size:8px;padding-left:2px;box-sizing:border-box">▶</span>Voir le showreel</a>
     </div>
   </div>
   <div class="hero-media" id="media" aria-label="Aperçu des projets"></div>
 </header>
 
-<section class="reel-sec" aria-label="Showreel">
-  <div class="c">
-    <div class="reel" id="reel" role="button" tabindex="0" data-video="assets/showreel-2026.mp4" aria-label="Lire le showreel">
-      <img src="../assets/showreel-poster.webp" alt="Image du showreel : un diner de nuit, enseigne néon rouge et liseré bleu, reflets sur le parking mouillé">
-      <div class="reel-ui">
-        <div class="t"><span class="k">Showreel · Motion design</span></div>
-        <span class="reel-btns"><button class="reel-fs" id="reel-fs" type="button" aria-label="Voir le showreel en plein écran" title="Plein écran"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><span class="reel-play"><i aria-hidden="true"></i><span id="reel-lbl">Bientôt en ligne</span></span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <main>
   <section class="section" id="projets" aria-labelledby="h-projets">
     <div class="c">
       <div class="rule"></div>
-      <div class="s-label"><span class="num" data-n="1" data-t="5"></span><span class="slabel">Projets</span></div>
+      <div class="s-label"><span class="num" data-n="1" data-t="4"></span><span class="slabel">Projets</span></div>
       <div class="s-body">
-        <h2 id="h-projets">Des univers pensés pour prendre vie.</h2>
+        <h2 id="h-projets">Des marques pensées pour leur premier jour.</h2>
         <div class="projects" id="projects"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section nuancier" id="brief" aria-labelledby="h-brief">
-    <div class="c">
-      <div class="rule"></div>
-      <div class="s-label"><span class="num" data-n="2" data-t="5"></span><span class="slabel">Le Nuancier</span></div>
-      <div class="s-body">
-        <h2 id="h-brief">Besoin d'un brief ?</h2>
-        <div class="nu">
-          <div class="nu-txt">
-            <p>Besoin de mettre au clair votre idée ? Testez le Nuancier, un slider de personnalité : réglez cinq curseurs, voyez l'effet de chacun, et repartez avec un brief clair, en 3 minutes.</p>
-            <a class="cta solid mag nu-cta" href="https://claude.ai/artifact/H2PSPizcPv9z7Dwu2yjmDZ" target="_blank" rel="noopener"><span class="lbl">Tester le slider de personnalité <span aria-hidden="true">→</span></span></a>
-          </div>
-          <a class="nu-vis" href="https://claude.ai/artifact/H2PSPizcPv9z7Dwu2yjmDZ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="nu-row"><span>Classique</span><span class="nu-track"><i style="--p:30%;--q:74%;--d:7s"></i></span><span>Contemporain</span></div><div class="nu-row"><span>Discret</span><span class="nu-track"><i style="--p:62%;--q:38%;--d:9s"></i></span><span>Affirmé</span></div><div class="nu-row"><span>Rationnel</span><span class="nu-track"><i style="--p:44%;--q:80%;--d:8s"></i></span><span>Émotionnel</span></div><div class="nu-row"><span>Accessible</span><span class="nu-track"><i style="--p:26%;--q:52%;--d:10s"></i></span><span>Exclusif</span></div><div class="nu-row"><span>Conventionnel</span><span class="nu-track"><i style="--p:58%;--q:86%;--d:7.5s"></i></span><span>Audacieux</span></div></a>
-        </div>
       </div>
     </div>
   </section>
@@ -514,16 +491,16 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
   <section class="section" id="savoir-faire" aria-labelledby="h-sf">
     <div class="c">
       <div class="rule"></div>
-      <div class="s-label"><span class="num" data-n="3" data-t="5"></span><span class="slabel">Savoir-faire</span></div>
+      <div class="s-label"><span class="num" data-n="2" data-t="4"></span><span class="slabel">Savoir-faire</span></div>
       <div class="s-body">
-        <h2 id="h-sf">De l'idée à l'univers, du concept au mouvement.</h2>
+        <h2 id="h-sf">De l'idée au lancement, une marque prête à servir.</h2>
         <div class="skills">
-          <div class="skill"><span class="num" data-n="1" data-t="5"></span><h3>Identité</h3><p>Logo, univers visuel, charte, mascotte.</p></div>
-          <div class="skill"><span class="num" data-n="2" data-t="5"></span><h3>Déclinaisons</h3><p>PowerPoint, slide decks, print.</p></div>
-          <div class="skill"><span class="num" data-n="3" data-t="5"></span><h3>Motion</h3><p>Motion design et vidéo, accélérés par l'IA générative.</p></div>
-          <div class="skill"><span class="num" data-n="4" data-t="5"></span><h3>Expérience</h3><p>Événements, fil rouge, photobooth.</p></div>
-          <div class="skill"><span class="num" data-n="5" data-t="5"></span><h3>Digital interne</h3><p>SharePoint et intranet.</p></div>
+          <div class="skill"><span class="num" data-n="1" data-t="4"></span><h3>Identité</h3><p>Nom, logo, couleurs, typographies, charte.</p></div>
+          <div class="skill"><span class="num" data-n="2" data-t="4"></span><h3>Lancement</h3><p>Packaging, étiquettes, cartes, papeterie, vitrine.</p></div>
+          <div class="skill"><span class="num" data-n="3" data-t="4"></span><h3>Digital</h3><p>Site vitrine, réseaux sociaux, newsletter.</p></div>
+          <div class="skill"><span class="num" data-n="4" data-t="4"></span><h3>Mouvement</h3><p>Logo animé, visuels et vidéos courtes pour les réseaux.</p></div>
         </div>
+        <p style="margin-top:28px"><span class="tag-red">Liste à valider avec Alice</span></p>
       </div>
     </div>
   </section>
@@ -531,17 +508,17 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
   <section class="section" id="a-propos" aria-labelledby="h-about">
     <div class="c">
       <div class="rule"></div>
-      <div class="s-label"><span class="num" data-n="4" data-t="5"></span><span class="slabel">À propos</span></div>
+      <div class="s-label"><span class="num" data-n="3" data-t="4"></span><span class="slabel">À propos</span></div>
       <div class="s-body">
-        <h2 id="h-about">Le sens du conseil, le regard du design.</h2>
+        <h2 id="h-about">Une designer à vos côtés, dès le premier jour.</h2>
         <div class="about">
-          <p>Comprendre les enjeux, trouver le bon angle et lui donner forme. Huit ans à faire le lien entre réflexion stratégique, direction artistique et création, pour rendre les sujets complexes plus lisibles et les idées plus vivantes.</p>
+          <p>Lancer une entreprise, c'est mille décisions à prendre. Je vous aide à poser une marque claire et cohérente, qui vous ressemble et qui tient sur chaque support, de l'étiquette au site.</p>
+          <p><span class="tag-red">Texte provisoire : parcours d'Alice à écrire</span></p>
         </div>
-        <a class="profile" href="#" target="_blank" rel="noopener">
-          <img src="../assets/equipe-julie-ramier.webp" alt="Alice B" width="340" height="340">
-          <span><b>Alice B</b><span>Designer graphique &amp; motion · Paris</span></span>
-          <span class="li" aria-hidden="true">in</span><span class="vh">Profil LinkedIn (nouvel onglet)</span>
-        </a>
+        <div class="profile" style="cursor:default">
+          <div class="profile-ph"><div class="ph-box"><span>Portrait d'Alice</span><span class="tag-red">Photo à fournir</span></div></div>
+          <span><b>Alice B</b><span>Designer · Paris</span></span>
+        </div>
       </div>
     </div>
   </section>
@@ -549,13 +526,12 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
   <section class="section contact" id="contact" aria-labelledby="h-contact">
     <div class="c">
       <div class="rule"></div>
-      <div class="s-label"><span class="num" data-n="5" data-t="5"></span><span class="slabel">Contact</span><span class="mono dim" id="ct-name" hidden></span><button class="replay mono" id="ct-replay" type="button" hidden>↻ Rejouer</button></div>
+      <div class="s-label"><span class="num" data-n="4" data-t="4"></span><span class="slabel">Contact</span><span class="mono dim" id="ct-name" hidden></span><button class="replay mono" id="ct-replay" type="button" hidden>↻ Rejouer</button></div>
       <div class="s-body" id="ct-body"></div>
-      <a class="brief" href="https://claude.ai/artifact/H2PSPizcPv9z7Dwu2yjmDZ" target="_blank" rel="noopener">Pas encore de brief ? Posez-le en 3 minutes <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <footer class="c foot mono dim"><span>© 2026 Dear Missive · Alice B</span><span><a href="#" target="_blank" rel="noopener">LinkedIn</a> · Mentions légales</span></footer>
+  <footer class="c foot mono dim"><span>© 2026 Dear Missive · Alice B</span><span>Mentions légales</span></footer>
 </main>
 
 
@@ -563,131 +539,46 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
 <script>
 document.documentElement.dataset.struct = "legere";
 const wave = [5,9,14,8,18,26,12,20,28,16,10,22,14,7,11,5].map(h => `<i style="height:${h * 3.4}%"></i>`).join("");
-const A = "../assets/";
+const PH = (label, tag = "Visuel à fournir") => `<div class="img"><div class="ph-box"><span>${label}</span><span class="tag-red">${tag}</span></div></div>`;
 const IMG = {
-  portrait: `<div class="img"><img class="ph" src="${A}portrait-chien.webp" alt="Alice B avec son chien"></div>`,
-  programme: `<div class="img"><img class="ph" src="${A}cnum-univers.webp" alt="Univers graphique C-NUM"></div>`,
-  kaizo: `<div class="img"><img class="ph" src="${A}kaizo-poulpe.webp" alt="Mascotte poulpe de Kaizo"></div>`,
-  onboarding: `<div class="img"><img class="ph" src="${A}onboarding-video.webp" alt="Image extraite de la vidéo d'onboarding réalisée en IA générative"></div>`,
-  evenement: `<div class="img"><video class="ph" src="${A}evenement-attente.mp4" poster="${A}evenement-attente-poster.webp" muted loop playsinline preload="none" aria-label="Écran d'attente de l'événement interne : It's break time"></video></div>`,
-  beaucachet: `<div class="img"><video class="ph" src="${A}beaucachet-porte.mp4" poster="${A}beaucachet-porte-poster.webp" muted loop playsinline preload="none" aria-label="La porte du site Beau Cachet qui s'ouvre, gravée en bleu sur fond ivoire"></video></div>`,
-  sharepoint: `<div class="img"><img class="ph" src="${A}sharepoint-miniature.webp" alt="Page « La mission » de l'intranet : quatre cartes numérotées sur un fond de rideaux bleus et violets"></div>`,
-  orbit: `<div class="img"><img class="ph" src="${A}orbit-logo-scene.webp" alt="Logo Orbit projeté sur un écran devant un auditoire"></div>`,
-  sysfarm: `<div class="img"><img class="ph" src="${A}sys-preview.webp" alt="Deux photos aériennes de champs à côté d’un bloc bleu nuit et du chiffre 01"></div>`,
-  restaurant: `<div class="img" style="background:#fff"><img class="ph" style="object-fit:contain;padding:10%" src="${A}utah-logo.webp" alt="Logo Utah, coffee shop dog-friendly"></div>`,
+  portrait: PH("Portrait d'Alice", "Photo à fournir"),
+  "projet-1": PH("Projet 01"),
+  "projet-2": PH("Projet 02"),
+  "projet-3": PH("Projet 03"),
+  "projet-4": PH("Projet 04"),
 };
 const P = [
-  { id: "restaurant", n: "01", name: "Utah", year: "2026", disc: "Stratégie de marque · Identité · Mascotte",
-    title: "Utah, le coffee shop où le chien est invité", sum: "Création d'un univers de marque chaleureux et accessible pour un coffee shop dog friendly.", meta: [["Disciplines","Stratégie de marque, logo, mascotte, charte graphique"]] },
-  { id: "programme", n: "02", name: "C-NUM", year: "2024–2025", disc: "Direction artistique · Motion design · Événementiel",
-    title: "Une transformation numérique, rendue lisible et désirable", sum: "", meta: [] },
-  { id: "kaizo", n: "03", name: "Kaizo", year: "2026", disc: "Atelier de naming et de branding · Identité · Mascotte",
-    title: "Kaizo, prêter un visage à un outil d'IA",
-    sum: "Un outil d'IA brillant, mais sans nom ni visage. Un atelier de naming et de branding pour lui trouver les deux : un nom qui dit le progrès, un poulpe qui le rend attachant.",
-    meta: [["Année","2026"],["Rôle","Directrice artistique · Animation d'ateliers"],["Livrables","Atelier de naming et de branding, logo, logo animé, mascotte, identité visuelle"]] },
-  { id: "onboarding", n: "04", name: "Onboarding en IA", year: "2026", disc: "Motion · Vidéo · IA générative",
-    title: "Une vidéo d'onboarding réalisée en IA générative", sum: "Étude de cas en cours de rédaction.", meta: [["Disciplines","Motion design, vidéo, IA générative"]] },
-  { id: "evenement", n: "05", name: "Événement interne", year: "2025", disc: "Identité d'événement · Vidéo · Slide decks",
-    title: "Internalisation celebration : faire d'une fusion une fête", sum: "Deux équipes, deux continents, un service désormais interne : un événement pour dire merci et faire naître une seule équipe.", meta: [["Public","200 participants"],["Livrables","Communication, slide decks, photobooth"]] },
-  { id: "sharepoint", n: "06", name: "Intranet SharePoint", year: "", disc: "Direction artistique · UI · Illustration",
-    title: "L'espace SharePoint d'un programme interne", sum: "Étude de cas en cours de rédaction.", meta: [["Disciplines","Digital interne, UI"]] },
-  { id: "orbit", n: "07", name: "Orbit", year: "2026", disc: "Exploration IA · Logo",
-    title: "Orbit, une marque fictive pour explorer l'IA", sum: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer. Étude de cas en cours de rédaction.", meta: [["Type","Projet personnel, marque fictive"],["Disciplines","Création de logo, mise en scène, IA générative"]] },
-  { id: "beaucachet", n: "08", name: "Beau Cachet", year: "2026", disc: "Produit digital · Direction artistique · Motion design",
-    title: "Beau Cachet, rendre simple le design d'un mariage",
-    sum: "Conception d'une plateforme digitale dédiée à l'expérience du mariage, de la première invitation aux souvenirs du jour J.",
-    meta: [["Type","Projet personnel, concept produit"],["Rôle","Conception, direction artistique, motion design, développement web"],["Site","beaucachet.fr"]] },
-  { id: "sysfarm", n: "09", name: "Sysfarm", year: "2026", disc: "Direction artistique · UI · Refonte de page d'accueil",
-    title: "Sysfarm, rendre visible une agriculture qui décarbone", sum: "Refonte de la page d'accueil de Sysfarm, qui accompagne des projets agroécologiques reconnus par le Label Bas Carbone.", meta: [["Rôle","Direction artistique, UI"],["Mission","Refonte de la page d'accueil"]] },
-  { id: "voeux", n: "10", name: "Carte de vœux", year: "2027", disc: "Carte de vœux 2027 · Re-invent", soon: true,
-    title: "Une carte de vœux, encore sous embargo",
-    sum: "Ce projet sera dévoilé dès que la carte aura été envoyée. En attendant, une étoile s'en est échappée et s'est posée en haut de cette page.",
-    meta: [["Projet","Carte de vœux"],["Statut","Sous embargo, dévoilement prochainement"]] },
+  { id: "projet-1", n: "01", name: "Projet 01", year: "", disc: "Identité · Lancement" },
+  { id: "projet-2", n: "02", name: "Projet 02", year: "", disc: "Packaging · Print" },
+  { id: "projet-3", n: "03", name: "Projet 03", year: "", disc: "Site · Réseaux sociaux" },
+  { id: "projet-4", n: "04", name: "Projet 04", year: "", disc: "Identité · Motion" },
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const shot = id => id === "portrait"
-  ? `<div class="shot" style="cursor:default" role="img" aria-label="Portrait d'Alice avec son chien (photo à venir)">${IMG.portrait}</div>`
+  ? `<div class="shot" style="cursor:default" role="img" aria-label="Portrait d'Alice (photo à venir)">${IMG.portrait}</div>`
   : `<button class="shot" data-id="${id}" aria-label="Ouvrir le projet ${byId[id].name}">${IMG[id]}</button>`;
 
 /* Header A : mosaïque (4 colonnes × 6 rangs, sans trou) */
-const MOSAIC = [["portrait","1/3","1/5"],["kaizo","3/4","1/3"],["evenement","4/5","1/3"],["programme","3/4","3/7"],["sharepoint","4/5","3/5"],["restaurant","4/5","5/7"],["onboarding","1/3","5/7"]];
+const MOSAIC = [["portrait","1/3","1/5"],["projet-1","3/5","1/4"],["projet-2","3/5","4/7"],["projet-3","1/2","5/7"],["projet-4","2/3","5/7"]];
 const headerA = `<div class="mosaic">${MOSAIC.map(([id, c, r]) => `<div style="grid-column:${c};grid-row:${r}">${shot(id)}</div>`).join("")}</div>`;
-
-/* Header B : bazar organisé (superpositions, rotations, profondeur) */
-const PILE = [
-  ["sharepoint", 60, 26, 36, "4/3", -2, 1, 8],
-  ["programme", 1, 3, 23, "3/5", -5, 2, 16],
-  ["kaizo", 62, 0, 29, "1/1", 4, 3, 12],
-  ["portrait", 20, 7, 38, "4/5", -1.5, 4, 10],
-  ["onboarding", 46, 46, 47, "4/3", 2, 5, 20],
-  ["evenement", 5, 57, 27, "4/5", -3.5, 6, 24],
-  ["restaurant", 33, 73, 21, "1/1", 6, 7, 14],
-];
-const headerB = `<div class="pile" id="pile">${PILE.map(([id, x, y, w, ar, r, z, d], i) => `<div class="p" style="--x:${x}%;--y:${y}%;--w:${w}%;--ar:${ar};--r:${r}deg;--z:${z};--d:${d};--delay:${(i * .07).toFixed(2)}s">${shot(id)}</div>`).join("")}</div>`;
-
-/* Header C : composition d'Alice (positions relevées sur son test Figma n°2) */
-const headerC = `<div class="compo" id="compo">
-  <button class="el orn" data-id="evenement" aria-label="Ouvrir le projet Événement interne" style="--x:13.7%;--y:3.3%;--w:19%;--z:1;--d:8;--delay:.05s"><img class="floaty" style="--fd:-1s" src="${A}evenement-ornement.webp" alt=""></button>
-  <div class="el glass" aria-hidden="true" style="--x:23%;--y:17.6%;--w:16.3%;--z:3;--d:22;--delay:.35s"><img class="floaty" style="--fd:-3s" src="${A}icone-fleche.webp" alt=""></div>
-  <div class="el photo" style="--x:35.9%;--y:13.2%;--w:35.2%;--z:2;--d:6;--delay:.15s"><img src="${A}portrait-chien.webp" alt="Alice B avec son chien"></div>
-  <button class="el stamp" data-id="programme" aria-label="Ouvrir le projet C-NUM" style="--x:54.4%;--y:1.9%;--w:35.2%;--z:4;--d:16;--delay:.25s"><img src="${A}programme-tampon.webp" alt=""></button>
-  <button class="el tile" data-id="kaizo" aria-label="Ouvrir le projet Kaizo" style="--x:83%;--y:38.4%;--w:17%;--z:3;--d:18;--delay:.3s"><img class="floaty" style="--fd:-2s" src="${A}kaizo-poulpe.webp" alt=""></button>
-  <div class="el glass" aria-hidden="true" style="--x:15.9%;--y:76.7%;--w:14.1%;--z:3;--d:14;--delay:.45s"><img class="floaty" style="--fd:-4s" src="${A}icone-equipe.webp" alt=""></div>
-  <button class="el" data-id="voeux" aria-label="Ouvrir le projet Carte de vœux, sous embargo" style="--x:65.5%;--y:47%;--w:15%;--z:5;--d:30;--delay:.6s"><img class="floaty star" style="--fd:-1.5s" src="${A}etoile.webp" alt=""></button>
-  <div class="el badge" aria-hidden="true" style="--x:53.7%;--y:89.9%;--w:21.5%;--z:5;--d:26;--delay:.7s"><img src="${A}badge-conforme.webp" alt=""></div>
-  <div class="el glass" aria-hidden="true" style="--x:80%;--y:76.7%;--w:16.3%;--z:3;--d:20;--delay:.55s"><img class="floaty" style="--fd:-2.5s" src="${A}icone-calques.webp" alt=""></div>
-</div>`;
-
-/* Carte de vœux sous embargo : 3 idées */
-const daysToNewYear = () => { const now = new Date(), ny = new Date(now.getFullYear() + 1, 0, 1); return Math.ceil((ny - now) / 864e5); };
-const EMB = {
-  a: () => `<div class="img i-env"><div class="env"><div class="flap"></div><div class="seal"><img src="${A}etoile.webp" alt=""></div></div></div>`,
-  b: () => `<div class="img"><img class="ph" src="${A}voeux-miniature.webp" alt="Carte de vœux : 2027, re-invent, une éclipse violette" style="object-position:center top"></div>`,
-  c: () => `<div class="img i-count"><img class="glow2" src="${A}etoile.webp" alt=""><div class="cnt"><b>J-${daysToNewYear()}</b><span>avant les vœux</span></div></div>`,
-};
-const EMBMETA = { a: ["Carte de vœux", "Encore sous pli", "Cachetée"], b: ["Carte de vœux", "Carte de vœux 2027 · Re-invent", "2027"], c: ["Carte de vœux", "Dévoilée avec la nouvelle année", "Bientôt"] };
-let emb = "a";
-Object.defineProperty(IMG, "voeux", { get: () => EMB[emb](), enumerable: true });
-function initScratch(root) {
-  root.querySelectorAll(".i-scratch canvas").forEach(cv => {
-    const box = cv.parentElement, r = box.getBoundingClientRect(), dpr = devicePixelRatio || 1;
-    cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr);
-    const g = cv.getContext("2d"); g.scale(dpr, dpr);
-    const grad = g.createLinearGradient(0, 0, r.width, r.height); grad.addColorStop(0, "#c9c4d6"); grad.addColorStop(.5, "#ece9f3"); grad.addColorStop(1, "#b7b0c8");
-    g.fillStyle = grad; g.fillRect(0, 0, r.width, r.height);
-    for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(80,70,110,${Math.random() * .12})`; g.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5); }
-    g.globalCompositeOperation = "destination-out";
-    let last = null;
-    cv.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-      g.lineWidth = 34; g.lineCap = "round"; g.beginPath(); g.moveTo(last ? last[0] : x, last ? last[1] : y); g.lineTo(x, y); g.stroke(); last = [x, y];
-      const h = box.querySelector(".hint2"); if (h) h.style.opacity = 0; });
-    cv.addEventListener("pointerleave", () => last = null);
-  });
-}
 
 /* Projets (contenu de page) */
 function renderProjects() {
 document.getElementById("projects").innerHTML = P.map(p => p.soon ? `
-  <div class="shot proj soon" data-card="${p.id}" style="height:auto" aria-label="${p.name}${p.id === "voeux" ? "" : ", projet en cours"}">
+  <div class="shot proj soon" data-card="${p.id}" style="height:auto" aria-label="${p.name}, projet en cours">
     <div class="frame">${IMG[p.id]}</div>
     <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p></div>
   </div>` : `
-  <button class="shot proj" data-id="${p.id}" aria-label="${p.teaser ? "Carte de vœux à gratter" : "Ouvrir le projet " + p.name}" style="height:auto">
+  <button class="shot proj" data-id="${p.id}" aria-label="Ouvrir le projet ${p.name}" style="height:auto">
     <div class="frame">${IMG[p.id]}</div>
     <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p></div>
   </button>`).join("");
-  initScratch(document.getElementById("projects"));
   /* Couvertures vidéo : lecture seulement quand la carte est visible (et jamais si mouvement réduit) */
   const vids = document.querySelectorAll("#projects video.ph");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window)
     vids.forEach(v => new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .4 }).observe(v));
 }
-function setEmbargo(k) {
-  emb = k; const v = P.find(p => p.id === "voeux"); [v.name, v.disc, v.year] = EMBMETA[k];
-  renderProjects();
-  document.querySelectorAll(".ebtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.e === k)));
-}
-document.querySelectorAll(".ebtn").forEach(b => b.addEventListener("click", () => { setEmbargo(b.dataset.e); document.querySelector('#projects [data-card="voeux"]').scrollIntoView({ behavior: "smooth", block: "center" }); }));
+
 
 /* Numérotation */
 function setNum(st) {
@@ -698,15 +589,14 @@ function setNum(st) {
 }
 document.querySelectorAll(".nbtn").forEach(b => b.addEventListener("click", () => { setNum(b.dataset.s); document.getElementById("projets").scrollIntoView({ behavior: "smooth" }); }));
 setNum("fraction");
-setEmbargo("b");
+renderProjects();
 
 /* Routage entre les deux headers */
 const media = document.getElementById("media");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function route() {
-  const h = "c";
-  media.innerHTML = { a: headerA, c: headerC }[h];
-  const pile = document.getElementById("pile") || document.getElementById("compo");
+  media.innerHTML = headerA;
+  const pile = null;
   if (pile && !reduce) {
     media.onpointermove = e => { if (innerWidth <= 900) return; const r = media.getBoundingClientRect();
       pile.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
@@ -718,7 +608,7 @@ addEventListener("hashchange", () => { if (location.hash.startsWith("#header-"))
 route();
 
 /* ───── Zone de contact : 4 animations à tester ───── */
-const MAIL = "bonjour@dearmissive.fr";
+const MAIL = ""; // e-mail à définir (tag rouge en attendant)
 const ctBody = document.getElementById("ct-body");
 const ctName = document.getElementById("ct-name");
 let cleanup = () => {};
@@ -728,7 +618,7 @@ const K = {
       <div class="k1" style="display:grid;gap:clamp(40px,5vw,64px)">
         <h2 id="h-contact"><span class="line"><span style="--i:0">Un projet,</span></span><span class="line"><span style="--i:1">une mission,</span></span><span class="line"><span style="--i:2">une idée ?</span></span></h2>
         <div><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
-        <div class="row"><span class="cta solid" style="--i:0">Parlons de votre projet →</span><span class="cta" style="--i:1">LinkedIn ↗</span></div>
+        <div class="row"><span class="cta solid" style="--i:0">Parlons de votre projet →</span></div>
       </div>`,
     init(root) {
       const el = root.querySelector(".k1");
@@ -761,8 +651,8 @@ const K = {
   3: { name: "Lueur", html: `
       <div class="k3"><div class="card">
         <span class="glow" aria-hidden="true"></span>
-        <h2 id="h-contact">Un projet, une mission, une idée ?</h2>
-        <div class="row"><a class="cta solid" href="mailto:${MAIL}">${MAIL}</a><a class="cta" href="#" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+        <h2 id="h-contact">Une entreprise à lancer, une marque à créer ?</h2>
+        <div class="row">${MAIL ? `<a class="cta solid" href="mailto:${MAIL}">${MAIL}</a>` : `<span class="tag-red" style="font-size:15px;padding:10px 18px">Adresse e-mail à définir</span>`}</div>
       </div></div>`,
     init(root) {
       const card = root.querySelector(".card"), glow = root.querySelector(".glow");
@@ -857,7 +747,7 @@ showContact(3);
 /* Mots qui changent dans la phrase du header */
 (() => {
   const rot = document.getElementById("hero-rot"); if (reduce) return;
-  const words = ["une slide", "une affiche", "un écran", "un événement", "une vidéo", "tous les supports"];
+  const words = ["une étiquette", "une vitrine", "un site", "Instagram", "une carte de visite", "tous les supports"];
   let i = words.length - 1;
   const measure = w => { const t = document.createElement("span"); t.textContent = w; t.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; rot.append(t); const width = t.getBoundingClientRect().width; t.remove(); return width; };
   rot.style.width = measure(words[i]) + "px";
@@ -881,10 +771,6 @@ document.addEventListener("click", e => {
     const card = document.querySelector(`#projects [data-card="${id}"]`); if (card && !c.closest("#projects")) card.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
-  if (id === "voeux") { // sous embargo : pas de page, on va gratter la carte
-    if (!c.closest("#projects")) document.querySelector('#projects [data-card="voeux"]').scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
   try { sessionStorage.setItem("home", location.pathname + location.search); } catch {}
   const vis = c.querySelector(".frame") || c.querySelector("img") || c;
   vis.style.viewTransitionName = "projet-visuel";
@@ -892,49 +778,7 @@ document.addEventListener("click", e => {
 });
 addEventListener("pageshow", () => document.querySelectorAll("[style*='view-transition-name']").forEach(el => el.style.viewTransitionName = ""));
 
-/* Étoile violette : trois tours sur elle-même (axe vertical) par minute, à des moments tirés au hasard (aucune si mouvement réduit) */
-(() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const tourner = () => {
-    const s = document.querySelector(".compo .star"); if (!s || !s.animate) return;
-    s.animate([{ rotate: "y 0deg" }, { rotate: "y " + (Math.random() < .5 ? -360 : 360) + "deg" }],
-      { duration: 1500 + Math.random() * 700, easing: "cubic-bezier(.65, 0, .35, 1)" });
-  };
-  const minute = () => {
-    const t = [];
-    while (t.length < 3) { const x = 2 + Math.random() * 56; if (t.every(y => Math.abs(y - x) > 8)) t.push(x); }
-    t.forEach(x => setTimeout(tourner, x * 1000));
-  };
-  minute(); setInterval(minute, 60000);
-})();
 
 
 
-// Showreel : lecture sur place quand la vidéo sera fournie (data-video)
-(() => {
-  const r = document.getElementById("reel"); if (!r) return;
-  const src = r.dataset.video;
-  if (src) document.getElementById("reel-lbl").textContent = "Lancer le showreel";
-  else { r.style.cursor = "default"; r.setAttribute("aria-disabled", "true"); r.setAttribute("aria-label", "Showreel, bientôt en ligne"); }
-  const fsb = document.getElementById("reel-fs"); if (!src) fsb.hidden = true;
-  const play = () => {
-    if (!src) return null;
-    let v = r.querySelector("video"); if (v) return v;
-    v = document.createElement("video");
-    v.src = src; v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = r.querySelector("img").src;
-    r.appendChild(v); r.classList.add("playing"); v.focus(); return v;
-  };
-  fsb.addEventListener("click", e => {
-    e.stopPropagation(); const v = play(); if (!v) return;
-    if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
-  });
-  r.addEventListener("click", play);
-  const hb = document.getElementById("hero-reel");
-  if (hb) hb.addEventListener("click", e => {
-    e.preventDefault();
-    r.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-    setTimeout(() => { const v = play(); if (v) { v.muted = false; v.play().catch(() => { v.muted = true; v.play(); }); } }, 600);
-  });
-  r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
-})();
 </script>
