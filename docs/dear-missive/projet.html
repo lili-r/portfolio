@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dear Missive · Projet</title>
-<meta name="claude:search" content="Modèle d'étude de cas du portfolio Dear Missive : titre, fiche projet, visuels et réalisations, avec des tags rouges là où le contenu reste à fournir. Lecture en mode Essentiel ou En profondeur.">
+<meta name="claude:search" content="Étude de cas du portfolio Dear Missive : contexte, démarche, visuels et réalisations d'un projet, en mode Essentiel ou En profondeur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Inter:wght@400;500&display=swap">
@@ -279,7 +279,7 @@ button { font: inherit; color: inherit; }
 .proud .lead { color: var(--chalk); }
 
 /* À compléter (visible dans le prototype uniquement) */
-.todo { display: inline-block; font-family: var(--f-body); font-size: 13px; line-height: 1.4; letter-spacing: 0; color: #ff6b6b; background: rgba(229,72,77,.1); border: 1px dashed rgba(255,107,107,.65); border-radius: 999px; padding: 4px 12px; }
+.todo { display: inline-block; font-size: 13px; line-height: 1.4; color: var(--blush); border: 1px dashed rgba(231,185,182,.5); border-radius: 8px; padding: 4px 10px; }
 .note { font-size: 13px; color: var(--haze); font-style: italic; }
 
 /* Invitation à la lecture en profondeur */
@@ -378,23 +378,413 @@ button { font: inherit; color: inherit; }
 const A = "../assets/";
 const todo = t => `<span class="todo">À compléter : ${t}</span>`;
 
-/* Études de cas d'Alice : modèles vides en attendant ses projets */
-const modele = (id, n, disc) => ({ id, n, name: `Projet ${n}`, disc,
-    title: todo("titre de l'étude de cas"),
-    sum: todo("résumé en deux phrases : la marque, son lancement, ce qu'Alice a créé"),
-    hero: { todo: "Visuel principal du projet" },
-    fiche: [["Client", todo("client")], ["Année", todo("année")], ["Rôle", todo("rôle")], ["Livrables", todo("livrables")]],
-    deep: [
-      { label: "Contexte", h: todo("le point de départ"), p: [todo("qui lance quoi, pour qui, avec quelles contraintes")] },
-      { label: "L'angle", h: todo("l'idée qui guide la marque"), p: [todo("pourquoi cet angle")] },
-    ],
-    gallery: [{ todo: "Réalisation 1", w: 6 }, { todo: "Réalisation 2", w: 6 }, { todo: "Réalisation 3", w: 12, ar: "16 / 9" }],
-    proud: { h: todo("ce dont Alice est le plus fière"), p: [] } });
+/* Contenu des études de cas (tiré de docs/projets/*.md) */
 const PROJETS = [
-  modele("projet-1", "01", "Identité · Lancement"),
-  modele("projet-2", "02", "Packaging · Print"),
-  modele("projet-3", "03", "Site · Réseaux sociaux"),
-  modele("projet-4", "04", "Identité · Motion"),
+  { id: "restaurant", n: "01", name: "Utah",
+    disc: "Stratégie de marque · Identité · Mascotte · Coffee shop",
+    title: "Utah, le coffee shop où le chien est invité",
+    sum: "Création d'un univers de marque chaleureux et accessible pour Utah Coffee, un coffee shop dog-friendly pensé comme un véritable lieu de vie. Une identité conviviale et décontractée qui célèbre le plaisir du café, les moments de partage et l'accueil des compagnons à quatre pattes.",
+    sumShort: "Création d'un univers de marque chaleureux et accessible pour un coffee shop dog friendly.",
+    hero: { src: "utah-ch-01.webp", alt: "Couverture de la charte Utah : le logo, le teckel à la marinière et l'accroche « Ici, le chien n'est pas toléré. Il est invité. »" },
+    fiche: [["Client", "Coffee shop"], ["Année", "2026"], ["Durée", "1 mois"], ["Rôle", "Direction Artistique - Motion Designer"], ["Disciplines", "Logo · Identité · Coffee shop"], ["Outils", "Illustrator · After Effects · IA GEN Video"], ["Livrables", "Charte graphique - Logo - Animation logo - Déclinaison graphiques"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Contexte", h: "Pas un café de plus qui « accepte les animaux ».", p: [
+        "Utah s'adresse aux propriétaires de chiens en ville, souvent en télétravail, qui organisent leur journée autour des sorties : la balade du matin, une pause entre deux visios, la sortie du week-end.",
+        "Ce qu'ils veulent : un bon café, sans laisser le chien seul ni l'attacher devant la porte. Ce qu'ils craignent : le regard des autres, le refus à l'entrée, le chien qui « dérange »."] },
+      { label: "Les insights", h: "Ailleurs, le chien est toléré. Ici, il revient.", p: [
+        "« Mon chien vient partout avec moi. Mais dans la plupart des cafés, il est juste toléré, et je passe mon temps à m'excuser pour lui. »",
+        "Second constat, partagé par les maîtres : un chien bien reçu s'en souvient. À la balade suivante, c'est lui qui tire sur la laisse pour y retourner. La fidélité se gagne aussi auprès du chien."] },
+      { label: "L'angle", h: "Ici, le chien n'est pas toléré. Il est invité.", p: [
+        "C'est Utah qui reçoit. Utah existe vraiment : un teckel à poil long, noir et feu, habitué des terrasses du quartier. Il donne son nom au lieu, accueille les clients et signe les recommandations, « Le conseil d'Utah ».",
+        "La promesse complète l'angle : un vrai bon café, et une gamelle pour celui qui vous accompagne."],
+        stats: [["7,8/10", "pour l'accroche « Le chien n'est pas toléré. Il est invité. »"], ["88 %", "retiennent la mascotte spontanément"]] },
+    ],
+    process: { label: "Création de marque", h: "De la stratégie à la charte, en huit étapes.", strip: true,
+      p: ["La charte graphique réunit tout le travail, de la stratégie aux supports du quotidien."],
+      steps: [
+        { t: "Du vrai chien à la mascotte", d: "Les longues oreilles et le regard curieux d'Utah, plus une marinière et des lunettes de soleil.", src: "utah-b-chien.webp", alt: "Le vrai Utah en polaroïd, à côté de sa mascotte dessinée" },
+        { t: "Le logo", d: "Utah traverse les lettres empilées.", src: "utah-d-logo.webp", alt: "Le logo Utah sur fond blanc, le logo seul avec sa zone de protection sur rose, et le picto sur aubergine" },
+        { t: "La mascotte", d: "Trois poses : il accueille, il emmène, il file.", src: "utah-b-poses.webp", alt: "La mascotte Utah assise, en marche et en course" },
+        { t: "Les couleurs", d: "Sept couleurs, l'orange en accent seulement.", src: "utah-c-couleurs.webp", alt: "La palette Utah en sept bandes de couleur, avec le nom, les codes et l'usage de chaque teinte" },
+        { t: "La typographie", d: "Chango pour les titres, DM Sans pour le texte.", src: "utah-c-typo.webp", alt: "Spécimen de Chango et de DM Sans, avec la hiérarchie des tailles" },
+        { t: "L'univers", d: "Marinière, points et notes à la main.", src: "utah-b-univers.webp", alt: "Les rayures de la marinière, le semis de points, et le titre « C'est Utah qui reçoit » en Chango" },
+        { t: "Sur le comptoir", d: "Gobelet, sac et sous-verre.", srcs: ["utah-gobelet.webp", "utah-sousverre.webp"], alt: "Gobelet, sac et sous-verre Utah sur une table de café" },
+        { t: "Dans la poche", d: "Instagram et la carte d'habitué, au nom de l'humain ou du chien.", src: "utah-c-mock.webp", alt: "Un téléphone affichant le fil Instagram d'Utah, la carte d'habitué et un polaroïd" },
+      ] },
+    planche: true,
+    gallery: [
+      { src: "utah-portrait.webp", alt: "Utah, un teckel assis sur un banc en bois devant une rue parisienne", cap: "Moi c'est Utah", ar: "864 / 1152" },
+      { src: "utah-v-32.webp", alt: "Le sticker de vitrine Utah, côté entrée et côté sortie", cap: "La vitrine", ar: "895 / 640", light: true },
+      { src: "utah-v-31.webp", alt: "La carte de table et l'ardoise Utah", cap: "Les menus", ar: "820 / 585" },
+      { src: "utah-coaster.webp", alt: "Dessous de verre Utah posé sur une table à côté d'un café", cap: "Le sous-verre", ar: "964 / 778" },
+    ],
+    proud: { h: "Le juste équilibre entre personnalité et simplicité.", p: ["Donner à Utah Coffee des codes graphiques suffisamment distinctifs pour sortir du lot, tout en conservant une identité spontanée, facile à s'approprier et déclinable sur tous les points de contact."] } },
+  { id: "programme", n: "02", name: "C-NUM",
+    disc: "Direction artistique · Motion design · Communication interne · Événementiel",
+    title: "Une transformation numérique, rendue lisible et désirable",
+    sum: "Plus de 3 000 collaborateurs, cinq métiers, une plateforme qui change leur façon de travailler. Pour que ce programme soit compris avant d'être adopté, j'ai d'abord pris le lead d'une équipe de designers pour poser son univers. Puis je l'ai déployé partout où les équipes l'attendaient : affiches, slide decks, motion design, newsletters, SharePoint. Jusqu'aux événements, où le programme a quitté les écrans pour se vivre ensemble.",
+    hero: { ar: "16 / 9", src: "cnum-univers.webp", alt: "Univers graphique C-NUM : formes, couleurs et motif de turbine" },
+    fiche: [["Client", "Groupe industriel international"], ["Années", "2024–2025"], ["Durée", "2 ans, puis des missions ponctuelles"],
+            ["Rôle", "Design lead au lancement · Direction artistique · Motion design · Conception et coordination d'événements"],
+            ["Équipe", "Lead d'une équipe de designers, puis les équipes communication, projet et métiers du client"],
+            ["Outils", "Illustrator · Photoshop · After Effects · Premiere Pro · PowerPoint · SharePoint"]],
+    deep: [
+      { label: "Contexte", h: "Une plateforme pour relier les métiers, et 3 000 personnes à convaincre.",
+        p: ["Un grand groupe industriel international repense la circulation de ses données. Avec C-NUM, pour Continuité Numérique, une plateforme collaborative relie désormais les équipes et les informations sur tout le cycle de vie des produits, de la conception aux services.",
+            "Sur le papier, c'est un chantier d'outils : environ 150 outils, cinq domaines métiers. Dans les faits, c'est un chantier humain. Chacun doit comprendre ce qui change, se l'approprier, et avoir envie d'en être. La communication avait ce rôle : rendre le programme lisible, concret, presque familier."] },
+      { label: "Le défi", h: "Simplifier sans dénaturer, fédérer sans uniformiser.",
+        list: ["<strong>Simplifier sans dénaturer</strong> : traduire des sujets industriels et numériques denses en messages clairs, pour des publics qui ne parlent pas la même langue métier.",
+               "<strong>Fédérer</strong> : donner une direction commune à une équipe de designers, et tenir la cohérence de chaque production.",
+               "<strong>Durer</strong> : faire vivre un même univers sur des dizaines de formats, sans jamais le diluer.",
+               "<strong>Faire vivre</strong> : transformer la communication en expérience, avec des dispositifs où chacun participe."] },
+      { label: "Démarche", h: "Comprendre, incarner, expliquer, faire vivre.",
+        steps: [["Poser les bases, fédérer l'équipe", "Audit de l'existant, interviews, premiers axes de communication. J'ai pris le lead d'une équipe de designers pour poser un langage visuel commun, pensé pour durer."],
+                ["Donner un visage au programme", "Une famille de mascottes incarne les messages. Elles rendent humains des sujets très techniques, et deviennent vite des repères pour tous."],
+                ["Expliquer, animer, déployer", "Vidéos métiers, glossaire animé : le motion rend le complexe lisible. L'univers gagne ensuite les newsletters, les affiches et le site SharePoint."],
+                ["Orchestrer les événements", "Du concept à la coordination des intervenants : animations, photobooth, scénographie. Des moments où le programme ne se lit plus, il se vit."]] },
+      { label: "Le système", h: "Un univers, quatre façons de le faire vivre.",
+        cards: [["Identité graphique", "Un langage commun : principes de composition, couleurs, typographies et éléments graphiques, pour que chaque communication soit reconnaissable."],
+                ["Motion design", "Des principes d'animation et de narration visuelle, pour les vidéos pédagogiques, les présentations métiers et les formats courts."],
+                ["Éditorial et digital", "Newsletters, affiches, bannières et site SharePoint : des supports imprimés et numériques qui parlent la même langue."],
+                ["Événementiel", "Des concepts, des dispositifs visuels et des animations qui prolongent l'univers dans des expériences physiques et collectives."]],
+        p: ["Quatre registres, une seule voix : un écosystème assez cohérent pour être reconnu au premier coup d'œil, assez souple pour répondre à chaque besoin."],
+      },
+    ],
+    focus: { label: "Focus : la charte", h: "Une lettre, et tout un programme.",
+      p: ["Tout part d'un nom : C-NUM, pour Continuité Numérique. L'idée est simple à dire, plus difficile à montrer : les données passent d'un métier à l'autre sans jamais se perdre. La charte est née de cette contrainte.",
+          "La charte se décline en cinq éléments, assez solides pour garantir la cohérence, assez singuliers pour donner à chaque domaine sa propre identité. Comme un jeu des familles : chacun reconnaît la sienne, et toutes appartiennent au même jeu. Une façon de rendre lisible une organisation complexe par nature."],
+      parts: [
+        { t: "L'empreinte du Big C", d: "Ouvert, épais, toujours posé de la même façon : à lui seul, le C signe le programme. Il encadre une question, une photo, un mot, et se prête au jeu : « C-où ? », « C par là », C-News, C-Quizz.", src: "cnum-empreinte-c.webp", alt: "Le C orange de C-NUM posé comme un tampon sur une foule de collaborateurs illustrés, avec la question « C-où ? »", ar: "2 / 1" },
+        { t: "La continuité, en une image", d: "Un même fil de données, de la conception aux services. Le schéma du programme le montre sans un mot : un brin d'ADN dont chaque barreau prend la couleur d'un métier. Le fil ne se rompt jamais, il relie.", src: "cnum-continuite.webp", alt: "Un brin d'ADN stylisé, dont les barreaux reprennent les couleurs des métiers du programme", ar: "16 / 9", contain: true, bg: "#d9eff3" },
+        { t: "Une couleur par métier", d: "Un orange signature pour le programme, puis une couleur par domaine : violet pour la conception, fuchsia pour la fabrication, bleu pour le montage, vert pour les services, jaune pour la qualité. Chacune se décline en plusieurs intensités. Sur une affiche, la couleur annonce déjà à qui l'on parle.", src: "cnum-palette.webp", alt: "Palette C-NUM : l'orange du programme et une couleur par domaine métier, chacune en plusieurs intensités", ar: "1580 / 480", contain: true, light: true },
+        { t: "Un alphabet de formes", d: "Cercles, pilules, carrés, le C plein ou évidé, un sceau de validation : un alphabet volontairement réduit, qui se recompose à l'infini. Les formes cadrent les photos, habillent les affiches, rythment les transitions des vidéos.", src: "cnum-univers.webp", alt: "Les formes de C-NUM assemblées sur fond bleu nuit : cercles, pilules, carrés, le C et un sceau", ar: "16 / 9" },
+        { t: "Des personnages", d: "Dix mascottes, dix façons d'aborder le changement : le Curieux, la Pragmatique, le Prudent… Elles introduisent les messages et donnent un visage humain à des sujets très techniques, du film d'introduction aux cartes rôle.", src: "cnum-personnages.webp", alt: "Les dix mascottes C-NUM", ar: "1600 / 680", contain: true, light: true },
+      ],
+      flowTitle: "Une charte, et toutes ses déclinaisons :",
+      flow: ["La charte", "Film motion", "Glossaire animé", "Signalétique", "Cartes rôle", "Jeu de plateau", "Newsletters", "SharePoint", "Goodies", "Événements"] },
+    film: { video: "cnum-intro.mp4", poster: "cnum-intro-poster.webp", cap: "Le film d'introduction du programme" },
+    planche: true,
+    gallery: [
+      { src: "cnum-roles.webp", alt: "Cartes rôle illustrées avec les mascottes : key user, expert solution, garant méthodes et outils", cap: "Les cartes rôle, pour expliquer qui fait quoi", w: 12, ar: "1560 / 760", light: true },
+      { src: "cnum-signaletique.webp", alt: "Panneaux de signalétique « L'inauguration, C par là »", cap: "La signalétique de l'inauguration", w: 6, ar: "1200 / 1698", light: true },
+      { src: "cnum-plateau.webp", alt: "Plateau de jeu sur les rôles, les catégories de demande et le process de tickets", cap: "Un jeu de plateau pour comprendre le support", w: 6, ar: "786 / 1183" },
+      { src: "cnum-goodies.webp", alt: "Gourde noire illustrée avec une mascotte C-NUM", cap: "Les goodies de l'événement", w: 6, ar: "556 / 946" },
+      { src: "cnum-visuel-evenement.webp", alt: "Visuel d'événement : photo d'atelier en noir et blanc dans des formes rondes", cap: "Un visuel d'événement", w: 6, ar: "1 / 1" },
+      { src: "programme-cnum.webp", alt: "Visuel clé C-NUM", cap: "Le visuel clé", w: 7, ar: "16 / 9" },
+    ],
+    after: [
+      { label: "Livrables", h: "Tout ce que le programme a fait naître.",
+        list: ["Univers graphique et déclinaisons de l'identité", "Charte graphique, guide d'utilisation et guide d'adoption", "Mascottes et personnages illustrés", "Vidéos métiers et animations pédagogiques", "Glossaire animé des concepts techniques", "Newsletters C-News", "Affiches, bannières et supports imprimés", "Refonte du site SharePoint du programme", "Concepts, identités et supports visuels des événements", "Animations participatives, photobooth et contenus vidéo", "Éléments de scénographie et de signalétique"] },
+      { label: "En chiffres", h: "L'envergure du programme.",
+        stats: [["3 000+", "utilisateurs concernés"], ["~150", "outils dans l'écosystème"], ["5", "domaines métiers"], ["2 ans", "d'accompagnement"]],
+        note: "Ces chiffres décrivent l'envergure du programme, pas un résultat attribuable à la seule communication." },
+    ],
+    proud: { h: "Comprendre les métiers de l'intérieur, pour mieux raconter leur transformation.",
+      p: ["Avoir porté un univers créatif de bout en bout : du lead d'une équipe de designers jusqu'aux contenus et aux événements.",
+          "Et l'avoir fait au plus près des équipes. Cette immersion m'a permis de comprendre leurs métiers de l'intérieur, et de raconter leur transformation avec des exemples qui leur ressemblent."] },
+    learned: { h: "Comprendre, raconter, puis donner forme.", p: "C-NUM résume ma façon de travailler : comprendre un sujet, trouver l'angle qui le raconte, puis imaginer toutes les formes qu'il peut prendre. Le projet m'a aussi appris à conjuguer création, leadership et coordination, de la page blanche jusqu'à la salle pleine." },
+    confidential: true },
+
+  { id: "kaizo", n: "03", name: "Kaizo",
+    disc: "Atelier de naming et de branding · Identité · Mascotte · Motion",
+    title: "Kaizo, prêter un visage à un outil d'IA",
+    sumShort: "Un outil d'IA brillant, mais sans nom ni visage. Un atelier de naming et de branding pour lui trouver les deux : un nom qui dit le progrès, un poulpe qui le rend attachant.",
+    sum: "Un outil d'IA qui cartographie et transforme les processus métier. Conçu par des ingénieurs, il fonctionnait, mais n'avait ni nom définitif, ni identité, ni rien qui donne envie de lui parler. Tout est parti d'un atelier de naming et de branding avec les parties prenantes : un nom qui dit le progrès, puis un visage, un poulpe, pour le rendre attachant.",
+    hero: { src: "kaizo-poulpe-wireframe.webp", alt: "La mascotte poulpe de Kaizo en verre violet, parcourue d'un maillage, sur fond noir" },
+    fiche: [["Année", "2026"], ["Rôle", "Directrice artistique · Animation d'ateliers"], ["Livrables", "Atelier de naming et de branding, logo, logo animé, mascotte, identité visuelle"], ["Produit", "Un outil d'IA pour cartographier, auditer et transformer les processus métier"]],
+    deep: [
+      { label: "Contexte", h: "Un outil qui savait tout faire, sauf se présenter.",
+        p: ["Kaizo aide les entreprises à repenser leurs processus. Chacun raconte son propre travail au fil d'un dialogue guidé ; l'outil assemble ces récits en un processus commun, puis en esquisse la transformation.",
+            "Né dans une équipe technique, sans designer, il tenait toutes ses promesses fonctionnelles. Mais il n'avait ni visage ni voix, et son nom provisoire ne disait rien de ce qu'il rendait possible."] },
+      { label: "Le défi", h: "Donner une âme à un produit déjà là.",
+        list: ["Trouver un nom que chacun puisse faire sien", "Bâtir une identité cohérente là où rien n'avait encore été dessiné", "Rendre l'outil familier, presque attachant, pour qu'on ait envie de s'en servir"] },
+      { label: "L'atelier", always: true, h: "Avant le premier trait, un atelier.",
+        p: ["Tout a commencé autour d'une table. Un atelier de naming et de branding, conçu et animé avec les parties prenantes, pour qu'elles formulent ensemble ce que le produit devait incarner, mettent son nom provisoire à l'épreuve, et voient émerger Kaizo.",
+            "Le concept est né là, et non sur un écran. Le logo, la mascotte et l'univers n'ont fait que lui donner forme ; décidé à plusieurs, il pouvait être porté par tous."] },
+      { label: "Démarche", h: "Le sens d'abord, la forme ensuite.",
+        steps: [["Réunir", "Rassembler les acteurs du projet pour formuler, ensemble, ce que le produit devait incarner."],
+                ["Nommer", "Kaizo s'inspire de Kaizen (改善), la philosophie japonaise de l'amélioration continue. Un nom court, qui porte en lui l'idée de transformation et de progrès pas à pas : précisément ce que l'outil promet."],
+                ["Incarner", "Le poulpe s'est imposé : multitâche et intelligent. Ses bras explorent chaque recoin d'un processus et le relient au reste ; il apprend à chaque réponse. L'outil, en somme, sous les traits d'un animal."],
+                ["Animer", "Un logo qui s'anime, un poulpe qui change de matière : du croquis au verre, l'identité prend corps et lumière."]] },
+      { label: "Le logo", h: "Un mot simple, et un point qui cache un poulpe.",
+        gallery: [{ src: "kaizo-logo-construction.webp", alt: "Construction du logo Kaizo esquissée au crayon : ascendante, hauteur d'x, ligne de base, le point du i et le o tracés au compas, zone de protection", cap: "La construction du logo", w: 12, ar: "16 / 9" }] },
+    ],
+    show: [
+      { label: "L'univers", h: "Un violet profond, une matière, un compagnon.", p: [
+        "Un violet profond, une matière granuleuse, presque tactile, et le poulpe en hôte : l'univers accueille l'utilisateur comme on accueille quelqu'un, pas comme on ouvre un logiciel."],
+        gallery: [
+          { src: "kaizo-scene.webp", alt: "Le logo Kaizo projeté sur un grand écran violet devant une salle pleine", cap: "Le nom, sur grand écran", w: 12, ar: "1820 / 1020" },
+          { src: "kaizo-app.webp", alt: "« Think smarter. Work smarter. » à côté d'un téléphone affichant l'icône de l'application Kaizo", cap: "L'icône, au creux de la main", w: 6, ar: "1820 / 920" },
+          { src: "kaizo-chat.webp", alt: "Écran d'accueil du dialogue : « Hey! I'm Kaizo, your octopus assistant »", cap: "Le poulpe fait les présentations", w: 6, ar: "1820 / 920" },
+          { src: "kaizo-texture.webp", alt: "Le logo Kaizo sur une texture granuleuse violette, dégradée vers le blanc", cap: "La matière", w: 12, ar: "1820 / 1020" },
+        ] },
+      { label: "Le produit", h: "Une interface où le poulpe ne vous quitte pas.", p: [
+        "Dans l'interface, la palette et le poulpe accompagnent chaque étape, du cadrage d'un processus jusqu'au dialogue qui le révèle."],
+        gallery: [
+          { src: "kaizo-ui-dialogue.webp", alt: "Interface Kaizo : « Bonjour, je suis Kaizo », champ de réponse et liste des processus en cours", cap: "Le dialogue guidé", w: 6, ar: "1303 / 644" },
+          { src: "kaizo-ui-cadrage.webp", alt: "Fenêtre de création d'un macro-processus, en cinq étapes", cap: "Cadrer le processus", w: 6, ar: "1310 / 680" },
+        ] },
+    ],
+    gallery: [
+      { video: "kaizo-logo-anime.mp4", poster: "kaizo-logo-anime-poster.webp", cap: "Le point du i s'ouvre et révèle le poulpe", w: 12, ar: "1424 / 504", silent: true },
+      { video: "kaizo-poulpe-matieres.mp4", poster: "kaizo-poulpe-matieres-poster.webp", cap: "Du croquis au verre : le poulpe change de matière", w: 6, ar: "1 / 1", silent: true },
+      { src: "kaizo-poulpe.webp", alt: "Le pictogramme poulpe de Kaizo, au trait blanc sur un dégradé violet", cap: "Le pictogramme", w: 6, ar: "1 / 1" },
+      { src: "kaizo-poulpe-matieres.webp", alt: "Cinq versions du poulpe côte à côte : croquis au pinceau, verre, givre, néon, verre maillé", cap: "Cinq matières pour un même caractère", w: 12, ar: "5 / 1" },
+    ],
+    proud: { h: "Avoir rendu attachant un outil né pour être efficace.",
+      p: ["Au départ, un outil performant mais froid, pensé par des ingénieurs pour des ingénieurs. Le pari : lui donner de la chaleur sans rien lui retirer de son sérieux. Un nom qui sonne juste, un petit poulpe pour l'incarner, et l'outil cesse d'être une fonctionnalité de plus : il devient quelqu'un à qui l'on a envie de parler."] },
+    learned: { label: "Ma conviction", h: "Une image de marque forte se co-construit.", p: "La solidité d'une identité se joue dès l'atelier, bien avant le premier croquis. Quand ceux qui portent le produit construisent ensemble ce qu'il doit incarner, le concept tient debout, et tout ce qui suit, du nom au poulpe, peut s'y appuyer." } },
+
+  { id: "onboarding", n: "04", name: "Onboarding en IA",
+    disc: "Motion · Vidéo · IA générative",
+    title: "Un thriller pour sensibiliser aux données",
+    sumShort: "Un film de deux minutes, réalisé en IA générative, pour sensibiliser les nouveaux arrivants à la gestion des données.",
+    ficheEss: 3, compact: true,
+    team: { label: "En équipe", h: "Un film réalisé en binôme.", people: [
+      { name: "Alice B", role: "Réalisation et direction artistique", photo: "equipe-julie-ramier.webp", li: "#" },
+      { name: "Axel Masson", role: "Direction artistique", photo: "equipe-axel-masson.webp", li: "" } ] },
+    sum: "Un film de deux minutes, entièrement réalisé en IA générative, qui reprend les codes du thriller pour sensibiliser les nouveaux arrivants à la gestion des données. Le message : de petits gestes du quotidien peuvent avoir de grands impacts.",
+    hero: { src: "onboarding-video.webp", alt: "Image extraite de la vidéo d'onboarding réalisée en IA générative" },
+    fiche: [["Client", "Groupe industriel international"], ["Année", "2026"], ["Rôle", "Réalisation et direction artistique en IA générative"], ["Durée", "2 minutes"], ["Outils", "Kling · Google Veo · Seedance · ElevenLabs · After Effects"], ["Livrables", "Film d'onboarding, script, casting, storyboard"]],
+    deep: [
+      { label: "Contexte", h: "Sensibiliser aux données dès le premier jour.", p: ["L'onboarding est un moment clé pour ce grand groupe industriel : c'est là que se prennent les bonnes habitudes. Le film devait sensibiliser les nouveaux arrivants à la gestion des données, avec humour et second degré, pour montrer que des gestes anodins du quotidien peuvent avoir de grandes conséquences."] },
+    ],
+    process: { label: "Fabrication", h: "De l'idée au film, en sept étapes.", strip: false,
+      p: ["L'IA accélère chaque étape, mais chaque choix reste un choix de designer."],
+      steps: [
+        { t: "Script", d: "Le script reprend les codes du thriller (musique, voix off, montée de tension) pour aborder les bonnes pratiques Data sans discours descendant.",
+          script: `<span class="sh">INTRODUCTION – ALERTE GÉNÉRALE</span>
+<span class="act">Écran noir. Une musique de thriller démarre. Une voix off, très sérieuse.</span>
+<span class="who2">VOIX OFF</span><span class="line">« Nouveau concurrent. Nouveau programme aéronautique. Nouvelle opportunité. »</span>
+<span class="act">Plan sur une salle de réunion. Un téléphone sonne. Un manager décroche. Son visage change.</span>
+<span class="who2">MANAGER</span><span class="line">« Ils veulent une réponse aujourd'hui. »</span>
+<span class="act">Il se tourne vers un Data Analyst.</span>
+<span class="who2">MANAGER</span><span class="line">« Il nous faut immédiatement un état des lieux de nos compétences Data. Tu as 30 minutes. »</span>
+<span class="act">Le Data Analyst avale sa salive.</span>
+<span class="who2">DATA ANALYST</span><span class="line">« …30 minutes ? »</span>
+<span class="act">L'écran affiche : ALERTE GÉNÉRALE</span>` },
+        { t: "Casting des personnages", d: "Quatre personnages récurrents, définis en amont avec une fiche chacun (visage, tenue, couleurs) pour garantir leur cohérence d'un plan à l'autre.", src: "onboarding-casting.webp", alt: "Les quatre personnages du film, générés par IA, sur fond gris" },
+        { t: "Génération des images", d: "Chaque plan est généré selon une direction artistique commune : décor de bureau d'inspiration rétro, palette moutarde et bleu nuit, accessoires récurrents.", src: "onboarding-generation.webp", alt: "Trois plans générés : le téléphone jaune, l'écran Alerte générale, le data analyst surpris" },
+        { t: "Storyboard", d: "Les huit premiers plans de la scène 1, mis bout à bout pour valider le récit et le rythme avant d'animer.", src: "onboarding-storyboard.webp", alt: "Storyboard de la scène 1 en huit plans", contain: true },
+        { t: "Animation", d: "Les plans validés sont animés (mouvements de caméra, gestes, expressions), puis sélectionnés prise par prise.", clip: { src: "onboarding-ia.mp4", poster: "onboarding-poster.webp", start: 0, end: 9 } },
+        { t: "Création des voix", d: "Les voix sont générées avec ElevenLabs, puis dirigées réplique par réplique : intonation, rythme, pauses. Ci-dessous, la consigne donnée pour une réplique du manager. La bande audio de la scène 1 s'écoute seule, sans l'image.",
+          direction: { who: "Manager", text: "[shout] Il nous faut [pause 0.3s] immédiatement [strong, deep, mean] un état des lieux de nos compétences Data. [urgent] Vous avez [pause 0.2s] 30 minutes [pause 0.3s] [shout] PAS PLUS !" }, voice: { title: "Bande audio · Scène 1", src: "onboarding-scene1.mp3", poster: "onboarding-casting.webp",
+            lines: [[0, "Ambiance", "Musique de thriller, la tension monte."], [7, "Voix off", "« Nouveau concurrent. Nouveau programme. Nouvelle opportunité. »"], [12, "Manager", "« Il nous faut immédiatement une cartographie détaillée de nos effectifs. »"], [14.5, "Manager", "« Maintenant ! Vous avez 30 minutes ! »"], [16, "Data analyst", "« 30 minutes ?! »"]] } },
+        { t: "Montage final", d: "Montage, musique, sous-titres et générique sont finalisés dans After Effects. Le film complet est présenté ci-dessous.", src: "onboarding-final.webp", alt: "Image extraite du film final" },
+      ] },
+    film: { video: "onboarding-ia.mp4", poster: "onboarding-poster.webp", cap: "Le film complet, avec un générique en noms de fantaisie" },
+    planche: true,
+    gallery: [],
+    proud: { h: "Faire sourire d'un sujet sérieux, sans jamais le prendre à la légère.",
+      p: ["Le film part de situations réelles, travaillées avec les équipes internes : des gestes du quotidien que beaucoup font sans y penser, parce qu'ils semblent sans conséquence.",
+          "Ces scènes sont poussées dans un univers surréaliste, assez fort pour marquer les esprits. Le groupe dispose ainsi d'un format qui sort de ses communications internes habituelles."] } },
+
+  { id: "evenement", n: "05", name: "Événement interne",
+    disc: "Identité d'événement · Vidéo · Slide decks · Mascotte",
+    title: "Internalisation celebration : faire d'une fusion une fête",
+    sumShort: "Deux équipes, deux continents, un service désormais interne : un événement pour dire merci et faire naître une seule équipe.",
+    sum: "Un service jusque-là confié à des prestataires passe en interne, et deux équipes, en Inde et en France, n'en forment plus qu'une. Sur le papier, la fusion était faite. Restait à la faire vivre : dire merci, célébrer la réussite, et donner à 400 personnes, 200 dans la salle et 200 à distance, le sentiment d'appartenir à la même équipe. Du teasing à la vidéo de remerciement, chaque support a été pensé pour ce moment.",
+    hero: { src: "ev-ouverture.webp", alt: "Slide d'ouverture Internalisation celebration : monuments indiens et tour Eiffel sous une arche violette" },
+    fiche: [["Public", "400 personnes : 200 sur place, 200 à distance"], ["Année", "2025"], ["Durée", "2 mois"], ["Rôle", "Cheffe de projet et directrice artistique, de la conception au jour J : pilotage, direction artistique, design événementiel et coordination sur place"],
+            ["Livrables", "Logo · Invitation · Vidéo teasing · Vidéo d'ouverture · Vidéos interviews · Slide decks · Écran d'attente · Vidéo de remerciement"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Contexte", h: "Une fusion se décide en réunion. Elle se vit ensemble.", p: [
+        "Le service IT était assuré par des prestataires externes. En l'internalisant, le groupe réunit deux équipes sur deux continents. L'organisation existait, mais dans les esprits, il restait deux équipes qui se connaissaient à peine.",
+        "L'événement avait un double rôle : dire merci pour le chemin parcouru, et faire naître un sentiment d'appartenance commun, aussi fort pour ceux qui suivaient à distance que pour ceux qui étaient dans la salle."] },
+      { label: "Le parti pris", h: "Une carte postale à deux adresses.", p: [
+        "Plutôt que des drapeaux ou des codes corporate, l'identité emprunte à la carte postale : un souvenir que l'on envoie à quelqu'un qui compte. Les monuments des deux pays s'y côtoient sous une même voûte, sans qu'aucun ne prenne le dessus.",
+        "La rosace cache un second sens : le paon, emblème de l'Inde et symbole de renouveau. Ses plumes deviennent des rayons, son éventail une géométrie presque numérique. On ne le voit pas au premier regard, mais il dit l'essentiel : une équipe qui se renouvelle et déploie ses ailes."] },
+    ],
+    process: { label: "Le déroulé", h: "", strip: true, p: [],
+      steps: [
+        { t: "Le logo", d: "Au premier regard, la rosace évoque un moteur d'avion vu de face, aubes en mouvement : le cœur du métier du groupe. Au second, un feu d'artifice. Le savoir-faire et la fête tiennent dans un même cercle.", src: "ev-logo-construction.webp", alt: "Construction du logo : la rosace, le titre, les lignes de construction et la zone de protection" },
+        { t: "Invitation et teasing", d: "Un mail d'invitation, puis une vidéo teasing sur les canaux internes : l'événement commence avant d'avoir lieu, et l'attente fait déjà partie de l'expérience.", src: "ev-teasing.webp", alt: "Image du teasing : « Let's celebrate internalisation! » au centre de la rosace, sur fond bleu nuit" },
+        { t: "Pixel, la mascotte", d: "Plutôt qu'un nouveau personnage, le retour d'un visage familier : Pixel, la mascotte du pôle, créée deux ans plus tôt et déjà adoptée par les équipes. Son nom est un clin d'œil à la DSI. Partir de ce que les équipes partagent déjà, c'est gagner leur confiance.", clip: { src: "ev-pixel-loop.mp4", poster: "ev-pixel-loop-poster.webp" } },
+        { t: "Jour J · L'ouverture", d: "Le fil rouge conçu en amont se déroule à l'écran. En coulisses, l'équipe reste en régie pour piloter l'événement minute par minute, pour la salle comme pour les 200 personnes à distance.", src: "ev-scene.webp", alt: "La scène pendant l'ouverture, l'écran « Welcome to Internalisation celebration »" },
+        { t: "Jour J · Les interviews", d: "Des collaborateurs des deux pays, interviewés en amont : ce sont les équipes elles-mêmes qui racontent la fusion.", src: "ev-interviews.webp", alt: "Visuel aux couleurs de l'événement : un micro entouré d'ondes en pointillés, à côté de la rosace, et le titre « In their own words »" },
+        { t: "Les slides", d: "Une collection de gabarits prêts à l'emploi pour chaque intervenant : chacun présente avec sa voix, l'univers reste le même.", src: "ev-slides-perspective.webp", alt: "La collection des slides de l'événement : ouverture, titre, chiffres clés, retours d'expérience, image et mascotte" },
+        { t: "Jour J · Les temps d'attente", d: "Même les pauses portent l'univers : un compte à rebours animé fait patienter la salle comme les écrans à distance.", clip: { src: "evenement-attente.mp4", poster: "evenement-attente-poster.webp" } },
+        { t: "Après · Le merci", d: "Une vidéo récapitulative de l'événement prolonge le moment, et laisse une trace de ce que les équipes ont vécu ensemble. Elle n'est pas publiée ici, pour des raisons de confidentialité : seul son visuel de clôture est présenté.", src: "ev-merci.webp", alt: "Visuel de clôture « Merci » : le mot répété trois fois dans un cercle violet, au-dessus des monuments indiens et de la tour Eiffel, entre nuages et feux d'artifice" },
+      ] },
+    planche: true,
+    gallery: [
+      { src: "ev-logo.webp", alt: "Le logo Internalisation celebration", cap: "Le logo", ar: "16 / 9" },
+      { src: "ev-regie.webp", alt: "La régie pendant l'événement, face aux écrans de la scène", cap: "Le jour J, en régie", ar: "900 / 1200" },
+      { src: "ev-regie2.webp", alt: "Les écrans de contrôle de la régie", cap: "Les écrans de régie", ar: "900 / 1040" },
+    ],
+    proud: { h: "Un événement biculturel, et un vrai sentiment d'union.", p: ["Avoir conçu, en lien avec les équipes indiennes, un événement qui parle aux deux cultures. Après cette journée, le sentiment d'union était réel : il n'y avait plus deux équipes, mais une seule."] }, confidential: true },
+
+  { id: "sharepoint", n: "06", name: "Intranet SharePoint",
+    disc: "Direction artistique · UI · Illustration · Digital interne",
+    title: "Un espace où l'information se trouve du premier coup",
+    sumShort: "La page d'accueil SharePoint d'un programme interne : une direction artistique sombre et ordonnée, des illustrations isométriques et une page qui explique avant de détailler.",
+    sum: "La page d'accueil SharePoint d'un programme interne, pensée pour que chacun comprenne en quelques secondes de quoi il s'agit, pourquoi il existe et où trouver la suite. Une direction artistique sombre et ordonnée, des illustrations isométriques pour chaque pilier, et une page qui explique avant de détailler.",
+    hero: { src: "sp-hero.webp", alt: "Haut de la page d'accueil : « Bienvenue », un pilote casqué sur fond de lignes topographiques, puis « C'est quoi le programme ? »" },
+    fiche: [["Année", todo("année")], ["Rôle", "Direction artistique, UI, illustration"], ["Livrable", "Page d'accueil SharePoint"], ["Outil", "Figma"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Le parti pris", h: "Sérieux, sans être austère.", p: [
+        "Le moodboard a fixé le ton dès le départ : moderne, élégant, intuitif, sérieux, ordonné. Pour l'ambiance, un bleu sombre, des fonds abstraits et des lignes topographiques, comme une carte qu'on déplie.",
+        "Le contenu suit un ordre simple : d'abord comprendre (pourquoi, quel objectif, comment), puis découvrir l'univers en vidéo, puis les trois piliers du programme, et enfin aller plus loin."] },
+    ],
+    show: [
+      { label: "Le moodboard", h: "Textures, blocs et mises en page.", always: true, p: [
+        "Des références réunies par familles : textures de fond, blocs et composants, mises en page. Elles ont servi de boussole pour toute la page."],
+        gallery: [{ src: "sp-moodboard.webp", alt: "Moodboard : textures bleues et violettes, références de blocs et de mises en page, mots-clés de la direction artistique", cap: "Le moodboard", w: 12, ar: "2297 / 2133" }] },
+      { label: "Les illustrations", h: "Un dessin pour chaque pilier.", p: [
+        "Trois illustrations isométriques au trait, une par pilier du programme : la capacité, l'organisation et la performance, la communication et l'accompagnement."],
+        gallery: [
+          { src: "sp-illustrations.webp", alt: "Trois illustrations isométriques au trait : un site industriel, des bulles de dialogue autour d'un moteur, une boucle de production avec des avions", cap: "Les trois illustrations", w: 12, ar: "2268 / 1000", light: true },
+          { src: "sp-socles.webp", alt: "La section des trois piliers : chaque illustration dans une carte, avec son titre et son bouton « En savoir plus »", cap: "Les piliers dans la page", w: 12, ar: "1076 / 655", light: true },
+        ] },
+    ],
+    film: { video: "sp-scroll.mp4", poster: "sp-scroll-poster.webp", cap: "La page d'accueil, du haut de page aux piliers", silent: true },
+    gallery: [],
+    proud: { h: todo("ce dont tu es le plus fière"), p: [] }, confidential: true },
+
+  { id: "orbit", n: "07", name: "Orbit",
+    disc: "Projet personnel · Exploration IA · Logo",
+    title: "Orbit, une marque fictive pour explorer l'IA",
+    sumShort: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer.",
+    sum: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer. Le logo est dessiné dans Illustrator, puis animé dans After Effects.",
+    hero: { src: "orbit-logo-scene.webp", alt: "Logo Orbit projeté sur un écran devant un auditoire" },
+    fiche: [["Type", "Projet personnel, marque fictive"], ["Année", "2026"], ["Outils", "Illustrator · After Effects"], ["Livrables", "Logo, symbole animé, mises en scène"]],
+    ficheEss: 3,
+    deep: [],
+    process: { label: "Le logo", h: "Le logo en quatre étapes.", strip: true,
+      p: ["Le nom a donné l'idée de départ : une orbite."],
+      steps: [
+        { t: "La trajectoire", d: "Une ellipse inclinée, comme une orbite vue de biais. C'est la base du O.", src: "orbit-01-trajectoire.webp", alt: "Croquis : une ellipse inclinée et un point qui la parcourt" },
+        { t: "Le ruban", d: "L'ellipse est doublée en plusieurs lignes parallèles et prend de l'épaisseur.", src: "orbit-02-ruban.webp", alt: "Croquis : la même ellipse dédoublée en une série de filets parallèles" },
+        { t: "La torsion", d: "Les lignes se croisent en un point. D'un côté elles s'écartent, de l'autre elles se rejoignent en un trait plein.", src: "orbit-03-torsion.webp", alt: "Le O du logo annoté : le point de torsion, les filets qui s'écartent, puis qui se fondent en un plein" },
+        { t: "Le mot", d: "Le O se place devant RBIT, composé dans une linéale grasse. Il dépasse un peu des lignes, et son trait plein passe sous le R.", src: "orbit-04-mot.webp", alt: "Le logo Orbit sur ses lignes de construction : hauteur de capitale, ligne de base, débord du O, plein qui file sous le R" },
+      ] },
+    show: [
+      { label: "Le symbole", h: "Un symbole animé.", p: [
+        "Seul, le O devient un symbole : le ruban tourne sur lui-même, puis forme le mot."],
+        gallery: [
+          { video: "orbit-symbole.mp4", poster: "orbit-symbole-poster.webp", cap: "Les rubans se rejoignent et forment le mot", w: 6, ar: "3 / 4", silent: true },
+          { src: "orbit-scene.webp", alt: "Le logo Orbit sur un grand écran bleu, devant une foule en silhouette", cap: "Le logo, sur grand écran", w: 6, ar: "3 / 4" },
+        ] },
+    ],
+    gallery: [
+      { video: "orbit-toggle.mp4", poster: "orbit-toggle-poster.webp", cap: "Le verre liquide : un interrupteur bascule, puis le logo apparaît", w: 6, ar: "3 / 4" },
+      { video: "orbit-meduse.mp4", poster: "orbit-meduse-poster.webp", cap: "Exploration de personnage : une méduse en points de lumière", w: 6, ar: "800 / 1066", silent: true },
+    ],
+    proud: null },
+
+  { id: "beaucachet", n: "08", name: "Beau Cachet",
+    disc: "Projet personnel · Produit digital · Direction artistique · Motion design",
+    title: "Beau Cachet, rendre simple le design d'un mariage",
+    sumShort: "Conception d'une plateforme digitale dédiée à l'expérience du mariage, de la première invitation aux souvenirs du jour J.",
+    sum: "Conception d'une plateforme digitale dédiée à l'expérience du mariage, de la première invitation aux souvenirs du jour J. Une solution personnalisable associant création de sites de mariage, gestion des invitations et des RSVP, et partage collaboratif de photos. Un espace pensé pour simplifier l'organisation des mariés et faire vivre l'expérience à leurs invités avant, pendant et après la célébration.",
+    hero: { src: "bc-vitrine.webp", alt: "Le site vitrine Beau Cachet : le nom en grand, « Atelier d'invitations et d'identités de mariage », et une enveloppe scellée d'un cachet de cire tendue par une main gantée" },
+    fiche: [["Type", "Projet personnel, concept produit"], ["Site", '<a href="https://www.beaucachet.fr" target="_blank" rel="noopener">beaucachet.fr</a>'], ["Année", "2026"],
+            ["Rôle", "Conception, direction artistique, motion design, rédaction, développement web"],
+            ["Livrables", "Logo, monogramme et baseline · Site vitrine · Deux collections (Jouy, Vermillon) · Sites de mariage · Back office · Animations"], ["Outils", "Magnific · Claude · Supabase (base de données)"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Contexte", h: "Un faire-part, sans les contraintes du papier.", p: [
+        "Les mariés passent au numérique pour se simplifier la vie.",
+        "Beau Cachet s'adresse d'abord aux couples dont les invités vivent dans plusieurs pays : le papier devient lent, coûteux et incertain, et il faut traduire et relancer pour la moitié des invités."] },
+      { label: "La conviction", h: "Permettre à chaque couple de raconter son histoire à travers un univers graphique qui lui ressemble, jusque dans les moindres détails.", p: [
+        "Un mariage demande des dizaines de décisions de design : un style, une typographie, un site, des traductions, un suivi des réponses. La plupart des outils les laissent aux mariés. Beau Cachet les prend en charge : le couple choisit un style déjà composé, remplace ses informations et envoie un seul lien. Il n'a rien à designer, ni à traduire, ni à configurer."] },
+    ],
+    process: { label: "De l'idée au produit", h: "De l'idée au produit, en sept étapes.", strip: true,
+      p: ["Le premier style, une toile de Jouy, est en ligne sur beaucachet.fr avec un mariage de démonstration : Bérénice & Côme."],
+      steps: [
+        { t: "Concept", d: "Un seul lien pour tout le mariage. Le parcours de l'invité tient en quatre pages : l'Accueil, où l'on pousse la porte ; l'Invitation et son programme ; les Informations pratiques et la réponse ; puis les Souvenirs, où chacun dépose ses photos après le jour J.", src: "bc-parcours.webp", alt: "Les quatre pages du site : Accueil, Invitation, Informations et Souvenirs", contain: true },
+        { t: "Logo et baseline", d: "Un monogramme de deux B adossés, tracé sur une grille de construction. Le nom Beau Cachet est composé en Gloock, une serif à fort contraste, et la baseline « L'art de dévoiler votre oui » en Playfair Display italique. DM Sans accompagne les mentions.", src: "bc-marque.webp", alt: "Le monogramme Beau Cachet sur ses lignes de construction, le logo complet avec sa baseline, et les trois typographies de la marque", contain: true },
+        { t: "Direction artistique", d: "Une direction artistique pensée pour s'adapter : chaque collection change de palette, de typographies et d'illustrations, sans toucher à la structure des pages ni au parcours de l'invité. Pour Jouy, des gravures bleu outremer sur papier ivoire, des pivoines au crayon noir en accent, et quatre typographies aux rôles fixés : WindSong pour la calligraphie, Bodoni Moda pour les titres, Fraunces pour les textes, DM Sans pour les menus. La même base accueille Vermillon, en bordeaux et velours.", src: "bc-da.webp", alt: "Planche de direction artistique : palette, typographies et porte gravée", contain: true },
+        { t: "Déclinaison d'images", d: "Chaque moment du mariage a son illustration, dans le même trait de gravure : le domaine, la table, la pièce montée, le violon, les alliances, la clé des hébergements. Le programme s'appuie sur 25 icônes gravées. L'univers se décline jusqu'au save the date animé.", thumb: "bc-declinaisons.webp", slides: [{ src: "bc-illu-domaine-fleuri.webp", cap: "Le domaine" }, { src: "bc-illu-table.webp", cap: "La table" }, { src: "bc-illu-gateau.webp", cap: "La pièce montée" }, { src: "bc-illu-violon.webp", cap: "Le violon" }, { src: "bc-illu-alliances.webp", cap: "Les alliances" }, { src: "bc-illu-cle-ruban.webp", cap: "La clé des hébergements" }, { src: "bc-illu-pivoines-lavande.webp", cap: "Les pivoines" }, { src: "bc-illu-cadeaux.webp", cap: "Les cadeaux" }, { src: "bc-illu-domaine-lac.webp", cap: "Le domaine, au bord du lac" }] },
+        { t: "Développement front", d: "Un site responsive, pensé d'abord pour le téléphone, en français et en anglais. Les animations restent légères et s'arrêtent quand l'appareil demande moins de mouvement. Des scripts contrôlent chaque mise en page : les alignements à 360, 390 et 1 440 px, et le contraste des textes (WCAG AA).", src: "bc-mobile.webp", alt: "Le site sur téléphone : accueil, invitation, programme et formulaire de réponse", contain: true },
+        { t: "Back office", d: "Les mariés personnalisent leur site sans designer : un clic sur un texte pour le réécrire, sur une image pour la remplacer, un œil pour masquer un élément, des flèches pour réordonner les sections. Rien n'est visible des invités avant « Enregistrer ». Les réponses arrivent dans un tableau de bord : ce qu'il faut prévoir pour chaque moment, les régimes à transmettre au traiteur (à imprimer ou à exporter), les derniers mots des invités, et chaque réponse en détail.", src: "bc-backoffice.webp", alt: "Le mode personnalisation et le tableau de bord des réponses reçues", contain: true },
+        { t: "Tests utilisateurs (en cours)", d: "Les tests sont en cours sur le site de démonstration. Ils portent sur le parcours de l'invité, de la porte jusqu'à la réponse, et sur la personnalisation du site par les mariés.", src: "bc-repondre.webp", alt: "Le formulaire de réponse : Serez-vous à nos côtés ?" },
+      ] },
+    show: [
+      { label: "La marque", h: "Un atelier, une signature.", p: [
+        "Le site vitrine présente l'atelier et son offre : identité de mariage, monogramme, site de mariage et vidéo faire-part, à choisir dans les collections ou à imaginer sur mesure."],
+        gallery: [
+          { src: "bc-vitrine-offre.webp", alt: "L'offre Beau Cachet en quatre tuiles : identité de mariage, monogramme, site de mariage, vidéo faire-part", cap: "L'offre : identité, monogramme, site et vidéo faire-part", w: 7, ar: "1440 / 1081" },
+          { video: "bc-porte-telephone.mp4", poster: "bc-porte-telephone-poster.webp", cap: "Pousser la porte, sur le téléphone de l'invité", w: 5, ar: "900 / 1134", silent: true },
+        ] },
+      { label: "Deux collections", h: "Jouy et Vermillon : deux univers, un même produit.", p: [
+        "Jouy, ce sont des gravures bleu outremer sur papier ivoire, et une porte qui s'ouvre sur un jardin. Vermillon joue le bordeaux, le velours et le cachet de cire : l'invitation s'ouvre sur un écrin, puis se déroule en carton, programme et dîner aux chandelles.",
+        "Le parcours de l'invité et l'espace des mariés restent les mêmes : seul l'univers change."],
+        gallery: [
+          { video: "bc-verm-site.mp4", poster: "bc-verm-site-poster.webp", cap: "Vermillon : l'ouverture de l'invitation", w: 7, ar: "1000 / 750", silent: true },
+          { src: "bc-verm-carton.webp", alt: "Vermillon : le carton Bobby et Cleo sur fond rayé bordeaux, avec son cachet", cap: "Le carton et son cachet", w: 5, ar: "1440 / 956" },
+          { src: "bc-verm-joie.webp", alt: "Vermillon : « Nous avons la joie de vous inviter à notre mariage »", cap: "L'invitation", w: 6, ar: "1440 / 628" },
+          { src: "bc-verm-table.webp", alt: "Vermillon : une main gantée tend une enveloppe scellée, « À table »", cap: "L'intermède : à table", w: 6, ar: "1440 / 895" },
+          { src: "bc-verm-mobile.webp", alt: "Vermillon sur téléphone : l'écrin, le toast, puis la date et le lieu", cap: "Vermillon sur téléphone", w: 12, ar: "1600 / 1000" },
+        ] },
+    ],
+    film: { video: "bc-site.mp4", poster: "bc-site-poster.webp", cap: "Le site de démonstration : pousser la porte, puis découvrir l'invitation", silent: true },
+    planche: true,
+    gallery: [
+      { src: "bc-accueil.webp", alt: "Accueil : la porte fermée et le bouton Pousser la porte", cap: "Accueil : pousser la porte", ar: "1440 / 900" },
+      { src: "bc-papeterie.webp", alt: "Menus « Le Dîner » imprimés, gravures bleues autour d'une arche ivoire", cap: "La papeterie : les menus du dîner", ar: "1200 / 1500" },
+      { src: "bc-plateau.webp", alt: "Menu bleu et coupe de champagne sur un plateau d'argent, devant un rideau de velours", cap: "Le menu en situation", ar: "928 / 1152" },
+      { src: "bc-std-prenoms.webp", alt: "Save the date : les prénoms Adèle et Gauthier entre des pivoines gravées", cap: "Save the date animé, format story", ar: "720 / 1280" },
+      { src: "bc-programme.webp", alt: "Le programme en blanc sur bandeau bleu, avec icônes gravées", cap: "Le programme et ses icônes", ar: "1440 / 900" },
+      { src: "bc-dormir.webp", alt: "Les hébergements, chacun avec sa clé gravée", cap: "Où dormir : une clé par adresse", ar: "1440 / 900" },
+      { src: "bc-std-lieu.webp", alt: "Save the date : le manoir dans une arche gravée", cap: "Save the date : le lieu", ar: "720 / 1280" },
+      { src: "bc-dresscode.webp", alt: "Le dress code et ses pastilles de couleur", cap: "Le dress code", ar: "1440 / 900" },
+      { src: "bc-souvenirs.webp", alt: "La page Souvenirs, avec les consignes pour partager ses photos", cap: "Souvenirs : les photos des invités", ar: "1440 / 900" },
+      { src: "bc-std-reponse.webp", alt: "Save the date : la carte finale qui invite à répondre sur beaucachet.fr", cap: "Save the date : l'appel à répondre", ar: "720 / 1280" },
+      { src: "bc-edition.webp", alt: "Le mode personnalisation, avec sa barre d'outils", cap: "Le mode personnalisation", ar: "1440 / 900" },
+      { src: "bc-reponses.webp", alt: "Le tableau de bord des mariés : ce qu'il faut prévoir pour chaque moment, les régimes à transmettre au traiteur et les derniers mots des invités", cap: "Le tableau de bord des mariés", ar: "1440 / 1220" },
+    ],
+    learned: { h: "Le design construit la personnalité d'un produit.", p: "L'identité visuelle, les interactions et le motion ne viennent pas décorer un produit. Ils construisent sa personnalité, traduisent son intention et contribuent directement à la perception de sa valeur." },
+    then: [{ label: "Et ensuite", h: "Un univers de marque pour chaque couple.", p: [
+      "La première phase pose les fondations digitales du projet. La suite consistera à développer un véritable univers de marque pour chaque couple, décliné sur l'ensemble de son expérience de mariage, du premier contact avec les invités jusqu'aux détails de la réception."] }],
+    proud: { h: "Imaginer des univers visuels singuliers, cohérents et inattendus.",
+      p: ["En mettant le design et le motion au service d'une expérience de mariage qui ne ressemble à aucune autre, et qui laisse un souvenir durable aux invités."] } },
+  { id: "sysfarm", n: "09", name: "Sysfarm",
+    disc: "Direction artistique · UI · Refonte de page d'accueil",
+    title: "Sysfarm, rendre visible une agriculture qui décarbone",
+    sumShort: "Refonte de la page d'accueil de Sysfarm, qui accompagne des projets agroécologiques reconnus par le Label Bas Carbone : une direction artistique ancrée dans la terre, au service d'un sujet exigeant.",
+    sum: "Sysfarm accompagne des projets agroécologiques qui réduisent les émissions de CO2, reconnus par le Label Bas Carbone. Sa page d'accueil devait parler à la fois aux agriculteurs, aux porteurs de projet et aux financeurs. Une refonte menée en dialogue direct avec les dirigeants, pour donner à ce sujet technique la clarté et la chaleur qu'il mérite.",
+    hero: { src: "sys-aerien.webp", alt: "Deux photos aériennes de champs, une route entre colza et blé, une récolte en cours, à côté d'un bloc bleu nuit et du chiffre 01" },
+    fiche: [["Client", "Sysfarm"], ["Année", "2026"], ["Rôle", "Direction artistique, UI"], ["Mission", "Refonte de la page d'accueil"], ["Outil", "Figma"]],
+    ficheEss: 3,
+    deep: [
+      { label: "Contexte", h: "Un sujet technique, trois publics.", p: [
+        "Sysfarm met en lien les agriculteurs, les porteurs de projet et les financeurs autour de projets agroécologiques qui génèrent des réductions d'émissions de CO2, encadrées par le Label Bas Carbone. Trois publics, trois attentes, et un sujet qui demande de la pédagogie avant de susciter l'envie."] },
+      { label: "La collaboration", h: "Un dialogue direct avec les dirigeants.", p: [
+        "Pas de tests utilisateurs sur ce projet, mais un échange resserré entre la designer et les dirigeants de Sysfarm. Eux connaissaient leur métier et leurs publics ; j'apportais le regard et la forme. Chaque section a été pensée ensemble, puis affinée."] },
+      { label: "Les partis pris", h: "Faire comprendre avant de convaincre.", list: [
+        "La terre en ouverture : des champs vus à hauteur d'homme et depuis le ciel, pour ancrer le sujet dans le réel",
+        "Une entrée par profil dès le haut de page : financeur, porteur de projet ou agriculteur, chacun trouve son chemin",
+        "Le projet raconté année par année, sur ses cinq ans, pour rendre la démarche tangible",
+        "Des réalisations en fiches, où le CO2 évité, les co-bénéfices et la rémunération de l'agriculteur se lisent d'un coup d'œil",
+        "Un bleu nuit pour la structure, un vert vif pour l'élan, et des chiffres clés pour installer la confiance"] },
+    ],
+    show: [
+      { label: "Les icônes", h: "Un vocabulaire d'icônes pour un sujet technique.", p: [
+        "Des icônes au trait, choisies dans une bibliothèque puis accordées entre elles : un même bleu nuit, une même tuile blanche, une même ombre. Trois pour les profils, financeur, porteur de projet et agriculteur, qui ouvrent la page et le formulaire de contact. D'autres pour les co-bénéfices environnementaux de chaque projet.",
+        "Le travail tient moins au dessin qu'au choix et à la cohérence : posées partout avec la même grammaire, elles disent en un regard ce qu'un paragraphe mettrait des lignes à expliquer."],
+        gallery: [{ src: "sys-icones.webp", alt: "Les icônes de Sysfarm au trait bleu nuit sur tuiles blanches : financeur, porteur de projet, agriculteur, puis quatre co-bénéfices", cap: "Profils et co-bénéfices", w: 12, ar: "2 / 1" }] },
+      { label: "L'UI", h: "Une fiche qui dit l'essentiel d'un projet.", p: [
+        "Chaque réalisation tient dans une fiche : le CO2 évité en bandeau bleu nuit, les co-bénéfices en icônes, puis le lieu, la surface, le prix et la rémunération de l'agriculteur, rangés dans une grille nette. Une seule flèche pour aller plus loin.",
+        "En haut de page, la même logique : trois cartes photographiques, une par profil, pour que chacun trouve son chemin dès l'arrivée."],
+        gallery: [
+          { src: "sys-ui-fiche.webp", alt: "La fiche d'une réalisation : 6,016 tCO2, co-bénéfices en icônes, Marne (51), 344 Ha, prix de vente et rémunération de l'agriculteur", cap: "La fiche réalisation", w: 7, ar: "1600 / 1000" },
+          { src: "sys-hero.webp", alt: "Haut de page : « Décarboner naturellement. » et trois cartes Financeur, Porteur de projet, Agriculteur", cap: "Une entrée par profil", w: 5, ar: "1440 / 900" },
+        ] },
+    ],
+    film: { video: "sys-scroll.mp4", poster: "sys-scroll-poster.webp", cap: "La page d'accueil, du haut de page au contact", silent: true },
+    gallery: [
+      { src: "sys-demarche.webp", alt: "Section « Notre démarche est 100 % transparente et simple », avec le logo Label Bas Carbone", cap: "La démarche et le label", w: 6, ar: "1440 / 750" },
+      { src: "sys-deroulement.webp", alt: "Section « Le déroulement de votre projet » : carrousel année par année", cap: "Le projet, année par année", w: 6, ar: "1440 / 900" },
+      { src: "sys-realisations.webp", alt: "Section « Nos réalisations » : fiches projet avec tonnes de CO2, co-bénéfices, surface et prix", cap: "Les réalisations en fiches", w: 12, ar: "1440 / 820" },
+      { src: "sys-chiffres.webp", alt: "Section « SysFarm en chiffre » : 1 100 agriculteurs, 165 000 tonnes de CO2, 45 partenaires", cap: "Les chiffres clés", w: 6, ar: "1440 / 570" },
+      { src: "sys-contact.webp", alt: "Section contact : choix du profil puis formulaire", cap: "Le contact, par profil", w: 6, ar: "1440 / 1040" },
+    ],
+    proud: { h: "Donner de la visibilité à un projet à fort impact écologique.",
+      p: ["Mettre mon métier au service d'un projet qui agit concrètement pour le climat : rendre lisible une démarche exigeante, et offrir aux agriculteurs engagés la vitrine qu'ils méritent."] } },
 ];
 
 /* Rendu */
@@ -567,7 +957,7 @@ function render(id) {
       <h2 id="h-end">Un projet similaire&nbsp;? Parlons-en.</h2>
       <div class="row"><a class="cta solid mag" href="index.html#contact" data-home id="end-cta"><span class="lbl">Écrivez-moi <span aria-hidden="true">→</span></span></a><a class="cta" href="index.html#projets" data-home>Tous les projets</a></div>
     </div>
-    <a class="next" href="#${nx.id}" aria-label="Projet suivant : ${nx.name}">
+    <a class="next" href="#${nx.id}" aria-label="Projet suivant : ${nx.name}, ${nx.title}">
       <div class="top"><b>Projet suivant</b><span class="count">${nx.n} / ${String(list.length).padStart(2, "0")}</span></div>
       <div class="fr${nx.hero.contain ? " contain" : ""}${nx.hero.light ? " light" : ""}">${nx.hero.todo ? "" : `<img src="${A}${nx.hero.src}" alt="" loading="lazy">`}<span class="go" aria-hidden="true">Voir le projet →</span></div>
       <div class="who"><span class="num">${nx.n}</span>${year(nx) ? `<span>${year(nx)}</span>` : ""}</div>
