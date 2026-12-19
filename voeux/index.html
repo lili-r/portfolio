@@ -802,8 +802,18 @@ async function renderWall() {
 $("wall").addEventListener("click", async () => {
   mesure("fond-ecran-cree", { format: innerWidth >= 900 ? "ordinateur" : "smartphone", couleur: COLS[col][0], mots: mots().length, images: imgs.length }); wallFmt = innerWidth >= 900 ? "desk" : "phone"; $("wp").hidden = false; await renderWall(); $("wp-close").focus(); });
 document.querySelectorAll(".fmt button").forEach(b => b.addEventListener("click", () => { wallFmt = b.dataset.f; renderWall(); mesure("fond-ecran-format", { format: wallFmt === "phone" ? "smartphone" : "ordinateur" }); }));
+/* sur iPhone, beaucoup enregistrent l'image par appui long : on le compte aussi (une fois par image générée) */
+(() => {
+  const img = $("wp-img"); let t = null, compte = false;
+  const fmt = () => (wallFmt === "phone" ? "smartphone" : "ordinateur");
+  const enregistre = mode => { if (compte) return; compte = true; mesure("fond-ecran-telecharge", { format: fmt(), couleur: COLS[col][0], mode }); };
+  img.addEventListener("load", () => { compte = false; });
+  img.addEventListener("touchstart", () => { clearTimeout(t); t = setTimeout(() => enregistre("appui-long"), 650); }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(ev => img.addEventListener(ev, () => clearTimeout(t), { passive: true }));
+  img.addEventListener("contextmenu", () => enregistre("clic-droit"));
+})();
 $("wp-dl").addEventListener("click", () => {
-  mesure("fond-ecran-telecharge", { format: wallFmt === "phone" ? "smartphone" : "ordinateur", couleur: COLS[col][0] });
+  mesure("fond-ecran-telecharge", { format: wallFmt === "phone" ? "smartphone" : "ordinateur", couleur: COLS[col][0], mode: "bouton" });
   if (!wallBlob) { $("wp-msg").textContent = "Un instant…"; return; }
   const url = URL.createObjectURL(wallBlob), a = document.createElement("a");
   a.href = url; a.download = `2027-en-nuances-${wallFmt === "phone" ? "smartphone" : "ordinateur"}.jpg`;
