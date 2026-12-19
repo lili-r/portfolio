@@ -220,6 +220,11 @@ a { color: inherit; }
 .filters small { font-size: 12px; color: var(--haze); }
 .filters button[aria-pressed="true"] small { color: inherit; opacity: .6; }
 .projects .proj[hidden] { display: none; }
+.proj .ptags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.proj .ptags span { font-size: 12px; line-height: 1; color: var(--haze); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 10px; transition: color .3s, border-color .3s, background .3s; }
+.projects[data-f] .proj .ptags span.on { color: var(--night); background: var(--chalk); border-color: var(--chalk); }
+.projects .proj { transition: opacity .35s var(--ease); }
+.projects.peek .proj.off { opacity: .22; }
 .projects .proj { animation: fade .5s var(--ease) both; }
 @keyframes fade { from { opacity: 0; translate: 0 12px; } }
 @media (prefers-reduced-motion: reduce) { .projects .proj { animation: none; } }
@@ -667,11 +672,11 @@ function renderProjects() {
 document.getElementById("projects").innerHTML = P.map(p => p.soon ? `
   <div class="shot proj soon" data-card="${p.id}" data-tags="${p.tags.join("|")}" style="height:auto" aria-label="${p.name}${p.id === "voeux" ? "" : ", projet en cours"}">
     <div class="frame">${IMG[p.id]}</div>
-    <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p></div>
+    <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p>${p.tags.length ? `<div class="ptags">${p.tags.map(t => `<span data-t="${t}">${t}</span>`).join("")}</div>` : ""}</div>
   </div>` : `
   <button class="shot proj" data-id="${p.id}" data-card="${p.id}" data-tags="${p.tags.join("|")}" aria-label="${p.teaser ? "Carte de vœux à gratter" : "Ouvrir le projet " + p.name}" style="height:auto">
     <div class="frame">${IMG[p.id]}</div>
-    <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p></div>
+    <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p>${p.tags.length ? `<div class="ptags">${p.tags.map(t => `<span data-t="${t}">${t}</span>`).join("")}</div>` : ""}</div>
   </button>`).join("");
   initScratch(document.getElementById("projects"));
   if (typeof applyFilter === "function") applyFilter();
@@ -697,12 +702,30 @@ function applyFilter() {
     c.hidden = filtre !== "Tous" && !t.includes(filtre);
     if (!c.hidden) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; }
   });
+  markTags(filtre);
 }
+
+/* Aperçu : survoler un filtre allume ses tags et estompe les autres projets, avant de cliquer */
+const grid = document.getElementById("projects");
+function markTags(f) {
+  if (f === "Tous") delete grid.dataset.f; else grid.dataset.f = f;
+  grid.querySelectorAll(".ptags span").forEach(t => t.classList.toggle("on", t.dataset.t === f));
+}
+function peek(f) {
+  if (!f || f === "Tous" || f === filtre) { grid.classList.remove("peek"); markTags(filtre); return; }
+  grid.classList.add("peek"); markTags(f);
+  grid.querySelectorAll(".proj").forEach(c => c.classList.toggle("off", !(c.dataset.tags || "").split("|").includes(f)));
+}
+fBox.addEventListener("pointerover", e => { const b = e.target.closest("button"); if (b) peek(b.dataset.f); });
+fBox.addEventListener("pointerleave", () => peek(null));
+fBox.addEventListener("focusin", e => { const b = e.target.closest("button"); if (b) peek(b.dataset.f); });
+fBox.addEventListener("focusout", () => peek(null));
 fBox.innerHTML = FILTRES.map(f => `<button type="button" id="filtre-${f.replace("/", "")}" data-f="${f}" aria-pressed="${f === filtre}">${f}<small>${f === "Tous" ? P.length : P.filter(p => p.tags.includes(f)).length}</small></button>`).join("");
 fBox.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   filtre = b.dataset.f;
   fBox.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  grid.classList.remove("peek");
   applyFilter();
 });
 
