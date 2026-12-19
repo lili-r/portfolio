@@ -212,6 +212,17 @@ a { color: inherit; }
 .s-body > h2 { font-size: clamp(36px, 4.6vw, 68px); letter-spacing: var(--title-track); line-height: 1; max-width: 18ch; }
 .rule { grid-column: 1 / 13; height: 1px; background: var(--rule); margin-bottom: clamp(40px, 5vw, 72px); }
 
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.filters button { font: inherit; font-size: 14px; color: var(--chalk); background: none; border: 1px solid var(--rule); border-radius: 999px; min-height: 44px; padding: 0 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .3s, color .3s, border-color .3s; }
+.filters button:hover { border-color: var(--haze); }
+.filters button[aria-pressed="true"] { background: var(--chalk); color: var(--night); border-color: var(--chalk); }
+.filters button:focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; }
+.filters small { font-size: 12px; color: var(--haze); }
+.filters button[aria-pressed="true"] small { color: inherit; opacity: .6; }
+.projects .proj[hidden] { display: none; }
+.projects .proj { animation: fade .5s var(--ease) both; }
+@keyframes fade { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .projects .proj { animation: none; } }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) var(--gap); }
 .proj { display: grid; gap: 18px; text-align: left; }
 .proj .frame { aspect-ratio: 4 / 3; max-width: 100%; }
@@ -492,7 +503,8 @@ dialog::backdrop { background: rgba(8,8,7,.75); backdrop-filter: blur(6px); }
       <div class="s-label"><span class="num" data-n="1" data-t="4"></span><span class="slabel">Projets</span></div>
       <div class="s-body">
         <h2 id="h-projets">Des marques pensées pour leur premier jour.</h2>
-        <div class="projects" id="projects"></div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+        <div class="projects" id="projects" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -562,29 +574,29 @@ const IMG = {
   restaurant: `<div class="img" style="background:#fff"><img class="ph" style="object-fit:contain;padding:10%" src="${A}utah-logo.webp" alt="Logo Utah, coffee shop dog-friendly"></div>`,
 };
 const P = [
-  { id: "restaurant", n: "01", name: "Utah", year: "2026", disc: "Stratégie de marque · Identité · Mascotte",
+  { id: "restaurant", tags: ["Logo","Charte"], n: "01", name: "Utah", year: "2026", disc: "Stratégie de marque · Identité · Mascotte",
     title: "Utah, le coffee shop où le chien est invité", sum: "Création d'un univers de marque chaleureux et accessible pour un coffee shop dog friendly.", meta: [["Disciplines","Stratégie de marque, logo, mascotte, charte graphique"]] },
-  { id: "programme", n: "02", name: "C-NUM", year: "2024–2025", disc: "Direction artistique · Motion design · Événementiel",
+  { id: "programme", tags: ["Charte","PPT"], n: "02", name: "C-NUM", year: "2024–2025", disc: "Direction artistique · Motion design · Événementiel",
     title: "Une transformation numérique, rendue lisible et désirable", sum: "", meta: [] },
-  { id: "kaizo", n: "03", name: "Kaizo", year: "2026", disc: "Atelier de naming et de branding · Identité · Mascotte",
+  { id: "kaizo", tags: ["Logo","Charte","UX/UI"], n: "03", name: "Kaizo", year: "2026", disc: "Atelier de naming et de branding · Identité · Mascotte",
     title: "Kaizo, prêter un visage à un outil d'IA",
     sum: "Un outil d'IA brillant, mais sans nom ni visage. Un atelier de naming et de branding pour lui trouver les deux : un nom qui dit le progrès, un poulpe qui le rend attachant.",
     meta: [["Année","2026"],["Rôle","Directrice artistique · Animation d'ateliers"],["Livrables","Atelier de naming et de branding, logo, logo animé, mascotte, identité visuelle"]] },
-  { id: "onboarding", n: "04", name: "Onboarding en IA", year: "2026", disc: "Motion · Vidéo · IA générative",
+  { id: "onboarding", tags: [], n: "04", name: "Onboarding en IA", year: "2026", disc: "Motion · Vidéo · IA générative",
     title: "Une vidéo d'onboarding réalisée en IA générative", sum: "Étude de cas en cours de rédaction.", meta: [["Disciplines","Motion design, vidéo, IA générative"]] },
-  { id: "evenement", n: "05", name: "Événement interne", year: "2025", disc: "Identité d'événement · Vidéo · Slide decks",
+  { id: "evenement", tags: ["Logo","PPT"], n: "05", name: "Événement interne", year: "2025", disc: "Identité d'événement · Vidéo · Slide decks",
     title: "Internalisation celebration : faire d'une fusion une fête", sum: "Deux équipes, deux continents, un service désormais interne : un événement pour dire merci et faire naître une seule équipe.", meta: [["Public","200 participants"],["Livrables","Communication, slide decks, photobooth"]] },
-  { id: "sharepoint", n: "06", name: "Intranet SharePoint", year: "", disc: "Direction artistique · UI · Illustration",
+  { id: "sharepoint", tags: ["UX/UI"], n: "06", name: "Intranet SharePoint", year: "", disc: "Direction artistique · UI · Illustration",
     title: "L'espace SharePoint d'un programme interne", sum: "Étude de cas en cours de rédaction.", meta: [["Disciplines","Digital interne, UI"]] },
-  { id: "orbit", n: "07", name: "Orbit", year: "2026", disc: "Exploration IA · Logo",
+  { id: "orbit", tags: ["Logo"], n: "07", name: "Orbit", year: "2026", disc: "Exploration IA · Logo",
     title: "Orbit, une marque fictive pour explorer l'IA", sum: "Un projet personnel : créer une marque de bout en bout, du logo à sa mise en scène, pour tester ce que les outils d'IA générative apportent au travail de designer. Étude de cas en cours de rédaction.", meta: [["Type","Projet personnel, marque fictive"],["Disciplines","Création de logo, mise en scène, IA générative"]] },
-  { id: "beaucachet", n: "08", name: "Beau Cachet", year: "2026", disc: "Produit digital · Direction artistique · Motion design",
+  { id: "beaucachet", tags: ["Logo","UX/UI"], n: "08", name: "Beau Cachet", year: "2026", disc: "Produit digital · Direction artistique · Motion design",
     title: "Beau Cachet, rendre simple le design d'un mariage",
     sum: "Conception d'une plateforme digitale dédiée à l'expérience du mariage, de la première invitation aux souvenirs du jour J.",
     meta: [["Type","Projet personnel, concept produit"],["Rôle","Conception, direction artistique, motion design, développement web"],["Site","beaucachet.fr"]] },
-  { id: "sysfarm", n: "09", name: "Sysfarm", year: "2026", disc: "Direction artistique · UI · Refonte de page d'accueil",
+  { id: "sysfarm", tags: ["UX/UI"], n: "09", name: "Sysfarm", year: "2026", disc: "Direction artistique · UI · Refonte de page d'accueil",
     title: "Sysfarm, rendre visible une agriculture qui décarbone", sum: "Refonte de la page d'accueil de Sysfarm, qui accompagne des projets agroécologiques reconnus par le Label Bas Carbone.", meta: [["Rôle","Direction artistique, UI"],["Mission","Refonte de la page d'accueil"]] },
-  { id: "voeux", n: "10", name: "Carte de vœux", year: "2027", disc: "Carte de vœux 2027 · Re-invent", soon: true,
+  { id: "voeux", tags: [], n: "10", name: "Carte de vœux", year: "2027", disc: "Carte de vœux 2027 · Re-invent", soon: true,
     title: "Une carte de vœux, encore sous embargo",
     sum: "Ce projet sera dévoilé dès que la carte aura été envoyée. En attendant, une étoile s'en est échappée et s'est posée en haut de cette page.",
     meta: [["Projet","Carte de vœux"],["Statut","Sous embargo, dévoilement prochainement"]] },
@@ -653,15 +665,16 @@ function initScratch(root) {
 /* Projets (contenu de page) */
 function renderProjects() {
 document.getElementById("projects").innerHTML = P.map(p => p.soon ? `
-  <div class="shot proj soon" data-card="${p.id}" style="height:auto" aria-label="${p.name}${p.id === "voeux" ? "" : ", projet en cours"}">
+  <div class="shot proj soon" data-card="${p.id}" data-tags="${p.tags.join("|")}" style="height:auto" aria-label="${p.name}${p.id === "voeux" ? "" : ", projet en cours"}">
     <div class="frame">${IMG[p.id]}</div>
     <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p></div>
   </div>` : `
-  <button class="shot proj" data-id="${p.id}" aria-label="${p.teaser ? "Carte de vœux à gratter" : "Ouvrir le projet " + p.name}" style="height:auto">
+  <button class="shot proj" data-id="${p.id}" data-card="${p.id}" data-tags="${p.tags.join("|")}" aria-label="${p.teaser ? "Carte de vœux à gratter" : "Ouvrir le projet " + p.name}" style="height:auto">
     <div class="frame">${IMG[p.id]}</div>
     <div class="meta"><h3>${p.name}</h3><span class="mono dim">${p.year}</span><p>${p.disc}</p></div>
   </button>`).join("");
   initScratch(document.getElementById("projects"));
+  if (typeof applyFilter === "function") applyFilter();
   /* Couvertures vidéo : lecture seulement quand la carte est visible (et jamais si mouvement réduit) */
   const vids = document.querySelectorAll("#projects video.ph");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window)
@@ -673,6 +686,25 @@ function setEmbargo(k) {
   document.querySelectorAll(".ebtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.e === k)));
 }
 document.querySelectorAll(".ebtn").forEach(b => b.addEventListener("click", () => { setEmbargo(b.dataset.e); document.querySelector('#projects [data-card="voeux"]').scrollIntoView({ behavior: "smooth", block: "center" }); }));
+
+/* Filtre par type de projet */
+const FILTRES = ["Tous", "Logo", "Charte", "PPT", "UX/UI"];
+let filtre = "Tous";
+const fBox = document.getElementById("filters");
+function applyFilter() {
+  document.querySelectorAll("#projects .proj").forEach(c => {
+    const t = c.dataset.tags ? c.dataset.tags.split("|") : [];
+    c.hidden = filtre !== "Tous" && !t.includes(filtre);
+    if (!c.hidden) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; }
+  });
+}
+fBox.innerHTML = FILTRES.map(f => `<button type="button" id="filtre-${f.replace("/", "")}" data-f="${f}" aria-pressed="${f === filtre}">${f}<small>${f === "Tous" ? P.length : P.filter(p => p.tags.includes(f)).length}</small></button>`).join("");
+fBox.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filtre = b.dataset.f;
+  fBox.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  applyFilter();
+});
 
 /* Numérotation */
 function setNum(st) {
