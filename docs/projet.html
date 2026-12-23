@@ -460,6 +460,7 @@ const PROJETS = [
         { t: "Un alphabet de formes", d: "Cercles, pilules, carrés, le C plein ou évidé, un sceau de validation : un alphabet volontairement réduit, qui se recompose à l'infini. Les formes cadrent les photos, habillent les affiches, rythment les transitions des vidéos.", src: "cnum-univers.webp", alt: "Les formes de C-NUM assemblées sur fond bleu nuit : cercles, pilules, carrés, le C et un sceau", ar: "16 / 9" },
         { t: "Des personnages", d: "Dix mascottes, dix façons d'aborder le changement : le Curieux, la Pragmatique, le Prudent… Elles introduisent les messages et donnent un visage humain à des sujets très techniques, du film d'introduction aux cartes rôle.", src: "cnum-personnages.webp", alt: "Les dix mascottes C-NUM", ar: "1600 / 680", contain: true, light: true },
       ],
+      wide: { src: "cnum-charte-slides.webp", alt: "Les pages de la charte graphique en perspective : sommaire, règles du logotype, bonnes et mauvaises pratiques, couleurs, palette, typographie, icônes et éléments graphiques", cap: "La charte graphique, en un coup d'œil", ar: "2000 / 1124" },
       flowTitle: "Une charte, et toutes ses déclinaisons :",
       flow: ["La charte", "Film motion", "Glossaire animé", "Signalétique", "Cartes rôle", "Jeu de plateau", "Newsletters", "SharePoint", "Goodies", "Événements"] },
     film: { video: "cnum-intro.mp4", poster: "cnum-intro-poster.webp", cap: "Le film d'introduction du programme" },
@@ -861,6 +862,7 @@ const focus = f => `
       <h2>${f.h}</h2>
       ${f.p.map(t => `<p class="lead">${t}</p>`).join("")}
     </div>
+    ${f.wide ? `<figure class="focus-wide" style="grid-column:1/-1;margin:clamp(28px,4vw,48px) 0 0"><div class="fr" style="border-radius:16px;overflow:hidden;aspect-ratio:${f.wide.ar}"><img src="${A}${f.wide.src}" alt="${f.wide.alt}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption style="margin-top:10px;color:var(--haze);font-size:13px">${f.wide.cap}</figcaption></figure>` : ""}
     ${f.parts ? `<ol class="proc">${f.parts.map((x, k) => `
       <li class="pstep"><div class="ptxt"><span class="n">${String(k + 1).padStart(2, "0")}</span><h3>${x.t}</h3><p>${x.d}</p></div>
         <div class="vis${x.light ? " light" : ""}" style="aspect-ratio:${x.ar || "16 / 9"}${x.light ? ";background:#fff" : ""}${x.bg ? ";background:" + x.bg : ""}"><img src="${A}${x.src}" alt="${x.alt}" loading="lazy"${x.contain ? ' style="object-fit:contain"' : ""}></div></li>`).join("")}</ol>` : planche(f.items, "two")}
