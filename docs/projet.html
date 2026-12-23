@@ -786,40 +786,57 @@ const PROJETS = [
     proud: { h: "Donner de la visibilité à un projet à fort impact écologique.",
       p: ["Mettre mon métier au service d'un projet qui agit concrètement pour le climat : rendre lisible une démarche exigeante, et offrir aux agriculteurs engagés la vitrine qu'ils méritent."] } },
   { id: "nuances", n: "10", name: "2027 en nuances",
-    disc: "Carte de vœux digitale · Concept · Direction artistique · Motion",
+    disc: "Carte de vœux interactive · Concept · Direction artistique · Motion · IA générative",
     title: "2027 en nuances, une carte de vœux à composer soi-même",
-    sumShort: "Ma carte de vœux 2027 : une carte digitale qui ne se contente pas de souhaiter une belle année, elle invite chacun à composer la sienne.",
-    sum: "Ma carte de vœux 2027 : une carte digitale qui ne se contente pas de souhaiter une belle année, elle invite chacun à composer la sienne. On ouvre une pivoine, on choisit sa nuance, on règle son année en cinq curseurs et on y inscrit trois mots. La carte devient un fond d'écran, à garder sous les yeux jusqu'en janvier 2028.",
+    sumShort: "Une carte de vœux interactive qui transforme un rituel de janvier en expérience à offrir : faire le point, choisir un cap, et le garder sous les yeux en fond d'écran.",
+    sum: "Une carte de vœux interactive qui transforme mon rituel de janvier en expérience à offrir à mes clients. On fait le point sur l'année passée, on choisit un cap pour la nouvelle, et on garde ce cap sous les yeux en fond d'écran. En filigrane, un message : une marque, c'est pareil.",
     hero: { video: "nuances-pivoine.mp4", src: "nuances-pivoine-poster.webp", alt: "Une pivoine carmin qui s'ouvre lentement, en gros plan" },
-    fiche: [["Type", "Projet personnel, carte de vœux digitale"], ["Année", "2027"], ["Rôle", "Concept, direction artistique, motion"], ["Site", '<a href="https://voeux.julieramier.com/" target="_blank" rel="noopener">voeux.julieramier.com</a>']],
+    fiche: [["Type", "Projet personnel, carte de vœux interactive"], ["Année", "2027"], ["Rôle", "Concept, stratégie, direction artistique, motion, développement"],
+            ["Site", '<a href="https://voeux.julieramier.com/" target="_blank" rel="noopener">voeux.julieramier.com</a>'], ["Outils", "Weave · Nano Banana Pro · Veo 3.1 · HTML, CSS, JavaScript · Vercel · Umami"]],
     ficheEss: 4,
     deep: [
-      { label: "Le concept", h: "Des vœux qu'on ne lit pas, qu'on compose.", p: [
-        "Une carte de vœux se lit en trois secondes et s'oublie aussi vite. L'idée : en faire un petit rituel de janvier. Plutôt que de recevoir des vœux, on prend un moment pour poser les siens, on choisit sa direction, puis on la garde en vue toute l'année.",
-        "Le parcours tient en quatre temps : se poser, choisir sa direction, la garder en vue, faire le point."] },
-      { label: "La direction artistique", h: "Une pivoine pour fil conducteur.", p: [
-        "La pivoine, fleur porte-bonheur, porte toute la carte : on touche son cœur pour l'ouvrir, et c'est elle qui prend la couleur de l'année choisie. Fond grenat profond, typographies éditoriales : une serif de mode pour le grand « Meilleur », une italique pour les accents, une linéale discrète pour guider."] },
+      { label: "Le concept", h: "Offrir un outil plutôt qu'une carte.", p: [
+        "Le point de départ : le principe des curseurs de personnalité, celui que j'utilise pour construire une marque. Plutôt qu'une carte qu'on lit et qu'on oublie, j'ai voulu offrir à mes clients un outil à leur image.",
+        "Le récit suit mon propre rituel de janvier : se poser, choisir sa direction, la garder en vue, faire le point. L'expérience se vit en trois temps : le mail qui raconte ce rituel, l'ouverture de la fleur à toucher, puis la composition de son année. Le message de fin sert de reprise de contact douce, et annonce mon activité en indépendante."] },
+      { label: "En chiffres", h: "Une quarantaine de versions avant la mise en ligne.",
+        stats: [["7", "images générées, et 1 vidéo"], ["6", "curseurs, et 48 nuances possibles"], ["2", "formats de fond d'écran"], ["~40", "versions itérées"]] },
     ],
-    process: { label: "L'expérience", h: "Un rituel en quatre temps.", strip: true, p: [],
+    process: { label: "Les étapes", h: "De l'idée à la mise en ligne.", strip: true, p: [],
       steps: [
-        { t: "Se poser", d: "La carte s'ouvre sur une pivoine fermée. On touche son cœur pour entrer : le premier geste est déjà une pause.", src: "nuances-ouverture.webp", alt: "Écran d'ouverture : une pivoine fermée au centre, « Faites le point, choisissez votre cap »" },
-        { t: "Les vœux", d: "La fleur s'ouvre en motion, et les vœux apparaissent : « Je vous souhaite le meilleur pour cette belle année 2027 ».", src: "nuances-meilleur.webp", alt: "La pivoine ouverte, avec « Je vous souhaite le meilleur pour cette belle année 2027 »" },
-        { t: "Choisir sa direction", d: "On choisit sa nuance (carmin, corail, vieux rose, prune ou sur mesure), on règle son année en cinq curseurs, du calme à l'intensité, de l'ombre à la lumière, et on inscrit trois mots sur la fleur.", clip: { src: "nuances-couleurs.mp4", poster: "nuances-couleurs-poster.webp" } },
-        { t: "La garder en vue", d: "La carte composée devient un fond d'écran, à garder sous les yeux. Rendez-vous en janvier 2028 pour faire le point.", src: "nuances-fin.webp", alt: "Écran final : « Gardez-la sous les yeux », avec les boutons pour l'enregistrer en fond d'écran et la partager" },
+        { t: "Stratégie et storytelling", d: "Un outil à offrir plutôt qu'une carte, et un récit construit autour d'un rituel : se poser, choisir sa direction, la garder en vue, faire le point.", src: "nuances-ouverture.webp", alt: "Écran d'ouverture : la pivoine fermée, « Faites le point, choisissez votre cap »" },
+        { t: "Moodboard et direction artistique", d: "Velours rouge, formes glossy, fleurs veloutées, gaufrage, verre cannelé, macros florales. Direction retenue : un bordeaux velours, chaud et précieux. La capsule, la porte et la fenêtre festonnée ont été explorées puis écartées au profit de la pivoine porte-bonheur.", src: "nuances-moodboard.webp", alt: "Le moodboard retenu : formes glossy bordeaux, gaufrage, fleur veloutée", contain: true },
+        { t: "Les images, en IA générative", d: "Avec Weave et Nano Banana Pro : la pivoine ouverte sur velours, l'image fondatrice, puis la pivoine en bouton, la macro verticale pour le fond d'écran, et deux versions « faite de lumière », translucides et irisées. Toutes recalées au pixel près pour que les fondus soient parfaits.", srcs: ["nuances-img-bouton.webp", "nuances-img-ouverte.webp"], alt: "La pivoine en bouton et la pivoine ouverte, calées exactement l'une sur l'autre" },
+        { t: "La vidéo, avec Veo 3.1", d: "Une éclosion du bouton à la fleur ouverte, montée en boucle aller-retour et ralentie avec interpolation d'images : la fleur s'ouvre et se referme sans fin. La même vidéo ouvre la carte et anime la fleur des réglages.", clip: { src: "nuances-eclosion.mp4", poster: "nuances-eclosion-poster.webp" } },
+        { t: "Typographie et mise en page", d: "Les vœux en composition : lettrine calligraphiée (Ballet), capitales didones (Bodoni Moda), italiques en décalé (DM Serif Display), texte courant en Instrument Sans. Le texte se pose dans la fleur en lumière, et défile pendant que la fleur reste fixe.", src: "nuances-meilleur.webp", alt: "Les vœux composés dans la fleur : « Je vous souhaite le meilleur pour cette belle année 2027 »" },
+        { t: "Design d'interaction : la fleur se compose", d: "Quatre teintes et une couleur sur mesure, puis cinq curseurs qui transforment la fleur : de pâle à électrique, des lignes de construction qui se dessinent, des pastilles en verre, un fil doré ou une fleur qui refleurit, et la fleur qui devient lumière. Trois mots et des images personnelles complètent la composition, résumée en une nuance nommée parmi 48.", clip: { src: "nuances-couleurs.mp4", poster: "nuances-couleurs-poster.webp" } },
+        { t: "Le fond d'écran à emporter", d: "La carte composée s'exporte en image, au format smartphone ou ordinateur, avec la fleur, les choix et les trois mots. C'est l'objet qui prolonge l'expérience toute l'année, jusqu'au rendez-vous : faire le point en janvier 2028.", src: "nuances-fonds-ecran.webp", alt: "Les deux fonds d'écran exportés, smartphone et ordinateur, avec les mots Audace, Lumière, Partage", contain: true },
+        { t: "Développement, mise en ligne et suivi", d: "Une page sur mesure en HTML, CSS et JavaScript, avec un lien personnalisé par client. Testée sur ordinateur et sur mobile, jusqu'aux réglages propres à Safari sur iPhone, accessible aux lecteurs d'écran. Publiée sur voeux.julieramier.com avec un aperçu de partage soigné, non indexée, et suivie avec des statistiques sans cookies.", src: "nuances-partage.webp", alt: "L'aperçu de partage de la carte : la pivoine en bouton sur velours" },
       ] },
     show: [
-      { label: "Les nuances", h: "Une fleur, autant d'années que de personnes.", p: [
-        "La même pivoine change de couleur selon la nuance choisie, et les trois mots s'inscrivent autour d'elle. Chaque carte est unique."],
+      { label: "Le moodboard", h: "Velours, verre et fleurs.", p: [
+        "Des références larges d'abord, des fêtes de fin d'année aux matières glossy, puis une direction resserrée : un bordeaux velours, chaud et précieux."],
         gallery: [
-          { src: "nuances-couleurs.webp", alt: "La pivoine en quatre nuances : carmin, corail, vieux rose et prune, avec les mots Audace, Lumière, Partage", cap: "Carmin, corail, vieux rose, prune", w: 12, ar: "1630 / 475" },
-          { src: "nuances-composer.webp", alt: "L'écran de composition : la pivoine carmin, la palette de couleurs et les cinq curseurs", cap: "L'écran de composition", w: 12, ar: "1600 / 1000" },
+          { src: "nuances-references.webp", alt: "Planche de références : cartes de vœux, matières veloutées, formes glossy, hublots, ornements", cap: "Les références explorées", w: 7, ar: "1270 / 916", light: true },
+          { src: "nuances-moodboard.webp", alt: "Le moodboard retenu : formes glossy bordeaux, gaufrage, fleur veloutée", cap: "La direction retenue", w: 5, ar: "1461 / 1532", light: true },
         ] },
-      { label: "Sur téléphone", h: "Pensée d'abord pour le téléphone.", p: [
-        "La carte s'envoie et s'ouvre surtout sur mobile : chaque écran est composé pour la main, jusqu'au fond d'écran final."],
-        gallery: [{ src: "nuances-mobile.webp", alt: "Quatre écrans de la carte sur téléphone : l'ouverture, les vœux, la composition et la nuance choisie", cap: "Le parcours sur téléphone", w: 12, ar: "1660 / 884", light: true }] },
+      { label: "Les images", h: "Une pivoine, cinq images.", p: [
+        "Générées puis recalées au pixel près, pour que la fleur passe d'un état à l'autre sans à-coup."],
+        gallery: [
+          { src: "nuances-img-bouton.webp", alt: "La pivoine en bouton sur velours bordeaux", cap: "Le bouton", w: 4, ar: "16 / 9" },
+          { src: "nuances-img-ouverte.webp", alt: "La pivoine ouverte sur velours bordeaux", cap: "La fleur ouverte, l'image fondatrice", w: 4, ar: "16 / 9" },
+          { src: "nuances-img-lumiere.webp", alt: "La pivoine faite de lumière, translucide et irisée", cap: "La fleur faite de lumière", w: 4, ar: "16 / 9" },
+          { src: "nuances-img-macro.webp", alt: "La pivoine en macro verticale", cap: "La macro pour le fond d'écran", w: 6, ar: "9 / 12" },
+          { src: "nuances-img-macro-lumiere.webp", alt: "La pivoine en macro verticale, faite de lumière", cap: "La macro faite de lumière", w: 6, ar: "9 / 12" },
+          { src: "nuances-curseurs.webp", alt: "La fleur sous quatre curseurs : calme, audace avec lignes de construction, équipe avec pastilles en verre, lumière", cap: "Calme, audace, équipe, lumière : la fleur sous les curseurs", w: 12, ar: "1750 / 465" },
+        ] },
+      { label: "La vidéo", h: "Une éclosion sans fin.", p: [
+        "Du bouton à la fleur ouverte, puis retour : une boucle ralentie qui donne vie à toute la carte."],
+        gallery: [{ video: "nuances-eclosion.mp4", poster: "nuances-eclosion-poster.webp", cap: "L'éclosion, en boucle aller-retour", w: 12, ar: "16 / 9", silent: true }] },
     ],
     gallery: [],
-    proud: null },
+    proud: { h: "La fleur qui devient lumière.", p: [
+      "Sous le doigt, l'image se transforme, sans aucun élément graphique ajouté : c'est la fleur elle-même qui change de nature.",
+      "Et au-delà de l'effet, avoir transformé un rituel personnel en outil pour mes clients, et en démonstration de ma façon de travailler une marque."] } },
 
 ];
 
