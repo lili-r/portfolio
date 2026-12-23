@@ -497,11 +497,15 @@ const PROJETS = [
       { label: "Contexte", h: "Un outil qui savait tout faire, sauf se présenter.",
         p: ["Kaizo aide les entreprises à repenser leurs processus. Chacun raconte son propre travail au fil d'un dialogue guidé ; l'outil assemble ces récits en un processus commun, puis en esquisse la transformation.",
             "Né dans une équipe technique, sans designer, il tenait toutes ses promesses fonctionnelles. Mais il n'avait ni visage ni voix, et son nom provisoire ne disait rien de ce qu'il rendait possible."] },
-      { label: "Le défi", h: "Donner une âme à un produit déjà là.",
-        list: ["Trouver un nom que chacun puisse faire sien", "Bâtir une identité cohérente là où rien n'avait encore été dessiné", "Rendre l'outil familier, presque attachant, pour qu'on ait envie de s'en servir"] },
       { label: "L'atelier", always: true, h: "Avant le premier trait, un atelier.",
         p: ["Tout a commencé autour d'une table. Un atelier de naming et de branding, conçu et animé avec les parties prenantes, pour qu'elles formulent ensemble ce que le produit devait incarner, mettent son nom provisoire à l'épreuve, et voient émerger Kaizo.",
-            "Le concept est né là, et non sur un écran. Le logo, la mascotte et l'univers n'ont fait que lui donner forme ; décidé à plusieurs, il pouvait être porté par tous."] },
+            "Le concept est né là, et non sur un écran. Le logo, la mascotte et l'univers n'ont fait que lui donner forme ; décidé à plusieurs, il pouvait être porté par tous."],
+        gallery: [
+          { src: "kaizo-atelier-ton.webp", alt: "Atelier : le ton de la marque, chaque participant place son curseur entre moderne et classique, premium et accessible, sérieuse et ludique, institutionnelle et humaine, minimaliste et expressive", cap: "Le ton de la marque, voté curseur par curseur", w: 12, ar: "16 / 9" },
+          { src: "kaizo-atelier-naming.webp", alt: "Atelier : les familles de noms (descriptif, mot-valise, géographique, animal, abstrait, mythologique) et les neuf propositions, dont Kaizo", cap: "Les familles de noms, puis neuf propositions mises à l'épreuve", w: 12, ar: "16 / 9" },
+        ] },
+      { label: "Le défi", h: "Donner une âme à un produit déjà là.",
+        list: ["Trouver un nom que chacun puisse faire sien", "Bâtir une identité cohérente là où rien n'avait encore été dessiné", "Rendre l'outil familier, presque attachant, pour qu'on ait envie de s'en servir"] },
       { label: "Démarche", h: "Le sens d'abord, la forme ensuite.",
         steps: [["Réunir", "Rassembler les acteurs du projet pour formuler, ensemble, ce que le produit devait incarner."],
                 ["Nommer", "Kaizo s'inspire de Kaizen (改善), la philosophie japonaise de l'amélioration continue. Un nom court, qui porte en lui l'idée de transformation et de progrès pas à pas : précisément ce que l'outil promet."],
@@ -804,7 +808,7 @@ const PROJETS = [
     process: { label: "Les étapes", h: "De l'idée à la mise en ligne.", strip: true, p: [],
       steps: [
         { t: "Stratégie et storytelling", d: "Un outil à offrir plutôt qu'une carte, et un récit construit autour d'un rituel : se poser, choisir sa direction, la garder en vue, faire le point.", src: "nuances-ouverture.webp", alt: "Écran d'ouverture : la pivoine fermée, « Faites le point, choisissez votre cap »" },
-        { t: "Moodboard et direction artistique", d: "Velours rouge, formes glossy, fleurs veloutées, gaufrage, verre cannelé, macros florales. Direction retenue : un bordeaux velours, chaud et précieux. La capsule, la porte et la fenêtre festonnée ont été explorées puis écartées au profit de la pivoine porte-bonheur.", src: "nuances-moodboard.webp", alt: "Le moodboard retenu : formes glossy bordeaux, gaufrage, fleur veloutée", contain: true },
+        { t: "Moodboard et direction artistique", d: "Cinq pistes explorées : papier et gaufrage, velours et matières, lumière et formes glossy, illustration festive, douceur hivernale. Direction retenue : un bordeaux velours, chaud et précieux. La capsule, la porte et la fenêtre festonnée ont été explorées puis écartées au profit de la pivoine porte-bonheur.", src: "nuances-moodboard.webp", alt: "Le moodboard retenu : fleurs veloutées, gaufrage, formes glossy et typographies, en bordeaux", contain: true },
         { t: "Les images, en IA générative", d: "Avec Weave et Nano Banana Pro : la pivoine ouverte sur velours, l'image fondatrice, puis la pivoine en bouton, la macro verticale pour le fond d'écran, et deux versions « faite de lumière », translucides et irisées. Toutes recalées au pixel près pour que les fondus soient parfaits.", srcs: ["nuances-img-bouton.webp", "nuances-img-ouverte.webp"], alt: "La pivoine en bouton et la pivoine ouverte, calées exactement l'une sur l'autre" },
         { t: "La vidéo, avec Veo 3.1", d: "Une éclosion du bouton à la fleur ouverte, montée en boucle aller-retour et ralentie avec interpolation d'images : la fleur s'ouvre et se referme sans fin. La même vidéo ouvre la carte et anime la fleur des réglages.", clip: { src: "nuances-eclosion.mp4", poster: "nuances-eclosion-poster.webp" } },
         { t: "Typographie et mise en page", d: "Les vœux en composition : lettrine calligraphiée (Ballet), capitales didones (Bodoni Moda), italiques en décalé (DM Serif Display), texte courant en Instrument Sans. Le texte se pose dans la fleur en lumière, et défile pendant que la fleur reste fixe.", src: "nuances-meilleur.webp", alt: "Les vœux composés dans la fleur : « Je vous souhaite le meilleur pour cette belle année 2027 »" },
@@ -813,11 +817,15 @@ const PROJETS = [
         { t: "Développement, mise en ligne et suivi", d: "Une page sur mesure en HTML, CSS et JavaScript, avec un lien personnalisé par client. Testée sur ordinateur et sur mobile, jusqu'aux réglages propres à Safari sur iPhone, accessible aux lecteurs d'écran. Publiée sur voeux.julieramier.com avec un aperçu de partage soigné, non indexée, et suivie avec des statistiques sans cookies.", src: "nuances-partage.webp", alt: "L'aperçu de partage de la carte : la pivoine en bouton sur velours" },
       ] },
     show: [
-      { label: "Le moodboard", h: "Velours, verre et fleurs.", p: [
-        "Des références larges d'abord, des fêtes de fin d'année aux matières glossy, puis une direction resserrée : un bordeaux velours, chaud et précieux."],
+      { label: "Le moodboard", h: "Cinq pistes, une direction.", p: [
+        "Cinq pistes d'inspiration d'abord, du papier gaufré à la douceur hivernale, chacune avec son idée créative. Puis une direction resserrée : un bordeaux velours, chaud et précieux."],
         gallery: [
-          { src: "nuances-references.webp", alt: "Planche de références : cartes de vœux, matières veloutées, formes glossy, hublots, ornements", cap: "Les références explorées", w: 7, ar: "1270 / 916", light: true },
-          { src: "nuances-moodboard.webp", alt: "Le moodboard retenu : formes glossy bordeaux, gaufrage, fleur veloutée", cap: "La direction retenue", w: 5, ar: "1461 / 1532", light: true },
+          { src: "nuances-insp-papier.webp", alt: "Inspirations papier et gaufrage : typographies en relief sur papiers texturés", cap: "Papier et gaufrage", w: 7, ar: "1596 / 614", light: true },
+          { src: "nuances-insp-douceur.webp", alt: "Inspirations douceur hivernale : rennes et pingouin dans la neige", cap: "Douceur hivernale", w: 5, ar: "1173 / 610", light: true },
+          { src: "nuances-insp-velours.webp", alt: "Inspirations velours et matières : rideaux de velours rouge, rubans, boules veloutées, ornements", cap: "Velours et matières", w: 12, ar: "2204 / 590", light: true },
+          { src: "nuances-insp-lumiere.webp", alt: "Inspirations lumière et formes glossy : halos, formes translucides, hublots", cap: "Lumière et formes glossy", w: 12, ar: "2808 / 577", light: true },
+          { src: "nuances-insp-illustration.webp", alt: "Inspirations illustration et graphisme festif : motifs, emblèmes, lettrage", cap: "Illustration et graphisme festif", w: 12, ar: "2604 / 588", light: true },
+          { src: "nuances-moodboard.webp", alt: "Le moodboard retenu : fleurs veloutées, gaufrage, formes glossy et typographies, en bordeaux", cap: "La direction retenue : un bordeaux velours, chaud et précieux", w: 12, ar: "2000 / 1510", light: true },
         ] },
       { label: "Les images", h: "Une pivoine, cinq images.", p: [
         "Générées puis recalées au pixel près, pour que la fleur passe d'un état à l'autre sans à-coup."],
