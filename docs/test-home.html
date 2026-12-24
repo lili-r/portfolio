@@ -609,7 +609,7 @@ const P = [
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const shot = id => id === "portrait"
-  ? `<div class="shot" style="cursor:default" role="img" aria-label="Portrait de Julie avec son chien (photo à venir)">${IMG.portrait}</div>`
+  ? `<div class="shot" style="cursor:default" role="img" aria-label="Portrait de Julie Ramier avec son chien">${IMG.portrait}</div>`
   : `<button class="shot" data-id="${id}" aria-label="Ouvrir le projet ${byId[id].name}">${IMG[id]}</button>`;
 
 /* Header A : mosaïque (4 colonnes × 6 rangs, sans trou) */
